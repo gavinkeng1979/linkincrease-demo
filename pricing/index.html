@@ -1817,6 +1817,46 @@ html[lang=en] .currency-sign{letter-spacing:0}
   .plans .plan ul{margin-top:1.35mm}
   #print-hosting:not([hidden]){display:block!important;margin-top:2mm;color:#32577d;font-size:9pt}
 }
+
+/* Scope, post-promotion renewal and optional customer ROI */
+.scope-guide,.return-grid,#return-result{display:grid;gap:var(--gap);grid-template-columns:repeat(3,minmax(0,1fr))}
+.scope-guide{grid-template-columns:repeat(2,minmax(0,1fr));margin:1em 0 1.35em}
+.scope-guide>div{background:#f3f7fe;border-radius:14px;padding:1em 1.25em}
+.scope-guide strong,.renew-title strong,.return-head strong{font-weight:600;color:#193e70;font-size:var(--base)}
+.scope-guide p,#renew-rule,#return-note,#return-basis,#return-consent{color:#4c6583;font-size:var(--meta);line-height:1.65;margin:5px 0 0;max-width:none}
+#renew-compare,#return-box{grid-column:1/-1;min-width:0;background:white;border-radius:14px;padding:clamp(16px,1.5vw,26px);font-variant-numeric:tabular-nums}
+.renew-title,.return-head,#renew-split{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center}
+.renew-title b,#hours-needed,#return-result b{font-size:clamp(19px,1.5vw,26px);font-weight:600;color:#105fca;overflow-wrap:anywhere}
+#renew-delta{margin-left:auto;color:#345b89;font-size:var(--meta)}
+#renew-split{margin:.7em 0 .4em;gap:7px 12px}
+#renew-split span{background:#f0f6ff;padding:5px 10px;border-radius:7px;color:#244f84;font-size:var(--meta)}
+.return-head{justify-content:space-between}
+#return-clear{background:#edf5ff;padding:6px 14px;min-height:36px;color:#145fc4;border-radius:9px;font-size:var(--meta)}
+.return-grid{align-items:end;margin:1em 0 .65em}
+.return-grid label,.return-grid .return-goal,#return-result>div{display:grid;min-width:0;gap:.35em;color:#3f6086;font-size:var(--meta);font-weight:500}
+#return-box input{scroll-margin-block:130px}
+.return-grid input{width:100%;min-width:0;font-size:max(16px,var(--base));height:48px;padding:0 .8em;border:1px solid #c6d9f2;border-radius:9px;color:#123b67;background:white;text-align:left}
+.return-grid input:focus{outline:2px solid #518dee;outline-offset:2px}
+.return-grid input::placeholder{color:#667f9d}
+#hours-needed{min-height:48px;padding:.22em .65em;display:flex;align-items:center;border-radius:9px;background:#eef6ff}
+#return-result{background:#eef7ff;padding:.9em 1.2em;border-radius:11px;margin:1em 0 .6em}
+#return-result.below :is(#return-net,#return-pct){color:#974216}
+#return-consent{display:flex;align-items:center;gap:9px;cursor:pointer;color:#1d5082;margin-top:.6em}
+#return-consent input{flex:none;width:18px;height:18px;accent-color:#1564d6;margin:0}
+@media screen and (max-width:820px){
+ .scope-guide,.return-grid,#return-result{grid-template-columns:minmax(0,1fr);gap:12px}
+ #renew-delta{margin:0;width:100%}
+ .renew-title{display:grid;gap:3px}
+ #renew-split{display:grid;gap:4px}
+ #return-result{padding:12px}
+ #return-result>div{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+}
+@media print{
+ #return-box,.scope-guide,#renew-split,#renew-rule{display:none!important}
+ #renew-compare{padding:1.4mm 2mm;break-inside:avoid}
+ #renew-compare .renew-title>*{font-size:9pt}
+ #renew-compare .renew-title{gap:1mm 3mm}
+}
 </style>
 </head>
 <body id="top">
@@ -2049,7 +2089,7 @@ html[lang=en] .currency-sign{letter-spacing:0}
 <h4>专属部署版比企业版多了哪些保障？</h4>
 <p>您可决定数据存放位置和升级时间。我们在升级前验证兼容性。年授权已含企业版能力，无需再付企业管理费。实施范围、云资源及代运维费用按项目确认。</p>
 </div></div>
-<div class="quote-links screen"><a class="button primary" href="#services" id="ai-jump">估算 AI 用量</a><a href="#summary">查看预算与询价</a></div>
+<div class="quote-links screen"><a class="button primary" href="#services" id="ai-jump">估算 AI 用量</a><a href="#summary">预算、回报与询价</a></div>
 </div></div>
 <p class="hint"><span id="tax-note">国内报价为人民币含税价。</span>下方可试算付费试点抵扣及增购费用。</p>
 <section class="pilot-options screen" id="pilot-options" aria-labelledby="pilot-title" tabindex="-1">
@@ -2079,6 +2119,10 @@ html[lang=en] .currency-sign{letter-spacing:0}
 <div class="print-head"><div class="brand" role="img" aria-label="Linkincrease"></div><span>增购与定制服务　03 / 03</span></div>
 <div class="services-head"><h2>增购与定制服务</h2><a class="screen" href="#calculator"><span id="selected-plan"></span><b>调整方案 ↑</b></a></div>
 <p>业务建模和调整由 Linkincrease 团队负责，目前不开放客户自行修改。额外服务可先试算，也可直接询价。</p>
+<div class="scope-guide screen">
+<div><strong>无需另付建模费</strong><p>直接使用现有模板，沿用已完成的试点配置，或在订阅、实施约定内调整。交付与约定不符的修正不算新增需求。</p></div>
+<div><strong>超出范围，先报价再调整</strong><p>例如新增审批、重设角色权限或改建表单。我们先确认工作量、调整轮次和验收标准，您同意项目总价后再实施。</p></div>
+</div>
 <div class="screen service-menu" id="service-menu"></div>
 <div class="extra-grid">
 <article id="opt-agent"><header><h3><svg class="art" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c1 6 2 8 8 9-6 1-7 3-8 9-1-6-2-8-8-9 6-1 7-3 8-9ZM19 2v6m-3-3h6"/></svg>AI 任务点</h3><span>同一企业的活跃 FlowSpace 共享</span></header>
@@ -2147,12 +2191,28 @@ html[lang=en] .currency-sign{letter-spacing:0}
 <div class="screen data-actions"><button type="button" class="button primary" id="model-enquire" aria-haspopup="dialog" hidden>生成询价清单 ↗</button></div>
 </article>
 </div>
-</div><div class="bill" id="summary" aria-live="polite" aria-atomic="true">
+</div><div class="bill" id="summary" aria-live="polite" aria-atomic="false">
 <div class="bill-heading"><h3 id="bill-label">含税预算</h3><a href="#calculator" class="screen">调整方案 ↑</a></div>
 <div class="totals"><div><span id="year-one">首年预算</span><strong id="budget"></strong></div><div><span id="once-label">其中一次性费用</span><strong id="once"></strong></div><div><span id="year-two">次年预算</span><strong id="renewal"></strong></div></div>
+<div id="renew-compare" hidden>
+<div class="renew-title"><strong id="renew-label"></strong><b id="renew-total"></b><span id="renew-delta"></span></div>
+<div id="renew-split"></div><div id="renew-rule"></div>
+</div>
 <p id="pilot-summary" hidden></p>
 <p id="scope-note" hidden></p><button class="disclose screen" id="bill-toggle" aria-controls="bill-rows conditions" aria-expanded="false"><span>查看费用明细</span></button>
 <div class="bill-breakdown" id="bill-rows"></div>
+<div id="return-box" class="screen">
+<div class="return-head"><strong>投入回报试算</strong><button id="return-clear" type="button">清空</button></div>
+<div id="return-basis"></div>
+<div class="return-grid">
+<label><span id="rate-title"></span><input id="hour-value" type="number" min="0.01" max="10000000" step="0.01" inputmode="decimal" placeholder="填入实际成本" aria-describedby="return-note"></label>
+<label><span>团队每月预计节省工时（小时）</span><input id="hours-saved" type="number" min="0" max="10000000" step="0.01" inputmode="decimal" placeholder="填全团队合计" aria-describedby="return-note"></label>
+<div class="return-goal"><span>覆盖首年费用每月需节省</span><b id="hours-needed">—</b></div>
+</div>
+<div id="return-result" hidden><div><span>全年节省的工时价值</span><b id="hours-benefit"></b></div><div><span>扣除首年费用后</span><b id="return-net"></b></div><div><span>首年投入回报率</span><b id="return-pct"></b></div></div>
+<div id="return-note" role="status"></div>
+<label id="return-consent" hidden><input id="include-return" type="checkbox"><span>将工时、人工成本及测算结果加入询价清单</span></label>
+</div>
 <div class="bill-summary"><div id="three-year"></div><button class="button primary" id="enquire" aria-haspopup="dialog">生成询价清单 ↗</button></div>
 <p class="hint" id="conditions"></p></div>
 <details class="compare delivery screen" id="delivery"><summary><span>交付与服务保障<small>上线、培训、变更与数据交接</small></span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary>
@@ -2708,6 +2768,7 @@ const englishText={
  "。": ".",
  "｜": " | "
 };
+Object.assign(englishText,{"预算、回报与询价":"Budget, ROI & quote","无需另付建模费":"No extra setup charge","直接使用现有模板，沿用已完成的试点配置，或在订阅、实施约定内调整。交付与约定不符的修正不算新增需求。":"Use existing templates, reuse your pilot setup or request changes covered by your subscription or implementation. Fixes to meet agreed requirements are included.","超出范围，先报价再调整":"New work requires your approval","例如新增审批、重设角色权限或改建表单。我们先确认工作量、调整轮次和验收标准，您同意项目总价后再实施。":"For out-of-scope changes to approvals, roles or forms, we agree on effort, revision rounds and acceptance criteria. Work starts once you approve the project price.","投入回报试算":"Estimate your return","清空":"Clear","填入实际成本":"Enter hourly cost","填全团队合计":"Total team hours","团队每月预计节省工时（小时）":"Team hours saved per month","覆盖首年费用每月需节省":"Monthly hours to break even","全年节省的工时价值":"Annual value of time saved","扣除首年费用后":"Net value after year 1 costs","首年投入回报率":"Year 1 ROI","将工时、人工成本及测算结果加入询价清单":"Include hours, labor costs and results in the quote request"});
 const normalized=s=>s.replace(/\s+/g,' ').trim();
 const english=s=>englishText[normalized(s)]??s;
 const staticLabels=[];
@@ -2734,14 +2795,14 @@ function setLanguage(){
 }
 const planTabs=[...document.querySelectorAll('.program-tabs button')];
 const priceHeaders=[...document.querySelectorAll('.top .only-print,.print-head span')].map(el=>[el,el.textContent]);
-const grants=()=>({basic:early?1000:500,pro:early?10000:5000,increment:early?2000:1000,local:early?40000:20000});
+const grants=(promo=early)=>({basic:promo?1000:500,pro:promo?10000:5000,increment:promo?2000:1000,local:promo?40000:20000});
 const isEnterprise=()=>current==='enterprise';
 const usesCloudTiers=()=>current==='pro'||isEnterprise();
 const cloudBaseGB=()=>isEnterprise()?500:100;
 const canUseOwnModel=()=>current==='local'||isEnterprise();
 const ownModel=()=>canUseOwnModel()&&$('ai-route').value==='own';
-function goal(){
- const g=grants();
+function goal(promo=early){
+ const g=grants(promo);
  if(usesCloudTiers())return g.pro+g.increment*(Math.min(n,20)-1);
  if(current==='local')return g.local+g.increment*Math.min(localExtra,35);
  return g.basic;
@@ -2769,7 +2830,8 @@ const localRows=localRates.map(t=>{
 });
 let localExtra=0;
 const localFee=()=>pricing.annual+localAdded();
-const professionalFee=count=>rates.reduce((acc,[a,b,p])=>acc+p*Math.max(0,Math.min(count,b)-a+1),0);
+const cloudBands=p=>[[1,1,p.first],[2,3,p.next],[4,10,market.cloud[0]],[11,20,market.cloud[1]]];
+const professionalFee=(count,bands=rates)=>bands.reduce((acc,[a,b,p])=>acc+p*Math.max(0,Math.min(count,b)-a+1),0);
 const enterpriseFee=count=>professionalFee(count)+pricing.management;
 const cloudAnnual=count=>isEnterprise()?enterpriseFee(count):professionalFee(count);
 let states={basic:{},pro:{},enterprise:{},local:{}};
@@ -2864,6 +2926,7 @@ function renderMarket(){
 }
 function selectRegion(key){
  if(!markets[key]||region===key)return;
+ clearReturn();
  region=key;market=markets[key];programs=market.programs;
  $('requestInfo').textContent=$('message').textContent='';
  $('needs').value='';
@@ -2898,7 +2961,7 @@ function setHeading(id,title,detail){
 function program(useEarly){
  early=useEarly;
  pricing=programs[early?'early':'standard'];
- rates=[[1,1,pricing.first],[2,3,pricing.next],[4,10,market.cloud[0]],[11,20,market.cloud[1]]];
+ rates=cloudBands(pricing);
  renderMarket();
  document.body.classList.toggle('early',early);
  const active=$(early?'early-tab':'standard-tab');
@@ -3001,8 +3064,8 @@ for(const [size,fee] of [...packs].reverse()){
 // Month-end grant and demand use whole 0.2-point units to avoid floating-point drift.
 const pointUnits=points=>Math.round(points*5);
 const firstGrant=()=>Math.floor(pointUnits(included())/12)/5;
-function offerAI(demand){
- const total=pointUnits(demand),annual=pointUnits(included());
+function offerAI(demand,allowance=included()){
+ const total=pointUnits(demand),annual=pointUnits(allowance);
  let short=Math.max(0,total-annual);
  const peak=$('peak-first');
  if(monthly()){
@@ -3142,6 +3205,95 @@ function estimateServices(row,items){
  if(cost||pending.length)items.push(tr('请确认交付范围、验收标准和项目总价，扣除已沿用的试点配置及订阅或实施费已含的工作。','Please confirm the scope, acceptance criteria and fixed project price, excluding reused pilot settings and work covered by subscription or implementation.'));
  return {cost,pending:pending.length>0,invalid:!!invalidPanel,invalidPanel,note:note.join(tr('',' '))};
 }
+// Estimate a full renewal year without changing the active plan, credits or saved scenario.
+let returnCost=null,returnPartial=false,roiMemo='';
+function renderReview({annual,recurringYear,once,pilot,open,unknown,ai,local,pro,spaces,partial,serviceEstimate,checkFit,additionalGB}){
+ returnCost=(open||serviceEstimate.invalid||serviceEstimate.pending||checkFit||ai.own)?null:Math.round((recurringYear+once+pilot.net)*100)/100;
+ returnPartial=local;
+ renderReturn();
+ $('renew-compare').hidden=!early;
+ if(!early){
+  for(const k of ['renew-label','renew-total','renew-delta','renew-split','renew-rule'])$(k).textContent='';
+  return '';
+ }
+ const label=tr('优惠到期后 · 年度续费预算','Annual renewal after early pricing');
+ $('renew-label').textContent=label;
+ const p=programs.standard;
+ const nextBase=monthly()?(current==='basic'?p.month:p.proMonth)*12:local?p.annual+localAdded():pro?professionalFee(spaces,cloudBands(p))+(isEnterprise()?p.management:0):p.basic;
+ const gift=ai.own?0:goal(false);
+ const deal=ai.own?{cost:0}:open?{pending:true}:offerAI(ai.demand,gift);
+ const storage=local?0:additionalGB/100*p.storage;
+ const pending=open||deal.pending;
+ const annualCost=nextBase+storage+(deal.cost||0);
+ const delta=Math.round((annualCost-recurringYear)*100)/100;
+ const quoteOnly=local||ai.own||checkFit;
+ const sum=unknown?tr('检查用量','Check usage'):pending?tr('待报价','Quote required'):(quoteOnly?tr('参考 ','Est. '):'')+cash(annualCost);
+ const change=pending?'':tr(delta<0?'每年少付 ':'每年多付 ',delta<0?'Annual decrease ':'Annual increase ')+cash(Math.abs(delta))+' ('+Math.abs(delta/recurringYear*100).toFixed(1)+'%)';
+ const mainLabel=local?tr('年授权参考','License estimate'):monthly()?tr('月付 12 期','12 payments'):tr('订阅年费','Annual plan');
+ const parts=[];
+ if(!open){
+   parts.push(mainLabel+' '+cash(annual)+' → '+cash(nextBase));
+   if(!ai.own){
+    parts.push(tr('年赠点数 ','Annual credits ')+fmt(ai.gift)+' → '+fmt(gift));
+    if(ai.demand)parts.push(tr('AI 增购 ','Extra AI ')+cash(ai.cost||0)+' → '+(pending?tr('待报价','Quote required'):cash(deal.cost)));
+   }
+   if(additionalGB&&!local)parts.push(tr('存储扩容 ','Extra storage ')+cash(pricing.storage*additionalGB/100)+' → '+cash(storage));
+ }
+ const note=unknown?tr('请检查 AI 用量。','Check your AI usage.'):pending?tr('超出公开报价范围，需另行确认续费金额。','A custom quote is needed to confirm your renewal cost.'):
+  tr('按相同空间数、付费周期和用量，比较优惠期与到期后首个完整年度。按当前标准价估算，不含试点、实施和定制等一次性费用。','Same spaces, billing cycle and usage for a full year at current standard rates. Excludes one-time costs such as pilot, setup and custom work.')+
+  (local?tr('专属部署需按项目确认。',' Dedicated pricing is subject to assessment.'):'')+
+  (ai.own?tr('自有模型费用另计。',' Private AI priced separately.'):'')+
+  (checkFit?tr('未含可能的升级费。',' Excludes any required upgrade.'):'')+
+  tr('实际以续费报价为准。',' Final rates depend on the renewal quote.');
+ $('renew-total').textContent=sum;
+ $('renew-delta').textContent=change;
+ $('renew-split').replaceChildren(...parts.map(line=>{const node=document.createElement('span');node.textContent=line;return node}));
+ $('renew-split').hidden=!parts.length;
+ $('renew-rule').textContent=note;
+ return [label+' '+sum,change,parts.join(' · '),note].filter(Boolean).join('\n');
+}
+function clearReturn(){
+ $('hour-value').value=$('hours-saved').value='';
+ $('include-return').checked=false;
+ roiMemo='';
+}
+function renderReturn(){
+ const cost=$('hour-value'),saved=$('hours-saved'),rate=+cost.value,hrs=+saved.value;
+ const ready=returnCost!==null&&returnCost>0;
+ const hasRate=cost.validity.valid&&rate>0;
+ const hasHours=saved.validity.valid&&saved.value!=='';
+ const valid=ready&&hasRate&&hasHours;
+ const unit=tr(' 小时',' h');
+ const needed=ready&&hasRate?fmt(Math.ceil(returnCost*100/(rate*12))/100)+unit:'—';
+ const basis=ready?tr('按首年'+(returnPartial?'参考':'')+'费用 '+cash(returnCost)+'估算，计入所选增购、一次性费用及试点抵扣。','Based on '+cash(returnCost)+' in estimated year 1 costs, including any add-ons, one-time charges and pilot credits.'):tr('部分费用尚未确认，请补全试算或先询价。','Complete the cost estimate or request a quote for outstanding items.');
+ $('return-basis').textContent=basis;
+ $('rate-title').textContent=tr('每小时综合人工成本（元）','Labor cost per hour (USD)');
+ $('return-result').hidden=$('return-consent').hidden=!valid;
+ $('hours-needed').textContent=needed;
+ if(!valid)$('include-return').checked=false;
+ roiMemo='';
+ const error=!cost.validity.valid||!saved.validity.valid;
+ $('return-note').textContent=!ready?tr('待报价项目不会按零元计入回报率。','Unpriced items are never treated as free.'):error?tr('每小时成本须大于 0，节省工时可为 0。最多两位小数，上限 1,000 万。','Enter a positive hourly cost and nonnegative hours, up to 10 million with two decimals.') :
+  valid?tr('回报率 =（全年工时价值 − 首年费用）÷ 首年费用。按 12 个月估算，未计内部切换等额外成本。节省工时不等于现金收入。','ROI = (annual time value − year 1 costs) ÷ year 1 costs. Assumes 12 months and excludes internal switching costs. Time saved may not translate to cash savings.'):
+  tr('填入人工成本即可查看每月需节省的工时。再填团队节省工时可估算首年回报。默认不随询价发送。','Enter an hourly cost for break-even hours, then add estimated hours saved for ROI. Inputs stay private by default.');
+ if(!valid){
+  for(const k of ['hours-benefit','return-net','return-pct'])$(k).textContent='';
+  return;
+ }
+ const benefit=Math.round(rate*hrs*12*100)/100;
+ const net=Math.round((benefit-returnCost)*100)/100;
+ const netText=(net<0?'−':'')+cash(Math.abs(net)), pct=fmt(Math.round(net/returnCost*1000)/10)+'%';
+ $('hours-benefit').textContent=cash(benefit);
+ $('return-net').textContent=netText;
+ $('return-pct').textContent=pct;
+ $('return-result').classList.toggle('below',net<0);
+ roiMemo=tr('客户投入回报试算（仅供参考）','Customer ROI estimate (illustrative)')+'\n'+basis+'\n'+
+ tr('人工成本 '+cash(rate)+' / 小时，团队每月预计节省 '+fmt(hrs)+' 小时，每月需节省 '+needed+'才能覆盖首年费用。','Labor cost '+cash(rate)+'/hour. Monthly hours saved '+fmt(hrs)+'. Break-even '+needed+'/month.')+'\n'+
+ tr('全年工时价值 '+cash(benefit)+'，扣除首年费用后 '+netText+'，首年回报率 '+pct+'。','Annual value '+cash(benefit)+', net value '+netText+', year 1 ROI '+pct+'.');
+}
+for(const id of ['hour-value','hours-saved'])$(id).addEventListener('input',renderReturn);
+$('return-clear').onclick=()=>{clearReturn();renderReturn()};
+
 function budget(){
  const local=current==='local',pro=usesCloudTiers(),spaceOpen=(pro&&n>20)||(local&&localOpen());
  const ai=renderAI(),open=spaceOpen||ai.pending;
@@ -3290,16 +3442,21 @@ function budget(){
  $('conditions').textContent=abroad()?(open?(unknown?'Check AI usage before requesting a quote. ':'Known costs only. Request a full quote. '):'Assumes the same rates and usage each year. Setup costs apply once. ')+(monthly()?'Based on 12 payments with monthly credits. ':'')+(early?'Early rates and credits apply to renewals and new spaces for 24 months. Other add-ons use current rates. '+(pilot.active?'Confirm eligibility and start date before the pilot. ':''):'')+'Final terms depend on your quote and contract.':(open?(unknown?'请检查 AI 用量后再生成清单。':'仅列已知费用，待确认协议报价后汇总。'):'按每年价格和用量不变估算，一次性费用只计入首年。')+
  (monthly()?'按连续月付 12 个月估算，赠点逐月发放。':'')+(early?'24 个月内续订、增订空间沿用早期阶梯价和赠点，其他增购按购买时报价。':'')+(pilot.active&&early?'请在试点前确认早期价资格及起算日。':'')+'以正式报价和合同为准。';
  budgetSummary=abroad()?(early?'Early access':'Standard')+' · '+regionLabel()+' · '+plan+' · '+spaceCount(spaces)+'\n'+$('year-one').textContent+' '+subtotal+(open?'':' · '+$('year-two').textContent+' '+cash(recurringYear))+(paymentNote?'\n'+paymentNote:'')+(scope?'\n'+scope:''):(early?'早期客户':'标准价格')+' · '+regionLabel()+' · '+plan+' · '+fmt(spaces)+' 个空间\n'+$('year-one').textContent+' '+subtotal+(open?'':'，'+$('year-two').textContent+' '+cash(recurringYear))+(paymentNote?'\n'+paymentNote:'')+(scope?'\n'+scope:'');
+  const renewalMemo=renderReview({annual,recurringYear,once,pilot,open,unknown,ai,local,pro,spaces,partial,serviceEstimate,checkFit,additionalGB});
+  if(renewalMemo)budgetSummary+='\n'+renewalMemo;
   const delivery=local?'\n'+tr('意向部署环境 · ','Preferred environment · ')+$('hosting').selectedOptions[0].textContent+'\n'+
    tr('请评估部署复杂度，分别确认年授权、一次性实施、续费和可选运维费用，列明 Linkincrease 团队负责的建模范围、修改轮次和验收标准。','Please assess deployment complexity and quote the license, setup, renewals and optional operations separately. Specify which workflow changes Linkincrease will handle, the revision rounds and acceptance criteria.'):
    tr('\n云端存储 · ','\nCloud storage · ')+capacityText+
-   tr('\n请列明 Linkincrease 团队负责的建模与调整范围，额外工作请先报价。','\nPlease specify which workflow setup and changes Linkincrease covers and quote any extra work in advance.');
+   tr('\n业务建模与变更由 Linkincrease 负责。','\nLinkincrease handles workflow setup and changes.');
+ const scopeRequest=tr('\n请区分标准模板、可复用的试点配置、已含建模与额外需求。按约定修正不重复计费。请列明调整轮次、验收标准、响应时间和额外工作的项目总价，待我方确认后实施。','\nPlease distinguish standard templates, reusable pilot work, included setup and additional requests. Do not charge again for fixes to meet agreed requirements. Specify revision rounds, acceptance criteria, response times and a fixed price for extra work. Please wait for our approval.');
  const pilotDelivery=abroad()?(pilot.active?'\n\nSix-week pilot · one process, one FlowSpace and one or two partners.\nPlease confirm scope, training, AI credits, results report, acceptance criteria, credits at signing and eligibility. '+(pilot.reuse?'We will reuse the pilot setup. Please exclude it from configuration charges.':'Please quote any new setup separately.'):''):pilot.active?'\n\n'+pilot.name+' · 6 周，1 个场景、1 个 FlowSpace、1–2 家协作企业。\n请确认配置范围、培训、AI 体验额度、验证报告、验收标准、签约抵扣及优惠适用条件。'+(pilot.reuse?'将复用试点空间的配置，请勿重复收取建模费。':'如需重新建模，请按额外委托清单报价。'):'';
  extraText=abroad()?'\n'+ai.summary+delivery+pilotDelivery+(items.length?'\n\nOptional services\n'+items.join('\n'):'')+'\n\n'+budgetSummary+(once?(local?'\nEstimated setup and custom work ':serviceEstimate.pending?'\nKnown one-time implementation and customization costs ':'\nOne-time implementation and customization ')+cash(once)+'.':'')+(open?'':'\nYear 2 assumes unchanged rates and usage.'+(pilot.active?' Pilot fees and credits apply only once.':''))+'\n'+periodText+'.':'\n'+ai.summary+delivery+pilotDelivery+(items.length?'\n\n增购与服务需求\n'+items.join('\n'):'')+'\n\n'+budgetSummary+(once?(local?'\n一次性实施与定制费用估算 ':serviceEstimate.pending?'\n已知一次性实施与定制费用小计 ':'\n一次性实施与定制费用合计 ')+cash(once)+'。':'')+(open?'':'\n次年按相同价格及用量测算。'+(pilot.active?'试点费和抵扣不重复计算。':''))+'\n'+periodText+'。';
+ extraText+='\n'+scopeRequest;
 }
 
 // 数量不合法时暂停显示旧预算，以免客户把上一笔金额当作本次报价。
 function flagQuantity(el,message,space=false){
+ $('renew-compare').hidden=true;returnCost=null;renderReturn();
  el.setCustomValidity(message);
  const feedback=$(el.id+'-feedback');
  feedback.textContent=message;feedback.hidden=false;
@@ -3743,6 +3900,7 @@ $('print').onclick=()=>window.print();
 document.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>set(+b.dataset.count));
 document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{states[current].monthly=b.dataset.pay==='month';update()});
 $('reset').onclick=()=>{
+ clearReturn();
  pilotChoice=newPilot();
  carrySource=null;$('carry').hidden=true;states[current]={};loadOptions();
  if(current==='local')setLocalTotal(pricing.spaces);else if(usesCloudTiers())set(1);else update();
@@ -3789,6 +3947,7 @@ function openRequest(kind,title,prepare){
   }
  $('requestMore').open=false;
  prepare();
+ if(kind==='subscription' && $('include-return').checked && roiMemo)$('message').textContent+='\n\n'+roiMemo;
   if(kind==='subscription'&&current==='local'){
     $('requestInfo').textContent+='\n'+tr('部署环境 · ','Hosting · ')+$('hosting').selectedOptions[0].textContent;
   }
