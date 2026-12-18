@@ -397,30 +397,18 @@ dialog .actions{display:flex;margin-top:12px;justify-content:flex-end;flex-wrap:
 }
 /* Pricing programme */
 .program-bar{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
-.program-tabs{display:flex;gap:4px;padding:5px;border-radius:14px;background:#edf4fd}
-.program-tabs button{min-height:44px;padding:0 24px;border-radius:10px;color:#37577f;font-weight:var(--medium)}
-.program-tabs button[aria-selected=true]{background:#1069df;color:#fff;box-shadow:0 3px 9px #1858ac22}
-.program-tabs button[aria-selected=false]:hover{background:#fff}
 .program-note{color:#49668c;font-size:var(--meta);line-height:1.65}
 .program-note b,.allowance{font-weight:var(--semibold);color:#155fbb}
 .program-note b{margin-right:1em}
 #plans{scroll-margin-top:110px}
-#plans .perk{color:#155fbb;font-weight:var(--medium)}
 .allowance{font-size:var(--meta);display:block;margin-bottom:4px}
 @media screen and (max-width:660px){
- .program-tabs{width:100%}.program-tabs button{flex:1;padding:0 4px;font-size:15px}
  .program-note b{display:block}
  #plans{scroll-margin-top:160px}
 }
 @media print{
  .program-bar{display:none}
- body.early .program-bar{display:block;margin:0 0 4mm}
- .program-tabs{display:none}
  .program-note,.allowance{font-size:9pt}
- body.early .top{margin-bottom:6mm}
- body.early .intro{padding-bottom:4mm}
- body.early .plan ul{gap:2px}
- body.early .plan li{line-height:1.45}
 }
 .value-guide{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:var(--gap)}
 .value-guide b{margin-bottom:.38em;font-weight:var(--semibold)}
@@ -561,13 +549,11 @@ dialog{max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contai
  .end{margin-top:4mm;font-size:10pt}
 }
 #capacity{display:block;color:#235c99;font-weight:var(--medium);margin-top:.5em}
-#change-price{color:#165fac;min-height:44px;display:flex;align-items:center;margin-left:auto}
 #reset{margin-left:4px}
 .intro p{text-wrap:pretty}
 @media screen and (max-width:660px){
  .tools{justify-content:space-between}
  #reset{margin-left:0}
- #change-price{order:4;margin-left:0}
  #cycle-note{order:5}
  .estimate .quote-links{width:100%}
  .estimate #label{max-width:none;width:100%;text-wrap:balance}
@@ -608,7 +594,6 @@ dialog{max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contai
  .intro{margin-top:0}
  .intro p{margin-top:12px;line-height:1.7}
  .program-bar{margin-top:3px;justify-content:flex-start}
- .program-tabs button{min-height:40px}
  .program-note{line-height:1.7}
  .value-guide{display:none}
  .plan{padding:clamp(20px,1.75vw,34px)}
@@ -629,8 +614,7 @@ dialog{max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contai
  #summary{margin-top:clamp(24px,2.3vw,46px)}
  .block-head,.faq-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;flex-direction:row}
  .tools{gap:10px 18px;margin-top:16px}
- #change-price,#reset{display:flex;align-items:center;min-height:44px;color:#155ea9;margin-left:0}
- #change-price{margin-left:auto}
+ #reset{display:flex;align-items:center;min-height:44px;color:#155ea9;margin-left:auto}
  #reset{color:#536a85}
  #pay{background:#eef4fc;border-radius:12px;gap:2px;padding:4px}
  #pay button{min-width:66px;min-height:40px;font-weight:var(--medium);border-radius:9px}
@@ -712,8 +696,6 @@ dialog{max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contai
  .hero>.wrap{gap:16px}
  .intro p{font-size:15px;line-height:1.75;margin-top:10px}
  .program-bar{margin-top:0;gap:8px}
- .program-tabs{padding:4px}
- .program-tabs button{font-size:14px}
  .program-note{font-size:13px}
  .program-note b{display:inline;margin-right:.45em}
  .plan-picker{display:grid;grid-template-columns:1fr 1.04fr 1fr;gap:5px}
@@ -732,8 +714,7 @@ dialog{max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contai
  .tools{gap:6px 10px}
  #pay button{min-width:45px;padding:3px 8px}
  #cycle-note{order:4;line-height:1.65}
- #change-price,#reset{order:0;font-size:13px}
- #change-price{margin-left:auto}
+ #reset{order:0;font-size:13px}
  .quote{margin-top:14px}
  .block-head{gap:12px}
  .quote-links{width:100%;margin-top:16px}
@@ -769,7 +750,7 @@ dialog{max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contai
  .plan-actions{gap:7px}
  .plan-actions button{font-size:13px}
  .tools{gap:4px}
- #change-price,#reset{font-size:12px}
+ #reset{font-size:12px}
  .mobile-links a{padding:0 5px}
  .faq-filters button{font-size:12px;padding:0 3px}
  .addon-foot .counter button{width:36px}
@@ -795,7 +776,6 @@ dialog{max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contai
  .plan-picker{margin-bottom:-3px}
  .program-note b{margin-right:0}
  .tools{column-gap:14px}
- .tools #change-price{margin-left:auto}
 }
 @media screen and (max-width:374px){.tools{column-gap:5px}}
 
@@ -1128,8 +1108,6 @@ dialog{max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contai
  #quote-board:not(.expanded) .local-result #explain,#quote-board.expanded #local-brief{display:none}
  #local-brief{font-size:var(--base);color:#254e7b}
  .plan .cost{flex-wrap:wrap;gap:3px .45em}
- .plan .was{font-size:var(--meta);color:#587495;line-height:1.55}
- .plan .cost .was:not([hidden]){flex-basis:100%}
  .plan .secondary{font-size:var(--meta)}
  .hero .space-help{margin:0;background:#f2f7fe}
  .space-help .examples{margin:22px 0 0}
@@ -1499,9 +1477,9 @@ html[lang=en] .currency-sign{letter-spacing:0}
  .plan .plan-actions>*{padding-inline:4px;font-size:var(--meta);min-height:46px;line-height:1.35;text-align:center;white-space:nowrap;border-radius:10px}
  .plan .plan-actions button,.quote-links a+a{background:#fff;box-shadow:inset 0 0 0 1px #cbdff9;color:#105bb5;justify-content:center;font-weight:var(--medium)}
  .plan .plan-actions .button,.quote-links a{font-weight:var(--medium)}
- .button.primary,.program-tabs button[aria-selected=true],.choice button[aria-pressed=true],.picks button[aria-pressed=true],.estimate-tabs button[aria-pressed=true]{background:var(--action-blue);color:white}
- .program-tabs,.choice,#pay,.estimate-tabs,.pilot-select .picks{padding:4px;border-radius:12px;gap:3px}
- .choice button,.program-tabs button,.estimate-tabs button,.pilot-select .picks button{min-height:40px;border-radius:9px;line-height:1.3}
+ .button.primary,.choice button[aria-pressed=true],.picks button[aria-pressed=true],.estimate-tabs button[aria-pressed=true]{background:var(--action-blue);color:white}
+ .choice,#pay,.estimate-tabs,.pilot-select .picks{padding:4px;border-radius:12px;gap:3px}
+ .choice button,.estimate-tabs button,.pilot-select .picks button{min-height:40px;border-radius:9px;line-height:1.3}
  .plan-actions button,.disclose,.close-service,.quote-links a,.button,.picks button{touch-action:manipulation}
  .block-head h2,.bill-heading h3,.services-head h2,.faq h2{line-height:1.36;text-wrap:balance}
  .price-context{display:inline-block;vertical-align:middle;font-size:var(--meta);margin-left:.4em;letter-spacing:0;line-height:1.5;white-space:nowrap}
@@ -1512,10 +1490,10 @@ html[lang=en] .currency-sign{letter-spacing:0}
  .bill-heading a,.services-head b{white-space:nowrap}
  .bill-heading a{flex-shrink:0}
  .tools #reset{gap:6px}
- #reset,#change-price,.bill-heading a,.services-head b,.sample-actions button,#audit-example{border-radius:8px;font-weight:var(--medium)}
+ #reset,.bill-heading a,.services-head b,.sample-actions button,#audit-example{border-radius:8px;font-weight:var(--medium)}
  #pay{display:grid;grid-template-columns:1fr 1fr;flex-shrink:0}
- #pay button,.tools #reset,.tools #change-price,.picks button,.choice button,.estimate-tabs button{white-space:nowrap}
- #change-price,#reset{justify-content:center;padding:0 6px}
+ #pay button,.tools #reset,.picks button,.choice button,.estimate-tabs button{white-space:nowrap}
+ #reset{justify-content:center;padding:0 6px}
  #reset{color:#425e82}
  .tools{gap:8px 12px}
  .estimate{justify-content:space-between}
@@ -1552,7 +1530,6 @@ html[lang=en] .currency-sign{letter-spacing:0}
  .service-menu em{white-space:nowrap}
  #see-validity,.answers a[href="#pilot"]{display:flex;width:fit-content;margin-top:4px}
  .plan .plan-actions button{min-width:0}
- .program-tabs{flex-shrink:0}
  .service-menu button{gap:7px}
  .service-menu .has-value:not([aria-expanded=true]){border-color:#bfd6f6}
  .service-menu button[aria-expanded=true]{border-color:#82b3f0;background:#eff6ff}
@@ -1586,7 +1563,7 @@ html[lang=en] .currency-sign{letter-spacing:0}
 }
 @media screen and (hover:hover){
  .plan .plan-actions button:hover,.quote-links a+a:hover,#close:hover{background:#e7f2ff;color:#0b55af}
- .plan-actions .button:not(.primary):hover,#reset:hover,#change-price:hover,.pilot-intro .button:hover{color:#0d55a6;background:#deedff}
+ .plan-actions .button:not(.primary):hover,#reset:hover,.pilot-intro .button:hover{color:#0d55a6;background:#deedff}
  .button.primary:hover{background:#0b55b7}
  .choice button[aria-pressed=false]:hover,.picks button[aria-pressed=false]:not(:disabled):hover,.estimate-tabs button[aria-pressed=false]:hover,.faq-filters button[aria-pressed=false]:hover,.top nav a:not([aria-current]):hover{background:#e1eeff;color:#124e98}
  .mobile-links a[aria-current]:hover{color:white}
@@ -1617,11 +1594,9 @@ html[lang=en] .currency-sign{letter-spacing:0}
 }
 @media screen and (max-width:900px){
  .estimate #label{min-height:0}
- .tools{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 8px}
+ .tools{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 8px}
  #cycle-note,.tools:has(#pay[hidden]) #cycle-note{grid-column:1/-1;grid-row:2;line-height:1.55}
- .tools #change-price{justify-self:end;grid-column:2}
- .tools #reset{grid-column:3}
- .tools:has(#pay[hidden]){grid-template-columns:1fr auto auto}
+ .tools #reset{grid-column:2}
  .tools:has(#pay[hidden]) #cycle-note{grid-row:1;grid-column:1}
  .tools:has(#pay[hidden]) button{grid-row:1}
  .answers details:not([open])>summary{height:auto}
@@ -1633,18 +1608,12 @@ html[lang=en] .currency-sign{letter-spacing:0}
  html[lang=en] .mobile-links{grid-template-columns:1fr 1.5fr 1.32fr 1fr .86fr}
  .mobile-links a{min-width:0;white-space:nowrap}
  .top nav .region-picker button{min-height:40px}
- .program-tabs button{min-height:40px}
  #calc-title{font-size:clamp(21px,5.8vw,26px);justify-content:space-between;gap:6px}
  #calc-title .price-context{font-size:13px;padding:4px 7px}
  .tools{gap:6px}
- .tools #change-price,.tools #reset{padding:0 3px;font-size:13px}
+ .tools #reset{padding:0 3px;font-size:13px}
  .tools #reset{gap:4px}
  #pay button{min-width:44px;padding-inline:6px}
- .tools:has(#pay[hidden]){grid-template-columns:1fr 1fr;gap:8px}
- .tools:has(#pay[hidden]) #cycle-note{grid-row:2;grid-column:1/-1}
- .tools:has(#pay[hidden]) #change-price{grid-column:1}
- .tools:has(#pay[hidden]) #reset{grid-column:2}
- .tools:has(#pay[hidden]) button{width:100%;margin:0;background:#f2f7fd}
  #carry-tools{gap:8px}
  #carry{width:100%}
  .plan .plan-actions>*{font-size:14px}
@@ -1681,11 +1650,6 @@ html[lang=en] .currency-sign{letter-spacing:0}
  #request .button{font-size:14px}
 }
 @media screen and (max-width:424px){
- html[lang=en] .tools:has(#pay:not([hidden])){grid-template-columns:1fr 1fr}
- html[lang=en] #pay{grid-row:1;grid-column:1/-1}
- html[lang=en] #pay button{flex:1}
- html[lang=en] .tools:has(#pay:not([hidden])) :is(#change-price,#reset){grid-row:2;grid-column:auto;justify-self:stretch;background:#eff6ff;margin:0}
- html[lang=en] .tools:has(#pay:not([hidden])) #cycle-note{grid-row:3}
 }
 @media screen {
  .matrix section:nth-child(-n+2) p > span{display:block;min-width:0;text-wrap:balance}
@@ -1755,9 +1719,7 @@ html[lang=en] .currency-sign{letter-spacing:0}
   .common-perks li:before{content:"";width:.38em;height:.67em;position:absolute;top:.27em;left:.22em;transform:rotate(45deg);border:solid #186fd2;border-width:0 1.7px 1.7px 0}
   .plans .plan .cost{align-content:flex-start}
   .plans .dedicated .project-price{align-items:center}
-  .plans .dedicated .project-price>b{display:flex;align-items:center;min-height:clamp(42.55px,3.29vw,59.8px)}
-  body:not(.early) .plans .dedicated .project-price>b{min-height:0}
-  .plan #pro-trial{color:#105dbb;font-weight:var(--medium);min-height:1.6em;padding:0 0.1em;text-decoration:underline;text-underline-offset:3px}
+  .plans .dedicated .project-price>b{display:flex;align-items:center;min-height:0}
   .hero #use-cases,.hero #compare,.hero .space-help{margin:0;padding-block:0;background:#f2f7fe}
   .use-grid,#growth-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
   .use-grid>div,.growth-demo{padding:1.1em;background:white;border-radius:12px}
@@ -1808,27 +1770,21 @@ html[lang=en] .currency-sign{letter-spacing:0}
   .plans .dedicated .project-price{flex-wrap:wrap;gap:0}
   .plans .dedicated .project-price>b{font-size:15pt}
   .project-price #license-ref{font-size:9pt}
-  .pro #pro-service:after{content:"30 天免费试用"}
-  html[lang=en] .pro #pro-service:after{content:"30-day free trial"}
-  body:not(.early) .pro #pro-service:after{content:none}
   .plans .dedicated .project-price{white-space:normal}
   .plans .plan .cost{margin-top:1mm}
   .plans .plan ul{margin-top:1.35mm}
   #print-hosting:not([hidden]){display:block!important;margin-top:2mm;color:#32577d;font-size:9pt}
 }
 
-/* Scope, post-promotion renewal and optional customer ROI */
+/* Service scope and optional customer ROI */
 .scope-guide,.return-grid,#return-result{display:grid;gap:var(--gap);grid-template-columns:repeat(3,minmax(0,1fr))}
 .scope-guide{grid-template-columns:repeat(2,minmax(0,1fr));margin:1em 0 1.35em}
 .scope-guide>div{background:#f3f7fe;border-radius:14px;padding:1em 1.25em}
-.scope-guide strong,.renew-title strong,.return-head strong{font-weight:var(--semibold);color:#193e70;font-size:var(--base)}
-.scope-guide p,#renew-rule,#return-note,#return-basis,#return-consent{color:#4c6583;font-size:var(--meta);line-height:1.65;margin:5px 0 0;max-width:none}
-#renew-compare,#return-box{grid-column:1/-1;min-width:0;background:white;border-radius:14px;padding:clamp(16px,1.5vw,26px);font-variant-numeric:tabular-nums}
-.renew-title,.return-head,#renew-split{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center}
-.renew-title b,#hours-needed,#return-result b{font-size:clamp(19px,1.5vw,26px);font-weight:var(--semibold);color:#105fca;overflow-wrap:anywhere}
-#renew-delta{margin-left:auto;color:#345b89;font-size:var(--meta)}
-#renew-split{margin:.7em 0 .4em;gap:7px 12px}
-#renew-split span{background:#f0f6ff;padding:5px 10px;border-radius:7px;color:#244f84;font-size:var(--meta)}
+.scope-guide strong,.return-head strong{font-weight:var(--semibold);color:#193e70;font-size:var(--base)}
+.scope-guide p,#return-note,#return-basis,#return-consent{color:#4c6583;font-size:var(--meta);line-height:1.65;margin:5px 0 0;max-width:none}
+#return-box{grid-column:1/-1;min-width:0;background:white;border-radius:14px;padding:clamp(16px,1.5vw,26px);font-variant-numeric:tabular-nums}
+.return-head{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center}
+#hours-needed,#return-result b{font-size:clamp(19px,1.5vw,26px);font-weight:var(--semibold);color:#105fca;overflow-wrap:anywhere}
 .return-head{justify-content:space-between}
 #return-clear{background:#edf5ff;padding:6px 14px;min-height:36px;color:#145fc4;border-radius:9px;font-size:var(--meta)}
 .return-grid{align-items:end;margin:1em 0 .65em}
@@ -1844,17 +1800,11 @@ html[lang=en] .currency-sign{letter-spacing:0}
 #return-consent input{flex:none;width:18px;height:18px;accent-color:#1564d6;margin:0}
 @media screen and (max-width:820px){
  .scope-guide,.return-grid,#return-result{grid-template-columns:minmax(0,1fr);gap:12px}
- #renew-delta{margin:0;width:100%}
- .renew-title{display:grid;gap:3px}
- #renew-split{display:grid;gap:4px}
  #return-result{padding:12px}
  #return-result>div{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
 }
 @media print{
- #return-box,.scope-guide,#renew-split,#renew-rule{display:none!important}
- #renew-compare{padding:1.4mm 2mm;break-inside:avoid}
- #renew-compare .renew-title>*{font-size:9pt}
- #renew-compare .renew-title{gap:1mm 3mm}
+ #return-box,.scope-guide{display:none!important}
 }
  
 /* Enterprise fee details use the same disclosure and spacing as the plan comparison. */
@@ -1887,22 +1837,22 @@ html[lang=en] .currency-sign{letter-spacing:0}
 @media print{#enterprise-breakdown #governance-included{font-size:8.5pt;line-height:1.3}#enterprise-breakdown{break-inside:avoid}}
 /* 同一层级共用字号和字重。区域切换只改变字族，金额保持等宽数字。 */
 :root{
- --ui:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",DeckSans,sans-serif;
+ --ui:LIInterDigits,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",DeckSans,sans-serif;
  --regular:400;--medium:500;--semibold:600;
  --display:clamp(34px,3.15vw,54px);--section:clamp(27px,2.1vw,36px);
  --small-heading:clamp(17px,1.25vw,21px);--lead:clamp(16px,1.2vw,20px);
  --amount:clamp(36px,2.78vw,48px);--estimate:clamp(44px,4vw,64px);--subtotal:clamp(25px,2vw,34px);
  --control:var(--meta);--compact:var(--meta);
 }
-:root[lang=en]{--ui:system-ui,"Segoe UI",Arial,sans-serif}
+:root[lang=en]{--ui:LIInterDigits,system-ui,"Segoe UI",Arial,sans-serif}
 h1,h2,h3,h4,b,strong{font-weight:var(--semibold)}
 body,button,input,select,textarea{font-family:var(--ui)}
 body,small,textarea{font-weight:var(--regular)}
 button,input,select,.button{font-weight:var(--medium)}
-.plan .secondary,.plan .secondary #enterprise-fee,.project-price #license-ref,.plan .was,.tariff-period,
+.plan .secondary,.plan .secondary #enterprise-fee,.project-price #license-ref,.tariff-period,
 .return-grid label,.return-grid .return-goal,#return-result>div,.price-context,.pilot-intro h2 span{font-weight:var(--regular)}
-.plan-actions .button,.plan .plan-actions button,.plan #pro-trial,.plan .gov-link,.quote-links a,.quote-links a+a,
-.top nav .region-picker button,.top nav a,.mobile-links a,.program-tabs button,.choice button,.plan-picker button,
+.plan-actions .button,.plan .plan-actions button,.plan .gov-link,.quote-links a,.quote-links a+a,
+.top nav .region-picker button,.top nav a,.mobile-links a,.choice button,.plan-picker button,
 #pay button,.faq-filters button,.picks button,.estimate-tabs button,.pilot-intro .button,.sample-actions button,
 #enquire,.fold-action,.service-menu em,.disclose,.close-service,.answers summary,.case-action{font-weight:var(--medium)}
 :root :is(button[aria-pressed=true],button[aria-selected=true],a[aria-current]){font-weight:var(--semibold)}
@@ -1912,15 +1862,15 @@ button,input,select,.button{font-weight:var(--medium)}
  :root :is(#calc-title,.extras>h2,.services-head h2,.faq h2,.block-head h2){font-size:var(--section);line-height:1.35}
  :root :is(#pilot-heading,.plan-heading h2,.pricing-input .sum h3,#label,#bill-label,#requestHeading,.extra-grid h3){font-size:var(--subhead);line-height:1.4}
  :root :is(#examples-heading,.case-list strong,.service-menu strong,.space-help>summary,.compare>summary,#pilot-title){font-size:var(--small-heading);line-height:1.45}
- :root :is(.answers summary,.answers p,.matrix h3,.pilot-guide h3,#pilot-terms>summary,#aiTools summary,#requestMore summary,.service-menu b,#included-strip b,.bill-row,.bill-row b,.program-tabs button){font-size:var(--base)}
- :root :is(.plans .plan li,.plans .plan .who,.plans .plan .secondary,.plan .cost .tariff-period,.plan .was,.project-price #license-ref,.program-note,.common-perks,.matrix p,.service-menu span,.included-info span,#requestInfo,.price-context,#calc-title .price-context,#bill-label .price-context){font-size:var(--meta)}
- :root :is(.plan .plan-actions>*,.plan .plan-actions button,.quote-links a,.quote-links a+a,.top nav a,.top nav button,.top nav .region-picker button,.faq-filters button,.fold-action,#aiTools .fold-action,#requestMore .fold-action,#pilot-terms .fold-action,.service-menu em,.case-list button .case-action,.tools #change-price,.tools #reset,.picks button,.estimate-tabs button,.choice button,.pilot-intro .button,.pilot-actions button,.close-service,.disclose,#enquire,#request .button){font-size:var(--control)}
+ :root :is(.answers summary,.answers p,.matrix h3,.pilot-guide h3,#pilot-terms>summary,#aiTools summary,#requestMore summary,.service-menu b,#included-strip b,.bill-row,.bill-row b){font-size:var(--base)}
+ :root :is(.plans .plan li,.plans .plan .who,.plans .plan .secondary,.plan .cost .tariff-period,.project-price #license-ref,.program-note,.common-perks,.matrix p,.service-menu span,.included-info span,#requestInfo,.price-context,#calc-title .price-context,#bill-label .price-context){font-size:var(--meta)}
+ :root :is(.plan .plan-actions>*,.plan .plan-actions button,.quote-links a,.quote-links a+a,.top nav a,.top nav button,.top nav .region-picker button,.faq-filters button,.fold-action,#aiTools .fold-action,#requestMore .fold-action,#pilot-terms .fold-action,.service-menu em,.case-list button .case-action,.tools #reset,.picks button,.estimate-tabs button,.choice button,.pilot-intro .button,.pilot-actions button,.close-service,.disclose,#enquire,#request .button){font-size:var(--control)}
  :root :is(.plan .plan-actions>*,.quote-links a,.pilot-actions button,#enquire,#request .button){font-weight:var(--medium)}
  :root :is(.mobile-links a,.mobile-links a[href="#summary"],.plan-picker button,.plan-picker strong,.pricing-input .tiers div,.pricing-input .tiers div [role=columnheader]){font-size:var(--compact)}
  :root .plans .plan:not(.dedicated) .cost>b{font-size:var(--amount)}
  :root :is(.plans .dedicated .project-price>b,.case-cost b,.totals>div strong,.extra-grid .cost b,.estimate .number .negotiated){font-size:var(--subtotal)}
  :root .number b:not(.negotiated){font-size:var(--estimate)}
- :root :is(.pilot-price strong,.pilot-amounts strong,.renew-title b,#hours-needed,#return-result b,#allowance,.ai-offer strong){font-size:var(--subhead)}
+ :root :is(.pilot-price strong,.pilot-amounts strong,#hours-needed,#return-result b,#allowance,.ai-offer strong){font-size:var(--subhead)}
  :root :is(.data-days input,.counter input,.ai-fields input,#peak input,.return-grid input,#request textarea){font-size:max(16px,var(--base))}
 }
 @media screen and (max-width:1240px){:root{--control:13px}}
@@ -1930,6 +1880,104 @@ button,input,select,.button{font-weight:var(--medium)}
  :root[lang=en]{--display:clamp(22px,6.3vw,32px)}
 }
 @media screen and (max-width:380px){:root{--section:20px;--subhead:17px;--meta:13px;--subtotal:20px;--estimate:35px;--compact:12px}}
+
+/* Inter variable digits · tabular figures
+Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION AND CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+@font-face{font-family:LIInterDigits;src:url(data:font/woff2;base64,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) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0030-0039;font-feature-settings:"tnum" 1}
+body,button,input,textarea,select,table,svg text{font-variant-numeric:lining-nums tabular-nums}
 </style>
 </head>
 <body id="top">
@@ -1962,10 +2010,6 @@ button,input,select,.button{font-weight:var(--medium)}
 
 </div>
 <div class="program-bar" id="pricing" hidden>
-<div class="program-tabs" role="tablist" aria-label="选择报价方案">
-<button type="button" role="tab" id="early-tab" aria-controls="plans" aria-selected="true">早期客户价格</button>
-<button type="button" role="tab" id="standard-tab" aria-controls="plans" aria-selected="false" tabindex="-1">标准价格</button>
-</div>
 <p class="program-note" aria-live="polite" id="program-note"></p>
 </div>
 <div class="plan-picker screen" role="group" aria-label="选择版本，查看年费和权益">
@@ -1973,25 +2017,25 @@ button,input,select,.button{font-weight:var(--medium)}
 <button data-plan="pro">专业版<strong id="pick-pro"></strong></button>
 <button data-plan="enterprise">企业版<strong id="pick-enterprise"></strong></button>
 <button data-plan="local">专属部署版<strong id="pick-local"></strong></button></div>
-<div class="plans" id="plans" role="tabpanel" aria-labelledby="standard-tab" data-enter>
+<div class="plans" id="plans" data-enter>
 <article class="plan">
 <div class="plan-heading"><svg class="art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18"/></svg><h2>基础版</h2></div>
 <p class="who">用现成模板收集资料、跟进进度</p>
-<p class="cost"><b id="basic-annual">6,999</b><span class="tariff-period" data-period="年">元 / 年</span><span class="was screen" id="was-basic"></span></p><p class="secondary">也可月付 <span id="basic-monthly">699 元</span></p>
+<p class="cost"><b id="basic-annual">7,999</b><span class="tariff-period" data-period="年">元 / 年</span></p><p class="secondary">也可月付 <span id="basic-monthly">799 元</span></p>
 <ul><li>1 个空间，含 20 GB 存储</li><li>用标准表单记录进度、汇总报表</li><li><span id="gift-basic"></span></li><li>免费试用 30 天，含在线指导</li></ul>
 <div class="plan-actions"><a class="button" data-mode="basic" href="#calculator" aria-label="试算基础版费用">试算费用</a><button type="button" data-contact="basic" aria-haspopup="dialog">申请免费试用 ↗</button></div>
 </article>
 <article class="plan pro">
 <div class="plan-heading"><svg class="art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 6h7v5h9M4 18h7v-7"/><circle cx="4" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="11" r="2"/></svg><h2>专业版</h2></div>
 <p class="who">按企业流程分工、复核与交接</p>
-<p class="cost"><b id="pro-annual">39,999</b><span class="tariff-period" data-period="年起">元 / 年起</span><span class="was screen" id="was-pro"></span></p><p class="secondary">单空间可月付 <span id="pro-monthly">3,999 元</span></p>
-<ul><li>首个空间含 100 GB 存储</li><li>跨空间关联资料，减少重复录入</li><li><span id="gift-pro"></span></li><li><span id="pro-service"></span><button type="button" id="pro-trial" class="screen" aria-haspopup="dialog" hidden></button></li></ul>
+<p class="cost"><b id="pro-annual">39,999</b><span class="tariff-period" data-period="年起">元 / 年起</span></p><p class="secondary">单空间可月付 <span id="pro-monthly">3,999 元</span></p>
+<ul><li>首个空间含 100 GB 存储</li><li>跨空间关联资料，减少重复录入</li><li><span id="gift-pro"></span></li><li><span id="pro-service"></span></li></ul>
 <div class="plan-actions"><a class="button primary" data-mode="pro" href="#calculator" aria-label="试算专业版费用">试算费用</a><button type="button" data-contact="pro" aria-haspopup="dialog">预约业务演示 ↗</button></div>
 </article>
 <article class="plan enterprise">
 <div class="plan-heading"><svg class="art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="5" rx="1.2"/><path d="M12 7.5v4M5 16v-4.5h14V16"/><rect x="2" y="16" width="6" height="5" rx="1.2"/><rect x="16" y="16" width="6" height="5" rx="1.2"/></svg><h2>企业版</h2></div>
 <p class="who">总部统一管理，各组织独立执行</p>
-<p class="cost"><b id="enterprise-annual">99,999</b><span class="tariff-period" data-period="年起">元 / 年起</span><span class="was screen" id="was-enterprise"></span></p><p class="secondary" id="governance-price"><span>含企业级治理与服务年费</span> <b id="enterprise-fee">60,000 元</b></p>
+<p class="cost"><b id="enterprise-annual">119,999</b><span class="tariff-period" data-period="年起">元 / 年起</span></p><p class="secondary" id="governance-price"><span>含企业级治理与服务年费</span> <b id="enterprise-fee">80,000 元</b></p>
 <ul><li>首个空间含 500 GB 存储</li><li>含专业版功能，总部统一管理权限</li><li><span id="gift-enterprise"></span></li><li><span>专属客户成功服务</span> <button class="gov-link screen" type="button" aria-controls="governance" id="show-governance">查看权益</button></li></ul>
 <div class="plan-actions"><a class="button" data-mode="enterprise" href="#calculator" aria-label="试算企业版费用">试算费用</a><button type="button" data-contact="enterprise" aria-haspopup="dialog">咨询企业方案 ↗</button></div>
 </article>
@@ -2054,7 +2098,7 @@ button,input,select,.button{font-weight:var(--medium)}
 <section><h3>系统对接</h3><p><b>基础版</b><span>使用标准模板和表单。</span></p><p><b>专业版</b><span>签约前确认标准 API 范围，定制对接可申请项目报价。</span></p><p><b>企业版</b><span>按集团系统评估对接需求，定制部分按项目报价。</span></p><p><b>专属部署版</b><span>按独立环境评估接口、网络和安全要求。</span></p></section>
 <section><h3>存储</h3><p><b>基础版</b><span>20 GB</span></p><p><b>专业版</b><span>首个空间 100 GB，第 2–20 个各加 20 GB。</span></p><p><b>企业版</b><span>首个空间 500 GB，第 2–20 个各加 20 GB。</span></p><p><b>专属部署版</b><span>自备存储或按专属云方案报价。</span></p></section>
 <section><h3>AI 任务点</h3><p><b>基础版</b><span><span id="matrix-0"></span></span></p><p><b>专业版</b><span><span id="matrix-1"></span></span></p><p><b>企业版</b><span><span id="matrix-enterprise-gift"></span></span></p><p><b>专属部署版</b><span><span id="matrix-local-gift"></span></span></p></section>
-<section><h3>交付与支持</h3><p><b>基础版</b><span>30 天免费试用，提供在线指导。</span></p><p><b>专业版</b><span>提供客户成功服务，早期客户含首次上线指导。额外建模按项目报价。</span></p><p><b>企业版</b><span>专属客户成功团队跟进使用问题。业务复盘频次和响应时限在签约前确认。</span></p><p><b>专属部署版</b><span>实施范围涵盖部署、初始化、上线验证和培训，按部署复杂度报价。升级验证与运维范围另行确认。</span></p></section>
+<section><h3>交付与支持</h3><p><b>基础版</b><span>30 天免费试用，提供在线指导。</span></p><p><b>专业版</b><span>提供客户成功服务。额外建模按项目报价。</span></p><p><b>企业版</b><span>专属客户成功团队跟进使用问题。业务复盘频次和响应时限在签约前确认。</span></p><p><b>专属部署版</b><span>实施范围涵盖部署、初始化、上线验证和培训，按部署复杂度报价。升级验证与运维范围另行确认。</span></p></section>
 </div></details>
 <details class="space-help screen"><summary><span>我需要几个 FlowSpace？<small>按场景试算</small></span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary>
 <div class="guide-grid">
@@ -2077,7 +2121,7 @@ button,input,select,.button{font-weight:var(--medium)}
 <p class="pilot-policy">试点结束后 30 天内签年约，可用试点费抵扣首年订阅费。专业版抵 <b>50%</b>，企业版和专属部署版抵 <b>100%</b>。基础版、月付及逾期签约不抵扣。</p>
 <details id="pilot-terms" class="screen"><summary><span>试点范围与申请</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary>
 <div class="pilot-guide">
- <div><h3>免费试用还是付费试点？</h3><p>基础版和早期客户专业版可免费试用 30 天，体验已配置好的标准模板。专业版及以上可选付费试点，由顾问和您约定衡量指标。</p></div>
+ <div><h3>免费试用还是付费试点？</h3><p>基础版可免费试用 30 天，体验已配置好的标准模板。专业版及以上可选付费试点，由顾问和您约定衡量指标。</p></div>
  <div><h3>试点包含哪些服务？</h3><p>选 1 个场景，在 1 个 FlowSpace 内邀请 1–2 家协作企业参与。顾问与您梳理流程，负责配置和培训，并提供限定 AI 体验额度。结束时交付可运行的空间和验证报告。</p></div>
  <div><h3>以工厂审核为例</h3><p>从发起审核到整改确认，记录资料核对工时、补件次数和交付周期。试点前约定比较方法，报告列出实际结果和后续建议。</p></div>
 </div>
@@ -2099,7 +2143,7 @@ button,input,select,.button{font-weight:var(--medium)}
 </div></div>
 <p class="screen count-guide">增加员工、订单、供应商或工厂不会自动增加空间费。只有需要独立管理的业务才需要新空间。</p>
 <div class="demo-status screen" id="demo-status" hidden><span>已载入示例，可继续调整数量和增购服务。</span><button id="restore-demo">恢复之前的试算</button></div>
-<div class="tools screen"><div class="picks" id="pay"><button data-pay="year" aria-pressed="true">年付</button><button data-pay="month" aria-pressed="false">月付</button></div><span id="cycle-note" aria-live="polite"></span><button type="button" id="change-price">切换价格</button><button id="reset" aria-label="重置当前版本的试算"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v5h5M3 8a7 7 0 1 1 .7 6"/></svg>重置试算</button></div>
+<div class="tools screen"><div class="picks" id="pay"><button data-pay="year" aria-pressed="true">年付</button><button data-pay="month" aria-pressed="false">月付</button></div><span id="cycle-note" aria-live="polite"></span><button id="reset" aria-label="重置当前版本的试算"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v5h5M3 8a7 7 0 1 1 .7 6"/></svg>重置试算</button></div>
 <div class="screen" id="carry-tools"><span id="carry-note"></span><button type="button" id="carry" hidden></button></div>
 <div id="adjust-note" role="status" class="screen" hidden></div>
 <div class="quote" id="quote-board">
@@ -2238,7 +2282,7 @@ button,input,select,.button{font-weight:var(--medium)}
 <div class="addon-foot"><label for="storage">增购份数</label><div class="counter"><button type="button" aria-label="减少存储空间扩容数量" data-change="-1">−</button><input id="storage" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="存储空间扩容 · 增购份数 · 每份 100 GB"><button type="button" aria-label="增加存储空间扩容数量" data-change="1">+</button></div><b class="only-print" id="p-storage">未选择</b></div>
 <div class="hint private-note" hidden>自备存储或按专属云方案报价，试算不计入存储费用。</div></article>
 <article id="opt-dash"><header><h3><svg class="art" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17M9 15v-4m5 4V5m5 10V8"/></svg>数据服务定制</h3><span>按项目报价</span></header>
-<p class="cost"><b id="price-dash">2,600</b><span>元 / 人日</span><span class="data-basis">参考单价 · 1 人日为 1 人工作 8 小时</span></p>
+<p class="cost"><b id="price-dash">3,500</b><span>元 / 人日</span><span class="data-basis">参考单价 · 1 人日为 1 人工作 8 小时</span></p>
 <p class="screen" id="data-hint">勾选需要的服务。可填预计人日试算，也可留空询价。确认需求和验收标准后，我们会提供项目总价。</p>
 <div class="data-options screen">
  <div class="data-option">
@@ -2259,7 +2303,7 @@ button,input,select,.button{font-weight:var(--medium)}
 <div class="screen data-actions"><button type="button" class="button primary" id="data-enquire" aria-haspopup="dialog" hidden>生成询价清单 ↗</button></div>
 </article>
 <article id="opt-model"><header><h3><svg class="art" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M14 6h4v4M6 14v4h4"/></svg>FlowSpace 定制建模</h3><span>按项目报价</span></header>
-<p class="cost"><b id="price-model">2,600</b><span>元 / 人日</span><span class="data-basis">参考单价 · 1 人日为 1 人工作 8 小时</span></p>
+<p class="cost"><b id="price-model">3,500</b><span>元 / 人日</span><span class="data-basis">参考单价 · 1 人日为 1 人工作 8 小时</span></p>
 <p>您提出业务需求，Linkincrease 团队负责配置或修改表单字段、流程节点和角色权限，完成后由您验收。</p>
 <div class="data-option screen">
   <label class="data-choice"><input id="model-request" type="checkbox" aria-describedby="model-desc"><strong id="model-title">需要额外建模或调整</strong></label>
@@ -2274,10 +2318,6 @@ button,input,select,.button{font-weight:var(--medium)}
 </div><div class="bill" id="summary" aria-live="polite" aria-atomic="false">
 <div class="bill-heading"><h3 id="bill-label">含税预算</h3><a href="#calculator" class="screen">调整方案 ↑</a></div>
 <div class="totals"><div><span id="year-one">首年预算</span><strong id="budget"></strong></div><div><span id="once-label">其中一次性费用</span><strong id="once"></strong></div><div><span id="year-two">次年预算</span><strong id="renewal"></strong></div></div>
-<div id="renew-compare" hidden>
-<div class="renew-title"><strong id="renew-label"></strong><b id="renew-total"></b><span id="renew-delta"></span></div>
-<div id="renew-split"></div><div id="renew-rule"></div>
-</div>
 <p id="pilot-summary" hidden></p>
 <p id="scope-note" hidden></p><button class="disclose screen" id="bill-toggle" aria-controls="bill-rows conditions" aria-expanded="false"><span>查看费用明细</span></button>
 <div class="bill-breakdown" id="bill-rows"></div>
@@ -2296,28 +2336,28 @@ button,input,select,.button{font-weight:var(--medium)}
 <div class="bill-summary"><div id="three-year"></div><button class="button primary" id="enquire" aria-haspopup="dialog">生成询价清单 ↗</button></div>
 <p class="hint" id="conditions"></p></div>
 <details class="compare delivery screen" id="delivery"><summary><span>交付与服务保障<small>上线、培训、变更与数据交接</small></span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary>
-<div class="guide-grid"><div><strong>开通与培训</strong><p>基础版提供在线使用指导。早期客户专业版含首次上线指导，顾问带您使用已配置好的流程。企业版按约定提供专属客户成功服务。专属部署实施费含部署、初始化、上线验证和培训。</p></div><div><strong>调整与定制</strong><p>各版本的业务建模和修改均由 Linkincrease 团队负责。额外建模、看板定制和 API 对接按人日估算，确认范围后按项目报价。</p></div><div><strong>数据与系统对接</strong><p>沿用试点配置和已含工作不重复收费。迁移、专属运维及范围外变更先确认工作量和费用。</p></div></div>
+<div class="guide-grid"><div><strong>开通与培训</strong><p>基础版提供在线使用指导。专业版提供客户成功服务。企业版按约定提供专属客户成功服务。专属部署实施费含部署、初始化、上线验证和培训。</p></div><div><strong>调整与定制</strong><p>各版本的业务建模和修改均由 Linkincrease 团队负责。额外建模、看板定制和 API 对接按人日估算，确认范围后按项目报价。</p></div><div><strong>数据与系统对接</strong><p>沿用试点配置和已含工作不重复收费。迁移、专属运维及范围外变更先确认工作量和费用。</p></div></div>
 <p>正式报价列明实施费已包含的建模范围、调整轮次、验收标准、上线时间、培训范围和售后响应时限。合同需列明报价、适用税费、开票方式、付款与退款条件，以及终止订阅时的数据导出格式、保留期限和停止访问日期。</p></details>
 <div class="faq" id="faq">
 <div class="faq-head"><h2>常见问题</h2>
 <div class="faq-filters screen" role="group" aria-label="按主题查看问题"><button data-topic="common" aria-pressed="true">常见 10 问</button><button data-topic="all" aria-pressed="false">全部 20 问</button><button data-topic="plans">订阅与空间</button><button data-topic="service">增购与部署</button><button data-topic="terms">合同与支持</button></div></div>
 <div class="answers"><details data-common data-group="plans" ><summary><span>邀请工厂或供应商需要买账号吗？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>不用。员工和受邀伙伴可在授权范围内通过网页或 App 处理任务，提交资料、补件和回复整改均不按人或次数收费。合作方如需使用独立空间发起和管理自己的业务，需单独订阅。超出存储或 AI 额度的用量按增购规则处理。</p></details>
-<details class="screen" data-common data-group="plans" ><summary><span>免费试用和付费试点有什么区别？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>基础版和早期客户专业版可免费试用 30 天，使用现成的标准模板。6 周付费试点由 Linkincrease 顾问配置业务流程、提供培训并交付验证报告。试点结束后 30 天内签年约，专业版抵扣试点费的 50%，企业版和专属部署版全额抵扣，早期价和标准价均适用。基础版、月付、逾期签约或未签年约均不抵扣。试点费只收一次，次年不再收取或抵扣。<a href="#pilot">查看试点与申请方式 ↑</a></p></details>
+<details class="screen" data-common data-group="plans" ><summary><span>免费试用和付费试点有什么区别？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>基础版可免费试用 30 天，使用现成的标准模板。6 周付费试点由 Linkincrease 顾问配置业务流程、提供培训并交付验证报告。试点结束后 30 天内签年约，专业版抵扣试点费的 50%，企业版和专属部署版全额抵扣。基础版、月付、逾期签约或未签年约均不抵扣。试点费只收一次，次年不再收取或抵扣。<a href="#pilot">查看试点与申请方式 ↑</a></p></details>
 <details data-common data-group="plans" ><summary><span>什么时候需要增加 FlowSpace？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>多人按同一套流程工作，可以共用一个空间。若验货团队要独立管理任务、报告和权限，又要关联采购订单，可在专业版、企业版或专属部署版增开空间。</p></details>
 <details class="screen" data-common data-group="plans" ><summary><span>专业版和企业版怎么选？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>专业版适合按角色协作、关联多个空间。需要总部统一管理多个组织的账号和权限、核查授权记录，并由专属客户成功团队跟进问题，可选企业版。</p><p>两版空间单价相同。企业版起价已含企业级治理与服务年费 <span id="faq-management"></span>，每家企业每年收取一次。增加用户或空间不会增加这笔年费。单点登录、集中审计及服务等级须在签约前确认，超出约定的定制工作另行报价。</p></details>
 <details data-group="plans" ><summary><span>哪些空间算活跃？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>处理订单、运行审批、同步数据或为其他业务提供数据的空间都算活跃。仅供查询历史的归档空间不计入活跃数。归档前请确认生效日和存储占用。</p></details>
-<details data-common data-group="plans" ><summary><span>早期价锁定哪些费用？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>首批 20 家新增付费企业自首次付费起享 12 个月早期价。期内增订空间沿用早期阶梯价和赠点，优惠到期日不变。第 13 个月起按标准价和标准赠点续订。专属部署的授权金额按评估后的报价确认，实施费不享早期折扣。任务包和存储按购买时报价，定制按项目报价。到期前 90 天通知续费报价。参加试点前请确认优惠资格及起止日期。</p></details>
+<details data-common data-group="plans" ><summary><span>次年续费预算包含哪些费用？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>按当前价格、相同空间数和用量估算，包含订阅或年度授权、增购空间、存储扩容及额外 AI 任务点。试点费、签约抵扣、一次性实施和定制费用只计入首年。实际金额以续费报价为准。</p></details>
 <details data-group="plans" ><summary><span>年中增购或减少空间，怎么结算？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>试算按完整年度计价。年中增订按剩余服务天数折算赠点，报价列明空间差价和统一到期日。减少、归档或重启空间前，确认生效日、存储占用、应补费用及可否抵扣或退款。</p></details>
-<details data-common data-group="plans" ><summary><span>如何升级版本？哪些版本支持月付？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>基础版与早期专业版可试用 30 天。基础版与单空间专业版可月付，其他方案按年付。升级前核对剩余订阅期可抵扣金额、数据和模板保留范围、已购点数余额与有效期、早期资格及新增实施费用。</p></details>
-<details data-common data-group="service" class="screen"><summary><span>能自己修改表单字段和审批流程吗？调整怎么收费？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>目前所有版本（含专属部署版）均未开放客户自行建模或修改业务模型。您和受邀伙伴可按权限填报、复核和处理任务。如需新增字段、调整审批步骤或修改角色权限规则，请联系 Linkincrease 团队，完成后由您验收。沿用试点配置和订阅或实施费已含的工作不重复收费。超出约定范围的部分按人日估算，早期价和标准价的人日单价相同。可先询价，确认范围后按项目报价。</p></details>
-<details data-group="service" class="screen"><summary><span>数据服务定制如何报价？不知道工作量怎么办？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>请勾选看板定制或 API 数据对接，也可同时选择。预计人日可以留空，只需在询价时说明想看哪些指标，或要对接的系统和数据。我们根据数据来源、同步方式和测试要求评估工作量，确认交付内容和验收标准后提供固定总价。早期价与标准价的参考人日单价相同。已含工作不重复收费，范围变化时先确认新增费用。</p></details>
-<details data-group="service" class="screen"><summary><span>一个空间能用完企业的 AI 任务点吗？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>同一购买企业的所有活跃 FlowSpace 共用余额，不按空间平均分配。比如按标准价订阅专业版，7 个空间每年共赠 11,000 点，订单管理用掉 8,000 点，其他空间仍可合用 3,000 点。跨企业协作由发起任务的企业承担一次费用。共享额度不改变各空间的数据权限。</p></details>
+<details data-common data-group="plans" ><summary><span>如何升级版本？哪些版本支持月付？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>基础版与单空间专业版可月付，其他方案按年付。升级前核对剩余订阅期可抵扣金额、数据和模板保留范围、已购点数余额与有效期及新增实施费用。</p></details>
+<details data-common data-group="service" class="screen"><summary><span>能自己修改表单字段和审批流程吗？调整怎么收费？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>目前所有版本（含专属部署版）均未开放客户自行建模或修改业务模型。您和受邀伙伴可按权限填报、复核和处理任务。如需新增字段、调整审批步骤或修改角色权限规则，请联系 Linkincrease 团队，完成后由您验收。沿用试点配置和订阅或实施费已含的工作不重复收费。超出约定范围的部分按人日估算。可先询价，确认范围后按项目报价。</p></details>
+<details data-group="service" class="screen"><summary><span>数据服务定制如何报价？不知道工作量怎么办？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>请勾选看板定制或 API 数据对接，也可同时选择。预计人日可以留空，只需在询价时说明想看哪些指标，或要对接的系统和数据。我们根据数据来源、同步方式和测试要求评估工作量，确认交付内容和验收标准后提供固定总价。已含工作不重复收费，范围变化时先确认新增费用。</p></details>
+<details data-group="service" class="screen"><summary><span>一个空间能用完企业的 AI 任务点吗？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>同一购买企业的所有活跃 FlowSpace 共用余额，不按空间平均分配。比如订阅专业版，7 个空间每年共赠 11,000 点，订单管理用掉 8,000 点，其他空间仍可合用 3,000 点。跨企业协作由发起任务的企业承担一次费用。共享额度不改变各空间的数据权限。</p></details>
 <details data-group="service" class="screen"><summary><span>AI 任务怎样扣点？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>每份资料提取一次约定字段计 0.2 点，每份订单核对并生成一份差异清单计 1 点，每份审核风险分析计 2 点。</p><p><strong>AI 综合报告生成</strong>每份 4 点起。AI 汇总业务资料，核对并分析数据，按指定模板生成审核、验货或其他业务报告。只对独立交付的结果计费，报告内部步骤不重复扣点。</p><p>大批量明细、长文档、图片和复杂任务在执行前确认范围及点数。失败或自动重试不扣点，已签客户保留原合同权益。</p></details>
 <details id="credit-validity" data-group="service" class="screen"><summary><span>月付、中途增订和到期时，点数如何计算？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>年付一次发放全年赠点。月付每月发放年度额度的 1/12，累计额度按 0.2 点向下取整，满 12 个月补齐。余额在本订阅年度内累积，年末失效。增订按剩余天数折算赠点。任务包自购买起 12 个月内有效，须在有效订阅内使用。优先扣先到期的点数，同日到期先用赠点。</p></details>
 <details data-common data-group="service" class="screen"><summary><span>额度用完会自动扣费吗？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>默认暂停需扣点的任务，由管理员确认增购后继续，试算不会扣款。可在签约时约定各空间用量上限、用量报表及企业额度用到 80%、90% 和 100% 时的提醒。</p></details>
-<details data-group="service" class="screen"><summary><span>企业版和专属部署版如何选择 AI 服务？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>平台 AI 需确认数据处理范围与授权。企业版与专业版的赠点相同。专属部署版前 15 个空间每年共赠 20,000 点，早期客户 40,000 点。第 16–50 个空间每个再赠 1,000 点，早期客户 2,000 点。自有 DeepSeek API 或模型由企业承担模型费用，平台不扣点，AI 功能授权、接入和维护另行报价。</p></details>
+<details data-group="service" class="screen"><summary><span>企业版和专属部署版如何选择 AI 服务？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>平台 AI 需确认数据处理范围与授权。企业版与专业版的赠点相同。专属部署版前 15 个空间每年共赠 20,000 点。第 16–50 个空间每个再赠 1,000 点。自有 DeepSeek API 或模型由企业承担模型费用，平台不扣点，AI 功能授权、接入和维护另行报价。</p></details>
 <details data-group="service" class="screen"><summary><span>增订空间会增加存储容量吗？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>基础版含 20 GB。专业版首个空间含 100 GB，企业版含 500 GB。两版第 2–20 个空间各加 20 GB，企业共享。例如 7 个空间分别含 220 GB、620 GB。仅归档查询的空间不计活跃数，归档附件占用和容量变更在报价中确认。协议档单独确认容量，专属部署版自备存储或按专属云方案报价。</p></details>
-<details data-group="service" class="screen"><summary><span>专属部署版需要 30 个空间，如何算年费？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>输入总数 30，系统扣除基础授权的 15 个，只对另外 15 个计算增购费。<span id="local-example"></span>标准价和早期客户价采用相同的增购阶梯，第 51 个起另行报价。</p></details>
+<details data-group="service" class="screen"><summary><span>专属部署版需要 30 个空间，如何算年费？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>输入总数 30，系统扣除基础授权的 15 个，只对另外 15 个计算增购费。<span id="local-example"></span>第 51 个起另行报价。</p></details>
 <details class="screen" data-common data-group="service" ><summary><span>专属部署版的金额是固定报价吗？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>页面仅用参考年授权费、一次性实施费和阶梯增购费估算预算。部署前需确认服务器或云环境、网络和安全要求、系统对接、迁移与运维范围。我们根据复杂度分别报价，明确首年和续年费用。</p></details>
 <details data-common data-group="terms" class="screen"><summary><span>不续订时如何取回业务数据？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p>请在停止访问前安排导出。签约时书面确认订单、报告和附件的导出范围、格式与费用，数据保留期限、停止访问日期、剩余任务包处理和迁移费用。具体期限及退款规则以合同为准。</p></details>
 <details data-group="terms" class="screen"><summary><span>报价是否含税，售后如何安排？</span><span class="fold-action screen" aria-hidden="true"><span class="fold-show">展开<span>查看</span></span><span class="fold-hide">收起</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m5 8 5 5 5-5"/></svg></span></summary><p id="tax-faq"></p></details></div></div>
@@ -2338,33 +2378,31 @@ button,input,select,.button{font-weight:var(--medium)}
 'use strict';
 const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString(abroad()?'en-US':'zh-CN');
 const qty=$('qty'), slider=$('slider');
-// 人民币含税价。仅对以未税金额为基准的授权、实施及人工定制换算一次。
+// 人民币报价已含税。专属部署实施费由未税基准换算为含税参考价。
 const planningVatPercent=6;
 const grossPrice=net=>Math.round(net*(100+planningVatPercent)/100);
 const localSetupFee=grossPrice(150000);
 const domestic={
- standard:{management:60000,basic:6999,month:699,proMonth:3999,first:39999,next:19999,annual:grossPrice(250000),setup:localSetupFee,spaces:15,storage:1500},
- early:{management:50000,basic:5999,month:599,proMonth:2999,first:29999,next:12999,annual:249880,setup:localSetupFee,spaces:15,storage:999}
+ management:80000,basic:7999,month:799,proMonth:3999,first:39999,next:19999,annual:329800,setup:localSetupFee,spaces:15,storage:1500
 };
 // 独立区域价目表，各项单价以所在区域的报价币种计，不做汇率换算。
 const markets={
  cn:{
-  label:'国内',unit:'元',currency:'人民币',tax:'含税',programs:domestic,
-  cloud:[9999,6999],dedicated:[6999,5999,4999],pilot:9800,serviceDayRate:2600,
+  label:'中国版',unit:'元',currency:'人民币',tax:'含税',pricing:domestic,
+  cloud:[9999,6999],dedicated:[6999,5999,4999],pilot:9800,serviceDayRate:3500,
   pointCents:50,packs:[[100000,35000],[50000,20000],[10000,4500]]
  },
  intl:{
   label:'Global',unit:'USD',currency:'USD',tax:'excl. tax',
-  programs:{
-   standard:{management:9000,basic:1000,month:100,proMonth:600,first:6000,next:3000,annual:40000,setup:24000,spaces:15,storage:225},
-   early:{management:7500,basic:900,month:90,proMonth:450,first:4500,next:2000,annual:38000,setup:24000,spaces:15,storage:150}
+  pricing:{
+   management:12000,basic:1200,month:120,proMonth:600,first:6000,next:3000,annual:50000,setup:24000,spaces:15,storage:225
   },
-  cloud:[1500,1000],dedicated:[1000,900,750],pilot:2000,serviceDayRate:400,
+  cloud:[1500,1000],dedicated:[1000,900,750],pilot:2000,serviceDayRate:550,
   pointCents:10,packs:[[100000,6000],[50000,3500],[10000,800]]
  }
 };
-let region='cn', market=markets.cn, programs=market.programs;
-let early=false,pricing=programs.standard,rates=[],packs=market.packs;
+let region='cn', market=markets.cn;
+let pricing=market.pricing,rates=[],packs=market.packs;
 const abroad=()=>region==='intl';
 const regionLabel=()=>market.label+' · '+market.currency+(abroad()?', ':'')+market.tax;
 const tr=(zh,en)=>abroad()?en:zh;
@@ -2408,7 +2446,7 @@ const englishText={
  "估算专属部署版参考预算": "Estimate a Dedicated project",
  "可直接订阅。需要先验证效果时，Linkincrease 顾问负责配置 1 条业务流程，交付可运行的空间和验证报告。": "You can subscribe directly. For a pilot, a Linkincrease consultant configures one workflow and delivers a working space and a results report.",
  "查看抵扣选项 ↓": "Credit options ↓",
- "基础版和早期客户专业版可免费试用 30 天，体验已配置好的标准模板。专业版及以上可选付费试点，由顾问和您约定衡量指标。": "Basic and early-access Professional include a 30-day trial with ready-to-use templates. On Professional and above, a paid pilot lets you test a real workflow against goals agreed with our consultant.",
+ "基础版可免费试用 30 天，体验已配置好的标准模板。专业版及以上可选付费试点，由顾问和您约定衡量指标。": "Basic includes a 30-day trial with ready-to-use templates. On Professional and above, a paid pilot lets you test a real workflow against goals agreed with our consultant.",
  "可以用来做哪些业务？": "What can I manage?",
  "从收集进度到跟进整改": "From order updates to corrective action",
  "订单管理": "Orders",
@@ -2453,7 +2491,7 @@ const englishText={
  "沿用试点配置和已含工作不重复收费。迁移、专属运维及范围外变更先确认工作量和费用。": "We exclude reused pilot work and included services. Confirm scope and fees for migration, managed operations or changes before work begins.",
  "邀请工厂或供应商需要买账号吗？": "Do suppliers need paid accounts?",
  "不用。员工和受邀伙伴可在授权范围内通过网页或 App 处理任务，提交资料、补件和回复整改均不按人或次数收费。合作方如需使用独立空间发起和管理自己的业务，需单独订阅。超出存储或 AI 额度的用量按增购规则处理。": "No. Staff and invited partners can use the web or app within their permissions. Routine submissions and corrections have no per-person or per-task charge. Partners need a subscription to run their own workspaces. Extra storage and AI usage follow the add-on rates.",
- "首批 20 家新增付费企业自首次付费起享 12 个月早期价。期内增订空间沿用早期阶梯价和赠点，优惠到期日不变。第 13 个月起按标准价和标准赠点续订。专属部署的授权金额按评估后的报价确认，实施费不享早期折扣。任务包和存储按购买时报价，定制按项目报价。到期前 90 天通知续费报价。参加试点前请确认优惠资格及起止日期。": "The first 20 new paying companies get early rates and credits for 12 months from their first payment. Adding spaces does not extend this period. Standard rates and credits apply from month 13. Dedicated license fees depend on the assessed scope. Setup has no early discount. AI packs and storage use rates at purchase. Custom work is quoted separately. Renewal pricing is sent 90 days before expiry. Check dates and eligibility before a pilot.",
+ "按当前价格、相同空间数和用量估算，包含订阅或年度授权、增购空间、存储扩容及额外 AI 任务点。试点费、签约抵扣、一次性实施和定制费用只计入首年。实际金额以续费报价为准。": "At current rates and unchanged usage, it covers the subscription or license, additional spaces, extra storage and purchased AI credits. Pilot fees, signing credits, one-time setup and custom work apply only in year 1. The renewal quote confirms the final amount.",
  "专属部署版的金额是固定报价吗？": "Is the Dedicated estimate a fixed quote?",
  "页面仅用参考年授权费、一次性实施费和阶梯增购费估算预算。部署前需确认服务器或云环境、网络和安全要求、系统对接、迁移与运维范围。我们根据复杂度分别报价，明确首年和续年费用。": "The calculator uses reference license and setup fees plus tiered space charges. We review hosting, network and security requirements, integrations, migration and support, then quote year 1 and renewal separately.",
  "此选择仅用于询价。我们会根据环境、安全要求、系统对接及运维范围评估费用。": "Used for your inquiry only. We assess hosting, security, integration and support needs before quoting.",
@@ -2472,8 +2510,6 @@ const englishText={
  "按业务空间订阅": "Pay per FlowSpace",
  "协作人数不限": "Unlimited collaborators",
 
- "早期客户价格": "Early access",
- "标准价格": "Standard",
  "基础版": "Basic",
  "专业版": "Professional",
  "企业版": "Enterprise",
@@ -2577,7 +2613,7 @@ const englishText={
  "AI 任务点": "AI credits",
  "交付与支持": "Support",
  "30 天免费试用，提供在线指导。": "30-day free trial with online help.",
- "提供客户成功服务，早期客户含首次上线指导。额外建模按项目报价。": "Customer success support, with onboarding guidance for early customers. Extra setup is quoted per project.",
+ "提供客户成功服务。额外建模按项目报价。": "Customer success support. Additional workflow modeling is quoted per project.",
  "专属客户成功团队跟进使用问题。业务复盘频次和响应时限在签约前确认。": "A dedicated customer success team follows up on issues. Agree on review frequency and response times before signing.",
 
  "我需要几个 FlowSpace？": "How many FlowSpaces do I need?",
@@ -2619,7 +2655,6 @@ const englishText={
  "恢复之前的试算": "Restore my estimate",
  "年付": "Annual",
  "月付": "Monthly",
- "切换价格": "Switch rates",
  "重置试算": "Reset",
  "各版本分别保存试算。可沿用上个版本的空间数和业务量，存储需另选。": "Each plan keeps its own inputs. You can reuse the previous plan’s space count and usage. Select storage separately.",
  "基础版 ·": "Basic ·",
@@ -2742,7 +2777,7 @@ const englishText={
  "交付与服务保障": "Setup and support",
  "上线、培训、变更与数据交接": "Rollout, training, changes and data handover",
  "开通与培训": "Getting started",
- "基础版提供在线使用指导。早期客户专业版含首次上线指导，顾问带您使用已配置好的流程。企业版按约定提供专属客户成功服务。专属部署实施费含部署、初始化、上线验证和培训。": "Basic includes online help. Early-access Professional includes guidance on using configured workflows. Enterprise includes dedicated customer success support as agreed. Dedicated implementation covers deployment, initialization, launch checks and training.",
+ "基础版提供在线使用指导。专业版提供客户成功服务。企业版按约定提供专属客户成功服务。专属部署实施费含部署、初始化、上线验证和培训。": "Basic includes online help. Professional includes customer success support. Enterprise includes dedicated customer success support as agreed. Dedicated implementation covers deployment, initialization, launch checks and training.",
  "调整与定制": "Changes and customization",
 
  "数据与系统对接": "Data and integrations",
@@ -2756,7 +2791,7 @@ const englishText={
  "增加客户、订单或员工，要加钱吗？": "Will more customers, orders or employees cost extra?",
  "已有空间中增加订单或邀请员工、供应商和客户，基础订阅费不变。超出套餐的存储或 AI 任务点可按需增购。": "Your base fee stays the same when you add orders or invite colleagues, suppliers or customers into an existing space. Extra storage and AI credits cost more.",
  "免费试用和付费试点有什么区别？": "How does a paid pilot differ from a free trial?",
- "基础版和早期客户专业版可免费试用 30 天，使用现成的标准模板。6 周付费试点由 Linkincrease 顾问配置业务流程、提供培训并交付验证报告。试点结束后 30 天内签年约，专业版抵扣试点费的 50%，企业版和专属部署版全额抵扣，早期价和标准价均适用。基础版、月付、逾期签约或未签年约均不抵扣。试点费只收一次，次年不再收取或抵扣。": "Basic and early-access Professional offer a 30-day trial with ready-to-use templates. During a six-week paid pilot, Linkincrease configures the workflow, trains your team and delivers a results report. Sign an annual contract within 30 days after completion to credit 50% of the pilot fee on Professional or 100% on Enterprise or Dedicated. Both price schedules qualify. Basic, monthly plans and late signings are excluded. The fee and credit apply once.",
+ "基础版可免费试用 30 天，使用现成的标准模板。6 周付费试点由 Linkincrease 顾问配置业务流程、提供培训并交付验证报告。试点结束后 30 天内签年约，专业版抵扣试点费的 50%，企业版和专属部署版全额抵扣。基础版、月付、逾期签约或未签年约均不抵扣。试点费只收一次，次年不再收取或抵扣。": "Basic offers a 30-day trial with ready-to-use templates. During a six-week paid pilot, Linkincrease configures the workflow, trains your team and delivers a results report. Sign an annual contract within 30 days after completion to credit 50% of the pilot fee on Professional or 100% on Enterprise or Dedicated. Basic, monthly plans and late signings are excluded. The fee and credit apply once.",
  "查看试点与申请方式 ↑": " Pilot details and application ↑",
  "什么时候需要增加 FlowSpace？": "When do I need another space?",
  "多人按同一套流程工作，可以共用一个空间。若验货团队要独立管理任务、报告和权限，又要关联采购订单，可在专业版、企业版或专属部署版增开空间。": "Share one space when the workflow is the same. Use a separate space on Professional, Enterprise or Dedicated when a team needs to manage its own tasks, reports and access while linking to other teams’ orders.",
@@ -2766,18 +2801,18 @@ const englishText={
  "，每家企业每年收取一次。增加用户或空间不会增加这笔年费。单点登录、集中审计及服务等级须在签约前确认，超出约定的定制工作另行报价。": " per company. Adding users or spaces does not increase this fee. Agree on SSO, centralized auditing and service levels before signing. Custom work outside the agreement is quoted separately.",
  "哪些空间算活跃？": "Which spaces count as active?",
  "处理订单、运行审批、同步数据或为其他业务提供数据的空间都算活跃。仅供查询历史的归档空间不计入活跃数。归档前请确认生效日和存储占用。": "Spaces that handle orders, run approvals, sync data or supply data to another workflow are active. Read-only archives are excluded. Confirm the effective date and storage impact before archiving.",
- "早期价锁定哪些费用？": "What does early access lock in?",
+ "次年续费预算包含哪些费用？": "What does the year 2 estimate include?",
 
  "年中增购或减少空间，怎么结算？": "What happens if space counts change midyear?",
  "试算按完整年度计价。年中增订按剩余服务天数折算赠点，报价列明空间差价和统一到期日。减少、归档或重启空间前，确认生效日、存储占用、应补费用及可否抵扣或退款。": "Estimates cover a full year. Credits for new spaces are prorated by remaining service days. The quote shows additional fees and a common end date. Confirm dates, storage, fees and any credits or refunds before reducing, archiving or reopening spaces.",
  "如何升级版本？哪些版本支持月付？": "Can I pay monthly or upgrade?",
- "基础版与早期专业版可试用 30 天。基础版与单空间专业版可月付，其他方案按年付。升级前核对剩余订阅期可抵扣金额、数据和模板保留范围、已购点数余额与有效期、早期资格及新增实施费用。": "Basic and single-space Professional allow monthly billing. Other subscriptions are annual. Basic and early-access Professional have 30-day trials. Before upgrading, confirm credits for unused time, data and template retention, remaining AI credits, early pricing and any setup fees.",
+ "基础版与单空间专业版可月付，其他方案按年付。升级前核对剩余订阅期可抵扣金额、数据和模板保留范围、已购点数余额与有效期及新增实施费用。": "Basic and single-space Professional allow monthly billing. Other subscriptions are annual. Before upgrading, confirm credits for unused time, data and template retention, remaining AI credits and any setup fees.",
  "能自己修改表单字段和审批流程吗？调整怎么收费？": "Can we edit fields and approvals ourselves? How are changes priced?",
- "目前所有版本（含专属部署版）均未开放客户自行建模或修改业务模型。您和受邀伙伴可按权限填报、复核和处理任务。如需新增字段、调整审批步骤或修改角色权限规则，请联系 Linkincrease 团队，完成后由您验收。沿用试点配置和订阅或实施费已含的工作不重复收费。超出约定范围的部分按人日估算，早期价和标准价的人日单价相同。可先询价，确认范围后按项目报价。": "No. On every plan, including Dedicated, only Linkincrease can currently set up or change forms, workflows and role rules. Your team and invited partners can submit records, review them and complete tasks within their permissions. Contact us for changes and review the result. Reused pilot work and services covered by subscription or implementation are not charged again. We estimate extra work at the same person-day rate for early and standard pricing, then quote a project total once we agree on scope.",
+ "目前所有版本（含专属部署版）均未开放客户自行建模或修改业务模型。您和受邀伙伴可按权限填报、复核和处理任务。如需新增字段、调整审批步骤或修改角色权限规则，请联系 Linkincrease 团队，完成后由您验收。沿用试点配置和订阅或实施费已含的工作不重复收费。超出约定范围的部分按人日估算。可先询价，确认范围后按项目报价。": "No. On every plan, including Dedicated, only Linkincrease can currently set up or change forms, workflows and role rules. Your team and invited partners can submit records, review them and complete tasks within their permissions. Contact us for changes and review the result. Reused pilot work and services covered by subscription or implementation are not charged again. We estimate extra work in person-days, then quote a project total once we agree on scope.",
  "数据服务定制如何报价？不知道工作量怎么办？": "How do I request a data services quote if I don’t know the effort?",
- "请勾选看板定制或 API 数据对接，也可同时选择。预计人日可以留空，只需在询价时说明想看哪些指标，或要对接的系统和数据。我们根据数据来源、同步方式和测试要求评估工作量，确认交付内容和验收标准后提供固定总价。早期价与标准价的参考人日单价相同。已含工作不重复收费，范围变化时先确认新增费用。": "Select dashboards, API integration or both and leave person-days blank. Tell us which metrics you need or which systems and data to connect. We assess data sources, sync and testing, then quote a fixed price for the agreed scope and acceptance criteria. Early access and standard plans use the same daily rate. We exclude work already covered and confirm any additional cost before changing scope.",
+ "请勾选看板定制或 API 数据对接，也可同时选择。预计人日可以留空，只需在询价时说明想看哪些指标，或要对接的系统和数据。我们根据数据来源、同步方式和测试要求评估工作量，确认交付内容和验收标准后提供固定总价。已含工作不重复收费，范围变化时先确认新增费用。": "Select dashboards, API integration or both and leave person-days blank. Tell us which metrics you need or which systems and data to connect. We assess data sources, sync and testing, then quote a fixed price for the agreed scope and acceptance criteria. We exclude work already covered and confirm any additional cost before changing scope.",
  "一个空间能用完企业的 AI 任务点吗？": "Can one space use all the AI credits?",
- "同一购买企业的所有活跃 FlowSpace 共用余额，不按空间平均分配。比如按标准价订阅专业版，7 个空间每年共赠 11,000 点，订单管理用掉 8,000 点，其他空间仍可合用 3,000 点。跨企业协作由发起任务的企业承担一次费用。共享额度不改变各空间的数据权限。": "All active spaces in the same company share credits. For example, seven Professional spaces at standard rates include 11,000 credits a year. If orders use 8,000, the other spaces share the remaining 3,000. For cross-company tasks, only the initiating company pays. Data permissions stay separate.",
+ "同一购买企业的所有活跃 FlowSpace 共用余额，不按空间平均分配。比如订阅专业版，7 个空间每年共赠 11,000 点，订单管理用掉 8,000 点，其他空间仍可合用 3,000 点。跨企业协作由发起任务的企业承担一次费用。共享额度不改变各空间的数据权限。": "All active spaces in the same company share credits. For example, seven Professional spaces include 11,000 credits a year. If orders use 8,000, the other spaces share the remaining 3,000. For cross-company tasks, only the initiating company pays. Data permissions stay separate.",
  "AI 任务怎样扣点？": "How much does an AI task cost?",
  "每份资料提取一次约定字段计 0.2 点，每份订单核对并生成一份差异清单计 1 点，每份审核风险分析计 2 点。": "Extracting agreed fields from one document costs 0.2 credits, checking an order with a discrepancy list costs 1 and analyzing audit risk costs 2.",
  "每份 4 点起。AI 汇总业务资料，核对并分析数据，按指定模板生成审核、验货或其他业务报告。只对独立交付的结果计费，报告内部步骤不重复扣点。": "starts at 4 credits per report. AI reviews the source records and prepares the requested report. Only separate deliverables are charged, with no extra charges for internal steps.",
@@ -2787,12 +2822,12 @@ const englishText={
  "额度用完会自动扣费吗？": "Will I be charged automatically when credits run out?",
  "默认暂停需扣点的任务，由管理员确认增购后继续，试算不会扣款。可在签约时约定各空间用量上限、用量报表及企业额度用到 80%、90% 和 100% 时的提醒。": "No. Billable tasks pause until an admin approves more credits. This calculator never charges you. Space limits, usage reports and alerts at 80%, 90% and 100% can be agreed in advance.",
  "企业版和专属部署版如何选择 AI 服务？": "Can I bring my own AI model?",
- "平台 AI 需确认数据处理范围与授权。企业版与专业版的赠点相同。专属部署版前 15 个空间每年共赠 20,000 点，早期客户 40,000 点。第 16–50 个空间每个再赠 1,000 点，早期客户 2,000 点。自有 DeepSeek API 或模型由企业承担模型费用，平台不扣点，AI 功能授权、接入和维护另行报价。": "Enterprise and Dedicated can use platform AI with agreed data permissions. Enterprise has the Professional allowance. Dedicated includes 20,000 credits for 15 spaces, or 40,000 at early rates. Spaces 16–50 add 1,000 or 2,000 each. With your own DeepSeek API or model, you pay the provider directly. Platform credits are unused. AI licensing, integration and maintenance are quoted separately.",
+ "平台 AI 需确认数据处理范围与授权。企业版与专业版的赠点相同。专属部署版前 15 个空间每年共赠 20,000 点。第 16–50 个空间每个再赠 1,000 点。自有 DeepSeek API 或模型由企业承担模型费用，平台不扣点，AI 功能授权、接入和维护另行报价。": "Enterprise and Dedicated can use platform AI with agreed data permissions. Enterprise has the Professional allowance. Dedicated includes 20,000 credits for 15 spaces. Spaces 16–50 add 1,000 each. With your own DeepSeek API or model, you pay the provider directly. Platform credits are unused. AI licensing, integration and maintenance are quoted separately.",
  "增订空间会增加存储容量吗？": "How much storage comes with each space?",
  "基础版含 20 GB。专业版首个空间含 100 GB，企业版含 500 GB。两版第 2–20 个空间各加 20 GB，企业共享。例如 7 个空间分别含 220 GB、620 GB。仅归档查询的空间不计活跃数，归档附件占用和容量变更在报价中确认。协议档单独确认容量，专属部署版自备存储或按专属云方案报价。": "Basic includes 20 GB. Professional starts at 100 GB and Enterprise at 500 GB. Spaces 2–20 add 20 GB each to shared storage. Seven spaces give 220 GB or 620 GB respectively. Confirm archive usage and custom tier allowances in your quote. Dedicated customers supply storage or request a cloud quote.",
  "专属部署版需要 30 个空间，如何算年费？": "How much do 30 Dedicated spaces cost?",
  "输入总数 30，系统扣除基础授权的 15 个，只对另外 15 个计算增购费。": "The license covers 15 spaces. Only the additional 15 are billed.",
- "标准价和早期客户价采用相同的增购阶梯，第 51 个起另行报价。": "The same tiers apply to both rate schedules. Request a quote above 50 spaces.",
+ "第 51 个起另行报价。": "Request a quote above 50 spaces.",
 
 
  "不续订时如何取回业务数据？": "How can I retrieve my data if I do not renew?",
@@ -2815,7 +2850,6 @@ const englishText={
  "中国版，人民币含税": "China, CNY including tax",
  "国际版，美元未税": "Intl. pricing, USD excluding tax",
  "FlowSpace 订阅方案": "FlowSpace plans",
- "选择报价方案": "Select pricing",
  "选择版本，查看年费和权益": "Choose a plan to see fees and benefits",
  "试算基础版费用": "Estimate Basic",
  "试算专业版费用": "Estimate Professional",
@@ -2875,16 +2909,15 @@ function setLanguage(){
  for(const [el,value] of metaCopy)el.content=tr(value,el.getAttribute('property')==='og:title'?document.title:'Compare FlowSpace plans, optional services and pilot credits. Estimate costs in USD before tax.');
  staticLabels.forEach(set=>set());
 }
-const planTabs=[...document.querySelectorAll('.program-tabs button')];
 const priceHeaders=[...document.querySelectorAll('.top .only-print,.print-head span')].map(el=>[el,el.textContent]);
-const grants=(promo=early)=>({basic:promo?1000:500,pro:promo?10000:5000,increment:promo?2000:1000,local:promo?40000:20000});
+const grants=()=>({basic:500,pro:5000,increment:1000,local:20000});
 const isEnterprise=()=>current==='enterprise';
 const usesCloudTiers=()=>current==='pro'||isEnterprise();
 const cloudBaseGB=()=>isEnterprise()?500:100;
 const canUseOwnModel=()=>current==='local'||isEnterprise();
 const ownModel=()=>canUseOwnModel()&&$('ai-route').value==='own';
-function goal(promo=early){
- const g=grants(promo);
+function goal(){
+ const g=grants();
  if(usesCloudTiers())return g.pro+g.increment*(Math.min(n,20)-1);
  if(current==='local')return g.local+g.increment*Math.min(localExtra,35);
  return g.basic;
@@ -2925,8 +2958,8 @@ function renderGovernance(){
  const fee=cash(pricing.management);
  $('gov-title').textContent=tr('企业级治理与服务年费包含什么？','What does the Enterprise Governance & Services Fee cover?');
  $('gov-price').textContent=tr('每家企业每年 '+fee+'，已计入企业版起价','Included in the Enterprise starting price · '+fee+' per company per year');
- $('gov-policy').textContent=tr('专业版与企业版的空间单价相同。总部可统一管理多个组织，新增用户或空间不会增加这笔年费。'+(early?'早期价有效期为 12 个月，第 13 个月起，此项费用为 '+cash(programs.standard.management)+' / 年。':'')+'专属部署版的年度授权已含企业版能力，不另收此费。',
-  'Professional and Enterprise use the same space rates. This fee covers central oversight across your organizations and stays the same as you add users or spaces. '+(early?'After the first 12 months, the fee renews at '+cash(programs.standard.management)+' per year. ':'')+'Dedicated includes Enterprise capabilities in its license with no separate fee.');
+ $('gov-policy').textContent=tr('专业版与企业版的空间单价相同。总部可统一管理多个组织，新增用户或空间不会增加这笔年费。专属部署版的年度授权已含企业版能力，不另收此费。',
+  'Professional and Enterprise use the same space rates. This fee covers central oversight across your organizations and stays the same as you add users or spaces. Dedicated includes Enterprise capabilities in its license with no separate fee.');
  const perks=tr([
   ['多组织账号与权限管理','各事业部独立处理业务，总部统一管理账号和访问权限。员工调岗时，减少逐个团队核对权限的工作。'],
   ['跨组织业务核查','总部可在授权范围内查看各组织的业务记录。核对进度、复查审批结果时，减少向各地团队逐一收集资料的时间。'],
@@ -3046,11 +3079,11 @@ function renderMarket(){
 function selectRegion(key){
  if(!markets[key]||region===key)return;
  clearReturn();
- region=key;market=markets[key];programs=market.programs;
+ region=key;market=markets[key];
  $('requestInfo').textContent=$('message').textContent='';
  $('needs').value='';
  $('mail').removeAttribute('href');
- program(early);
+ renderPricing();
  // A correction notice can remain visible after the edited field loses focus.
  document.querySelectorAll('.field-feedback:not([hidden])').forEach(note=>{
   const input=$(note.id.replace(/-feedback$/,''));
@@ -3077,19 +3110,13 @@ function setHeading(id,title,detail){
  context.className='price-context';context.textContent=detail;
  $(id).replaceChildren(title,' ',context);
 }
-function program(useEarly){
- early=useEarly;
- pricing=programs[early?'early':'standard'];
+function renderPricing(){
+ pricing=market.pricing;
  rates=cloudBands(pricing);
  renderMarket();
- document.body.classList.toggle('early',early);
- const active=$(early?'early-tab':'standard-tab');
- planTabs.forEach(t=>{t.setAttribute('aria-selected',String(t===active));t.tabIndex=t===active?0:-1});
- $('plans').setAttribute('aria-labelledby',active.id);
  $('pricing').hidden=false;
- $('program-note').innerHTML='<b>'+regionLabel()+'</b> '+tr('首批 20 家企业自首次付费起享 12 个月早期价，期内增订空间同享。第 13 个月起按标准价续订。','The first 20 companies get early rates for 12 months from their first payment, including added spaces. Standard rates apply from month 13.');
- for(const [el,label] of priceHeaders)el.textContent=regionLabel()+' · '+(early?tr('早期价','Early access'):tr('标准价','Standard'))+' · '+tr(label,english(label));
- document.querySelectorAll('.perk').forEach(el=>el.hidden=!early);
+ $('program-note').textContent=tr('中国版 · 人民币报价，已含增值税','Global · All prices in USD, excluding tax');
+ for(const [el,label] of priceHeaders)el.textContent=regionLabel()+' · '+tr(label,english(label));
  markPrice($('basic-annual'),fmt(pricing.basic));
  $('basic-monthly').textContent=cash(pricing.month);
  markPrice($('pro-annual'),fmt(pricing.first));
@@ -3128,7 +3155,7 @@ function program(useEarly){
   const el=$('price-'+key);markPrice(el,fmt(market.serviceDayRate));
   el.nextElementSibling.textContent=period('人日');
  }
- setHeading('calc-title',tr(early?'早期客户费用试算':'订阅费用试算',(early?'Early access':'Standard')+' estimate'),tr(market.currency+market.tax,'USD excl. tax'));
+ setHeading('calc-title',tr('订阅费用试算','Subscription estimate'),tr(market.currency+market.tax,'USD excl. tax'));
  $('pick-basic').textContent=cash(pricing.basic)+tr('/年',"/yr");
  $('pick-pro').textContent=tr('','From ')+cash(pricing.first)+tr('/年起',"/yr");
   $('pick-local').textContent=tr('按项目评估报价','Custom quote');
@@ -3137,22 +3164,14 @@ function program(useEarly){
  $('matrix-enterprise-rates').textContent=$('matrix-pro-rates').textContent=describeRates([...rates.slice(1),[21,Infinity,null]]);
  $('matrix-local-rates').textContent=describeRates(localRates);
  $('local-paper').innerHTML=tr('<span>前 15 个<b>授权已含</b></span>','<span>First 15<b>Included</b></span>')+localRates.map(t=>'<span>'+rangeName(t)+'<b>'+(t[2]==null?tr('协议定价',"Custom"):fmt(t[2]))+'</b></span>').join('');
- $('example-note').textContent=abroad()?(early?'Early access in year 1, standard rates in year 2.':'Standard rates in both years.')+' Annual fees in USD before tax. Examples cover the spaces shown and estimated Dedicated setup. Dedicated pricing is subject to project review. Pilots, extra credits, storage upgrades, custom work and infrastructure are excluded.':(early?'首年享早期价，次年按标准价续订':'标准价格')+' · 以下为'+market.currency+market.tax+'年付示例，专属部署版含首年实施费，仅供参考，具体按项目评估。已计入所列空间的费用，未计试点、AI 超额用量、存储扩容、定制及环境费用。';
+ $('example-note').textContent=tr('以下为人民币含税年付示例，按所列空间数计算。专属部署版含首年实施费，具体按项目评估。未计试点、额外 AI 任务点、存储扩容、定制及环境费用。','Annual estimates in USD before tax cover the spaces shown. Dedicated includes estimated first-year setup and is subject to project review. Pilots, extra AI credits, extra storage, custom work and hosting are excluded.');
  const local20=pricing.annual+5*localRates[0][2];
- const normal=programs.standard, standardExamples={basic:normal.basic,pro:professionalFee(3,cloudBands(normal)),enterprise:professionalFee(7,cloudBands(normal))+normal.management,local:normal.annual+5*localRates[0][2]};
  for(const [key,annual,setup] of [['basic',pricing.basic,0],['pro',professionalFee(3),0],['enterprise',enterpriseFee(7),0],['local',local20,pricing.setup]]){
  $('demo-'+key).textContent=cash(annual+setup);
- $('later-'+key).textContent=(key==='local'?tr('次年参考 ','Year 2 estimate '):tr('次年 ','Year 2 '))+cash(standardExamples[key]);
+ $('later-'+key).textContent=(key==='local'?tr('次年参考 ','Year 2 estimate '):tr('次年 ','Year 2 '))+cash(annual);
  }
  const g=grants();
- for(const [id,standard] of [['basic',programs.standard.basic],['pro',programs.standard.first],['enterprise',programs.standard.first+programs.standard.management]]){
-  const node=$('was-'+id);
-  node.hidden=!early;
-  node.innerHTML=early?tr('标准价 <s>',"Standard <s>")+(abroad()?cash(standard):fmt(standard))+'</s>':'';
- }
-  $('pro-service').textContent=early?tr('含上线指导 · ','Onboarding · '):tr('自动化与高级报表','Automation and advanced reports');
-  $('pro-trial').hidden=!early;
-  $('pro-trial').textContent=tr('免费试用 30 天 ↗','30-day free trial ↗');
+ $('pro-service').textContent=tr('自动化与高级报表','Automation and advanced reports');
  $('gift-basic').textContent=abroad()?fmt(g.basic)+' AI credits per year':'每年赠 '+fmt(g.basic)+' 个 AI 任务点';
  $('gift-enterprise').textContent=$('gift-pro').textContent=abroad()?'From '+fmt(g.pro)+' AI credits per year':'AI 任务点年赠 '+fmt(g.pro)+' 点起';
  $('matrix-local-gift').textContent=abroad()?fmt(g.local)+' per year for 15 spaces. Each space from 16 to 50 adds '+fmt(g.increment)+'. Private AI quoted separately.':'前 15 个空间年赠 '+fmt(g.local)+' 点，第 16–50 个各加 '+fmt(g.increment)+' 点。自有模型不扣点，服务另议。';
@@ -3161,15 +3180,6 @@ function program(useEarly){
  $('matrix-enterprise-gift').textContent=abroad()?fmt(g.pro)+' per year for the first space. Spaces 2–20 add '+fmt(g.increment)+' each. Private AI quoted separately.':'首个空间年赠 '+fmt(g.pro)+' 点，第 2–20 个各加 '+fmt(g.increment)+' 点。自有模型另议。';
  update();
 }
-planTabs.forEach((tab,i)=>{
- tab.onclick=()=>program(tab.id==='early-tab');
- tab.onkeydown=e=>{
- if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
- e.preventDefault();
- const target=e.key==='Home'?0:e.key==='End'?1:1-i;
- program(planTabs[target].id==='early-tab');planTabs[target].focus();
- };
-});
 // Units are tenths of a point. Compute prices in cents before display.
 const pointCost=unitPrice=>(abroad()?'US$':'')+unitPrice.toFixed(2)+(abroad()?'':' 元');
 const looseRate=()=>pointCost(market.pointCents/100);
@@ -3241,7 +3251,7 @@ function renderAI(){
  const label=abroad()?(formal?'Annual credits for the first '+(local?'50':'20')+' spaces · ':monthly()?'Credits over 12 months · ':'Annual credits · '):formal?'前 '+(local?'50':'20')+' 个空间年赠 ':monthly()?'月付满 12 个月共赠 ':'企业每年共赠 ';
  $('allowance').textContent=label+fmt(gift)+(abroad()?'':' 点');
  const base=local?15:1,extra=Math.min(count,local?50:20)-base;
- const rule=abroad()?(monthly()?fmt(firstGrant())+' credits in month 1. One twelfth accrues each month. Unused credits roll forward within the year. Future credits cannot be used early.':current==='basic'?'Annual credits are issued upfront and expire at the end of the subscription year.':fmt(pro?g.pro:g.local)+' for '+(local?'the first 15 spaces':'the first space')+' plus '+fmt(g.increment)+' per extra space'+(extra?' × '+fmt(extra):'')+'. Shared across your company.'+(canUseOwnModel()?' Confirm data access before enabling AI.':'')):monthly()?'首月赠 '+fmt(firstGrant())+' 点。每月按年度额度的 1/12 累计发放，年内余额可累积，满 12 个月补齐。未发放的点数不可提前使用。':
+ const rule=abroad()?(monthly()?fmt(firstGrant())+' credits in month 1. One twelfth accrues each month. Unused credits roll forward within the year. Future credits are unavailable until issued.':current==='basic'?'Annual credits are issued upfront and expire at the end of the subscription year.':fmt(pro?g.pro:g.local)+' for '+(local?'the first 15 spaces':'the first space')+' plus '+fmt(g.increment)+' per extra space'+(extra?' × '+fmt(extra):'')+'. Shared across your company.'+(canUseOwnModel()?' Confirm data access before enabling AI.':'')):monthly()?'首月赠 '+fmt(firstGrant())+' 点。每月按年度额度的 1/12 累计发放，年内余额可累积，满 12 个月补齐。未发放的点数不可提前使用。':
  current==='basic'?'年付一次发放，订阅年度结束后赠点失效。':
  (local?'前 15 个空间 ':'首个空间 ')+fmt(pro?g.pro:g.local)+' 点'+(extra?' + 增订 '+fmt(extra)+' 个 × '+fmt(g.increment)+' 点':'，每增订 1 个再赠 '+fmt(g.increment)+' 点')+'，企业共享。'+(canUseOwnModel()?'平台 AI 启用前确认数据授权。':'');
  $('agent-rule').textContent=rule;
@@ -3326,52 +3336,13 @@ function estimateServices(row,items){
  if(cost||pending.length)items.push(tr('请确认交付范围、验收标准和项目总价，扣除已沿用的试点配置及订阅或实施费已含的工作。','Please confirm the scope, acceptance criteria and fixed project price, excluding reused pilot settings and work covered by subscription or implementation.'));
  return {cost,pending:pending.length>0,invalid:!!invalidPanel,invalidPanel,note:note.join(tr('',' '))};
 }
-// Estimate a full renewal year without changing the active plan, credits or saved scenario.
+// Renewals use the same recurring charges, excluding one-time fees and pilot credits.
 let returnCost=null,returnPartial=false,roiMemo='';
-function renderReview({annual,recurringYear,once,pilot,open,unknown,ai,local,pro,spaces,partial,serviceEstimate,checkFit,additionalGB}){
+function renderReview({recurringYear,once,pilot,open,ai,local,serviceEstimate,checkFit}){
  returnCost=(open||serviceEstimate.invalid||serviceEstimate.pending||checkFit||ai.own)?null:Math.round((recurringYear+once+pilot.net)*100)/100;
  returnPartial=local;
  renderReturn();
- $('renew-compare').hidden=!early;
- if(!early){
-  for(const k of ['renew-label','renew-total','renew-delta','renew-split','renew-rule'])$(k).textContent='';
-  return {memo:'',cost:open?null:recurringYear};
- }
- const label=tr('次年续费预算 · 第 13 个月起','Year 2 renewal from month 13');
- $('renew-label').textContent=label;
- const p=programs.standard;
- const nextBase=monthly()?(current==='basic'?p.month:p.proMonth)*12:local?p.annual+localAdded():pro?professionalFee(spaces,cloudBands(p))+(isEnterprise()?p.management:0):p.basic;
- const gift=ai.own?0:goal(false);
- const deal=ai.own?{cost:0}:open?{pending:true}:offerAI(ai.demand,gift);
- const storage=local?0:additionalGB/100*p.storage;
- const pending=open||deal.pending;
- const annualCost=nextBase+storage+(deal.cost||0);
- const delta=Math.round((annualCost-recurringYear)*100)/100;
- const quoteOnly=local||ai.own||checkFit;
- const sum=unknown?tr('检查用量','Check usage'):pending?tr('待报价','Quote required'):(quoteOnly?tr('参考 ','Est. '):'')+cash(annualCost);
- const change=pending?'':tr(delta<0?'年费减少 ':'年费增加 ',delta<0?'Annual decrease ':'Annual increase ')+cash(Math.abs(delta))+' ('+Math.abs(delta/recurringYear*100).toFixed(1)+'%)';
- const mainLabel=local?tr('年授权参考','License estimate'):monthly()?tr('月付 12 期','12 payments'):tr('订阅年费','Annual plan');
- const parts=[];
- if(!open){
-   parts.push(mainLabel+' '+cash(annual)+' → '+cash(nextBase));
-   if(!ai.own){
-    parts.push(tr('年赠点数 ','Annual credits ')+fmt(ai.gift)+' → '+fmt(gift));
-    if(ai.demand)parts.push(tr('AI 增购 ','Extra AI ')+cash(ai.cost||0)+' → '+(pending?tr('待报价','Quote required'):cash(deal.cost)));
-   }
-   if(additionalGB&&!local)parts.push(tr('存储扩容 ','Extra storage ')+cash(pricing.storage*additionalGB/100)+' → '+cash(storage));
- }
- const note=unknown?tr('请检查 AI 用量。','Check your AI usage.'):pending?tr('超出公开报价范围，需另行确认续费金额。','A custom quote is needed to confirm your renewal cost.'):
-  tr('按相同空间数、付费周期和用量，比较优惠期与到期后首个完整年度。按当前标准价估算，不含试点、实施和定制等一次性费用。','Same spaces, billing cycle and usage for a full year at current standard rates. Excludes one-time costs such as pilot, setup and custom work.')+
-  (local?tr('专属部署需按项目确认。',' Dedicated pricing is subject to assessment.'):'')+
-  (ai.own?tr('自有模型费用另计。',' Private AI priced separately.'):'')+
-  (checkFit?tr('未含可能的升级费。',' Excludes any required upgrade.'):'')+
-  tr('实际以续费报价为准。',' Final rates depend on the renewal quote.');
- $('renew-total').textContent=sum;
- $('renew-delta').textContent=change;
- $('renew-split').replaceChildren(...parts.map(line=>{const node=document.createElement('span');node.textContent=line;return node}));
- $('renew-split').hidden=!parts.length;
- $('renew-rule').textContent=note;
- return {memo:[label+' '+sum,change,parts.join(' · '),note].filter(Boolean).join('\n'),cost:pending||unknown?null:annualCost};
+ return open?null:recurringYear;
 }
 function clearReturn(){
  $('hour-value').value=$('hours-saved').value='';
@@ -3422,7 +3393,6 @@ function budget(){
  const serviceIntro=current==='basic'?tr('基础版使用标准模板。定制流程或对接系统前，需确认版本是否适用。','Basic uses standard templates. Check plan compatibility before requesting custom workflows or API integration.'):
   local?tr('存储按部署方案提供，可选自有 AI 模型。实施费已含的工作不重复收费。','Storage depends on deployment. You can use your own AI model. Work included in implementation is not billed again.'):
   isEnterprise()?tr('企业级治理与服务年费已含多组织管理及专属支持。超出约定的建模、定制看板、系统对接和自有 AI 模型接入维护另行报价。','The annual Enterprise Governance & Services Fee covers multi-entity management and dedicated support. Extra modeling, custom dashboards, integrations and private AI model setup and maintenance are quoted separately. '):
-  early?tr('早期专业版含首次上线指导。','Early-access Professional includes onboarding guidance.'):
   tr('只需勾选超出约定范围的服务。','Select only services outside the agreed scope.');
   const checkFit=current==='basic'&&($('api-request').checked||$('model-request').checked);
   document.querySelectorAll('.fit-note').forEach(el=>el.hidden=current!=='basic');
@@ -3456,7 +3426,7 @@ function budget(){
  const r=document.createElement('div');r.className='bill-row';
  const a=document.createElement('span'),b=document.createElement('b');a.textContent=title;b.textContent=cost;r.append(a,b);list.append(r);
  }
- setHeading('bill-label',abroad()?plan+' · '+(early?'Early access':'Standard'):(early?'早期客户':'标准价格')+' · '+plan,
+ setHeading('bill-label',plan,
    abroad()?(monthly()?'12 monthly payments':'Annual')+' · USD excl. tax':(monthly()?'月付预算（12 个月）':'年度预算')+' · '+market.currency+market.tax);
  if(local){
   row(tr('年授权参考 · 15 个空间','License estimate · 15 spaces'),cash(pricing.annual));
@@ -3543,12 +3513,12 @@ function budget(){
   }
  $('budget').textContent=unknown?tr('检查用量',"Check usage"):subtotal;
  $('once').textContent=upfront?(unknown?tr('检查用量',"Check usage"):open?tr('待报价',"Quote required"):cash(due)):!once&&serviceEstimate.pending?tr('待报价','Quote required'):cash(once);
-  const {memo:renewalMemo,cost:nextYear}=renderReview({annual,recurringYear,once,pilot,open,unknown,ai,local,pro,spaces,partial,serviceEstimate,checkFit,additionalGB});
+ const nextYear=renderReview({recurringYear,once,pilot,open,ai,local,serviceEstimate,checkFit});
  const nextText=nextYear===null?tr('待报价','Quote required'):cash(nextYear);
  $('renewal').textContent=nextText;
  const periodText=unknown?tr('请检查 AI 用量','Check AI usage'):(upfront?tr('含试点 · ','With pilot · '):'')+
   ((open||nextYear===null)?tr('首年已知费用小计 ','Known year 1 costs ')+cash(recurringYear+once+pilot.net):
-   (early?tr('前两年','2-year'):tr('三年','3-year'))+(local?tr('参考合计 ',' estimate '):partial?tr('已知费用合计 ',' known costs '):tr('合计 ',' total '))+cash(recurringYear+once+pilot.net+nextYear*(early?1:2)));
+   tr('三年','3-year')+(local?tr('参考合计 ',' estimate '):partial?tr('已知费用合计 ',' known costs '):tr('合计 ',' total '))+cash(recurringYear+once+pilot.net+nextYear*2));
 
  $('three-year').textContent=periodText;
  if(serviceEstimate.invalid){
@@ -3566,25 +3536,23 @@ function budget(){
 
  $('conditions').textContent=(open?(unknown?tr('请检查 AI 用量后再生成清单。','Check AI usage before requesting a quote. '):tr('仅列已知费用，待确认报价后汇总。','Known costs only. Request a full quote. ')):tr('按用量不变估算，一次性费用只计入首年。','Assumes unchanged usage. One-time fees apply in year 1 only. '))+
  (monthly()?tr('按连续月付 12 个月估算，赠点逐月发放。','Each year includes 12 payments and monthly credits. '):'')+
- (early?tr('首批 20 家企业自首次付费起享 12 个月早期价和赠点，含期内增订空间。第 13 个月起按标准价和标准赠点续订，其他增购按购买时报价。','The first 20 companies get early rates and credits for 12 months from first payment, including added spaces. Standard rates and credits apply from month 13. Other add-ons use rates at purchase. '):'')+
- (pilot.active&&early?tr('请在试点前确认早期价资格及起算日。','Confirm eligibility and start date before the pilot. '):'')+tr('以正式报价和合同为准。','Final terms depend on your quote and contract.');
+ tr('以正式报价和合同为准。','Final terms depend on your quote and contract.');
 
- budgetSummary=abroad()?(early?'Early access':'Standard')+' · '+regionLabel()+' · '+plan+' · '+spaceCount(spaces)+'\n'+$('year-one').textContent+' '+subtotal+(open?'':' · '+$('year-two').textContent+' '+nextText)+(paymentNote?'\n'+paymentNote:'')+(scope?'\n'+scope:''):(early?'早期客户':'标准价格')+' · '+regionLabel()+' · '+plan+' · '+fmt(spaces)+' 个空间\n'+$('year-one').textContent+' '+subtotal+(open?'':'，'+$('year-two').textContent+' '+nextText)+(paymentNote?'\n'+paymentNote:'')+(scope?'\n'+scope:'');
+ budgetSummary=abroad()?regionLabel()+' · '+plan+' · '+spaceCount(spaces)+'\n'+$('year-one').textContent+' '+subtotal+(open?'':' · '+$('year-two').textContent+' '+nextText)+(paymentNote?'\n'+paymentNote:'')+(scope?'\n'+scope:''):regionLabel()+' · '+plan+' · '+fmt(spaces)+' 个空间\n'+$('year-one').textContent+' '+subtotal+(open?'':'，'+$('year-two').textContent+' '+nextText)+(paymentNote?'\n'+paymentNote:'')+(scope?'\n'+scope:'');
 
-  if(renewalMemo)budgetSummary+='\n'+renewalMemo;
   const delivery=local?'\n'+tr('意向部署环境 · ','Preferred environment · ')+$('hosting').selectedOptions[0].textContent+'\n'+
    tr('请评估部署复杂度，分别确认年授权、一次性实施、续费和可选运维费用，列明 Linkincrease 团队负责的建模范围、修改轮次和验收标准。','Please assess deployment complexity and quote the license, setup, renewals and optional operations separately. Specify which workflow changes Linkincrease will handle, the revision rounds and acceptance criteria.'):
    tr('\n云端存储 · ','\nCloud storage · ')+capacityText+
    tr('\n业务建模与变更由 Linkincrease 负责。','\nLinkincrease handles workflow setup and changes.');
  const scopeRequest=tr('\n请区分标准模板、可复用的试点配置、已含建模与额外需求。按约定修正不重复计费。请列明调整轮次、验收标准、响应时间和额外工作的项目总价，待我方确认后实施。','\nPlease distinguish standard templates, reusable pilot work, included setup and additional requests. Do not charge again for fixes to meet agreed requirements. Specify revision rounds, acceptance criteria, response times and a fixed price for extra work. Please wait for our approval.');
- const pilotDelivery=abroad()?(pilot.active?'\n\nSix-week pilot · one process, one FlowSpace and one or two partners.\nPlease confirm scope, training, AI credits, results report, acceptance criteria, credits at signing and eligibility. '+(pilot.reuse?'We will reuse the pilot setup. Please exclude it from configuration charges.':'Please quote any new setup separately.'):''):pilot.active?'\n\n'+pilot.name+' · 6 周，1 个场景、1 个 FlowSpace、1–2 家协作企业。\n请确认配置范围、培训、AI 体验额度、验证报告、验收标准、签约抵扣及优惠适用条件。'+(pilot.reuse?'将复用试点空间的配置，请勿重复收取建模费。':'如需重新建模，请按额外委托清单报价。'):'';
- extraText=abroad()?'\n'+ai.summary+delivery+pilotDelivery+(items.length?'\n\nOptional services\n'+items.join('\n'):'')+'\n\n'+budgetSummary+(once?(local?'\nEstimated setup and custom work ':serviceEstimate.pending?'\nKnown one-time implementation and customization costs ':'\nOne-time implementation and customization ')+cash(once)+'.':'')+(open?'':'\nYear 2 uses current standard rates and the same usage.'+(pilot.active?' Pilot fees and credits apply only once.':''))+'\n'+periodText+'.':'\n'+ai.summary+delivery+pilotDelivery+(items.length?'\n\n增购与服务需求\n'+items.join('\n'):'')+'\n\n'+budgetSummary+(once?(local?'\n一次性实施与定制费用估算 ':serviceEstimate.pending?'\n已知一次性实施与定制费用小计 ':'\n一次性实施与定制费用合计 ')+cash(once)+'。':'')+(open?'':'\n次年按当前标准价及相同用量测算。'+(pilot.active?'试点费和抵扣不重复计算。':''))+'\n'+periodText+'。';
+ const pilotDelivery=abroad()?(pilot.active?'\n\nSix-week pilot · one process, one FlowSpace and one or two partners.\nPlease confirm scope, training, AI credits, results report, acceptance criteria, eligibility for pilot credits at signing. '+(pilot.reuse?'We will reuse the pilot setup. Please exclude it from configuration charges.':'Please quote any new setup separately.'):''):pilot.active?'\n\n'+pilot.name+' · 6 周，1 个场景、1 个 FlowSpace、1–2 家协作企业。\n请确认配置范围、培训、AI 体验额度、验证报告、验收标准、签约抵扣的金额及适用条件。'+(pilot.reuse?'将复用试点空间的配置，请勿重复收取建模费。':'如需重新建模，请按额外委托清单报价。'):'';
+ extraText=abroad()?'\n'+ai.summary+delivery+pilotDelivery+(items.length?'\n\nOptional services\n'+items.join('\n'):'')+'\n\n'+budgetSummary+(once?(local?'\nEstimated setup and custom work ':serviceEstimate.pending?'\nKnown one-time implementation and customization costs ':'\nOne-time implementation and customization ')+cash(once)+'.':'')+(open?'':'\nYear 2 uses current rates and the same usage.'+(pilot.active?' Pilot fees and credits apply only once.':''))+'\n'+periodText+'.':'\n'+ai.summary+delivery+pilotDelivery+(items.length?'\n\n增购与服务需求\n'+items.join('\n'):'')+'\n\n'+budgetSummary+(once?(local?'\n一次性实施与定制费用估算 ':serviceEstimate.pending?'\n已知一次性实施与定制费用小计 ':'\n一次性实施与定制费用合计 ')+cash(once)+'。':'')+(open?'':'\n次年按当前价格及相同用量测算。'+(pilot.active?'试点费和抵扣不重复计算。':''))+'\n'+periodText+'。';
  extraText+='\n'+scopeRequest;
 }
 
 // 数量不合法时暂停显示旧预算，以免客户把上一笔金额当作本次报价。
 function flagQuantity(el,message,space=false){
- $('renew-compare').hidden=true;returnCost=null;renderReturn();
+ returnCost=null;renderReturn();
  el.setCustomValidity(message);
  const feedback=$(el.id+'-feedback');
  feedback.textContent=message;feedback.hidden=false;
@@ -3684,7 +3652,6 @@ function update(){
  btn.disabled=btn.dataset.pay==='month'&&(local||isEnterprise()||(pro&&n!==1));
  btn.setAttribute('aria-pressed',String((btn.dataset.pay==='month')===month));
  });
- $('change-price').textContent=abroad()?(early?'Use standard rates':'Use early rates'):early?'切换至标准价':'切换至早期价';
  $('cycle-note').textContent=abroad()?(local?'Annual license for 15 spaces. Pricing subject to review.':isEnterprise()?'The annual Enterprise Governance & Services Fee applies once per company.':pro?'Monthly for one space. Annual for multiple spaces.':'Choose monthly or annual billing for 12 months.'):local?'按年授权，含 15 个空间，实际费用按项目评估。':isEnterprise()?'每家企业每年只需支付一次企业级治理与服务年费。':pro?'单空间可月付，多个空间按年订阅。':'年付或月付，预算按 12 个月测算。';
  $('cloud-prefix').textContent=modeName()+' · ';
  $('enterprise-breakdown').hidden=!isEnterprise();
@@ -3747,7 +3714,7 @@ function update(){
  $('next-price').textContent=next[2]==null?tr('协议定价',"Custom"):cash(next[2])+tr('/个/年',"/space/yr");
  }
  $('extra-license').textContent=open?tr('待报价',"Quote"):cash(added);
- $('renew-license').textContent=open?tr('待报价',"Quote"):cash(programs.standard.annual+added);
+ $('renew-license').textContent=open?tr('待报价',"Quote"):cash(pricing.annual+added);
   $('local-brief').textContent=tr((open?'前 50 个空间':'')+'年授权参考 '+cash(annual)+'，一次性实施参考 '+cash(pricing.setup)+'。'+(open?'超出部分另行报价。':'次年不再收取实施费。'),
    (open?'First 50 spaces · ':'')+'Estimated license '+cash(annual)+'/yr plus '+cash(pricing.setup)+' for setup.'+(open?' Further spaces require a quote.':' Setup applies only in year 1.'));
   const nextSpace=localRates.find(([a,b])=>count+1>=a&&count+1<=b);
@@ -3760,7 +3727,7 @@ function update(){
   quote=tr('专属部署版 · '+fmt(count)+' 个空间。以下为参考预算，具体按部署复杂度报价。\n前 15 个空间年授权参考 '+cash(pricing.annual)+'，一次性实施参考 '+cash(pricing.setup)+'。',
    'Dedicated · '+spaceCount(count)+'. Illustrative budget subject to project assessment.\nBase license estimate for 15 spaces '+cash(pricing.annual)+'/yr. Setup estimate '+cash(pricing.setup)+'.')+bandsText+
    (open?tr('\n前 50 个空间年授权参考 '+cash(annual)+'，请另报剩余 '+fmt(count-50)+' 个空间的费用。','\nEstimated license for 50 spaces '+cash(annual)+'/yr. Please quote the remaining '+spaceCount(count-50)+'.'):
-   tr('\n首年授权及实施参考合计 '+cash(first)+'，次年授权参考 '+cash(programs.standard.annual+added)+'。','\nEstimated license and setup in year 1 '+cash(first)+'. Estimated renewal '+cash(programs.standard.annual+added)+'.'))+
+   tr('\n首年授权及实施参考合计 '+cash(first)+'，次年授权参考 '+cash(pricing.annual+added)+'。','\nEstimated license and setup in year 1 '+cash(first)+'. Estimated renewal '+cash(pricing.annual+added)+'.'))+
    tr('\n年授权已含企业版能力，不另收企业级治理与服务年费。请核实网络与安全要求、系统对接、初始化、上线验证、培训和升级支持范围。','\nThe license includes Enterprise capabilities with no separate Enterprise Governance & Services Fee. Please confirm network and security needs, integrations, initialization, go-live checks, training and upgrade support.');
 
 
@@ -3789,9 +3756,9 @@ function update(){
  rows[4].classList.toggle('active',n>20);
  const subscription=parts.join(' + ')+' = '+cash(professionalFee(n));
  const management=isEnterprise()?tr(
-  '\n企业级治理与服务年费 '+cash(pricing.management)+'，每家企业每年一次，已计入合计。含多组织账号与权限管理、跨组织业务记录核查和专属客户成功服务。'+(early?'第 13 个月起该项按标准价 '+cash(programs.standard.management)+' / 年续订。':'')+
+  '\n企业级治理与服务年费 '+cash(pricing.management)+'，每家企业每年一次，已计入合计。含多组织账号与权限管理、跨组织业务记录核查和专属客户成功服务。'+
   '\n请列明单点登录（SSO）、集中审计、集团汇总报表、业务复盘及响应时限的约定范围，区分年费已含项目与额外报价。超出约定的建模、看板及 ERP / API 对接请单列人日与总价。',
-  '\nAnnual Enterprise Governance & Services Fee of '+cash(pricing.management)+' per company, included once in the total. Covers multi-entity account and access management, review of authorized records and dedicated customer success support.'+(early?' From month 13 this fee renews at '+cash(programs.standard.management)+'/yr.':'')+
+  '\nAnnual Enterprise Governance & Services Fee of '+cash(pricing.management)+' per company, included once in the total. Covers multi-entity account and access management, review of authorized records and dedicated customer success support.'+
   '\nPlease specify which SSO, audit, group reporting, business reviews and response times are included. Quote extra modeling, dashboards and ERP/API integration separately with person-days and total cost.') : '';
  quote=abroad()?modeName()+' · '+spaceCount(n)+'.\n'+(n>20?'First 20 spaces':'Spaces')+' (USD/year) '+subscription+'.'+management:modeName()+'，'+fmt(n)+' 个活跃空间。\n'+(n>20?'前 20 个空间':'空间')+'订阅费（'+market.unit+'/年） '+subscription+'。'+management;
  if(n>20){
@@ -4010,7 +3977,7 @@ function goToTrial(){
 document.querySelectorAll('[data-demo]').forEach(button=>button.onclick=()=>loadDemo(button.dataset.demo));
 function loadDemo(key,count){
  rememberOptions();
- if(!savedTrial)savedTrial={states:JSON.parse(JSON.stringify(states)),n,localExtra,current,early,pilot:{...pilotChoice}};
+ if(!savedTrial)savedTrial={states:JSON.parse(JSON.stringify(states)),n,localExtra,current,pilot:{...pilotChoice}};
  pilotChoice=newPilot();
 
  carrySource=null;states[key]={};
@@ -4026,7 +3993,7 @@ $('restore-demo').onclick=()=>{
  qty.value=n;localInput.value=pricing.spaces+localExtra;
  qty.setCustomValidity('');localInput.setCustomValidity('');
  $('demo-status').hidden=true;
- activate(saved.current);program(saved.early);goToTrial();
+ activate(saved.current);renderPricing();goToTrial();
 };
 $('print').onclick=()=>window.print();
 document.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>set(+b.dataset.count));
@@ -4059,7 +4026,7 @@ function ask(intent){
 
  const trial=intent===tr('免费试用申请','Free trial request');
  $('requestInfo').textContent=abroad()?(trial?'Free 30-day trial. Estimated cost after conversion.\n':'')+budgetSummary:trial?'免费试用 30 天，以下为转付费后的参考预算。\n'+budgetSummary:budgetSummary;
- $('message').textContent=abroad()?(trial?'I would like to start a 30-day free trial. Please confirm how to activate it.\n':'')+(early?'Please confirm eligibility for the first 20 companies, the 12-month period from first payment, pricing and credits for added spaces, standard rates from month 13 and the renewal notice 90 days before expiry.\n':'')+quote+extraText:(trial?'希望申请 30 天免费试用，请告知开通方式。以下为转付费预算。\n':'')+(early?'请确认首批 20 家资格、首次付费起 12 个月的优惠起止日、增订价格与赠点、第 13 个月起的标准续费价格及到期前 90 天的通知安排。\n':'')+quote+extraText;
+ $('message').textContent=abroad()?(trial?'I would like to start a 30-day free trial. Please confirm how to activate it.\n':'')+quote+extraText:(trial?'希望申请 30 天免费试用，请告知开通方式。以下为转付费预算。\n':'')+quote+extraText;
  });
 }
 function openRequest(kind,title,prepare){
@@ -4100,22 +4067,13 @@ $('pilot-request').onclick=()=>{
  openRequest('pilot',tr(name+'申请','Pilot request'),()=>{
   const amount=cash(price)+'（'+market.currency+market.tax+'）';
   $('requestInfo').textContent=abroad()?'6-week paid pilot · '+cash(price)+' excluding tax.\nPilot only. No subscription included.':'6 周付费试点 · '+amount+'\n本次只申请试点，不包含年度订阅。';
-  $('message').textContent=abroad()?'I would like to apply for a six-week pilot at '+cash(price)+' before tax, without a subscription.\n\nScope · one process, one FlowSpace and one or two partners. Please confirm timing, the workflow setup and revisions covered by Linkincrease, training, AI credits, the results report, acceptance criteria and data export if we do not subscribe.\n\nFor an annual contract within 30 days after completion, please confirm a '+cash(price/2)+' credit on Professional or '+cash(price)+' on Enterprise or Dedicated. Basic, monthly and late contracts do not qualify. Please confirm early pricing eligibility and avoid duplicate setup fees for reused settings.':'希望申请 6 周'+name+'，费用 '+amount+'。本次仅申请试点。\n\n选 1 个场景、1 个 FlowSpace 和 1–2 家协作企业，验证实际业务流程。请确认启动时间、Linkincrease 顾问负责的配置范围与修改轮次、培训安排、AI 体验额度、验证报告、验收标准及未转订时的数据导出安排。\n\n请确认试点结束后 30 天内签年约的抵扣安排。专业版抵 '+cash(price/2)+'，企业版或专属部署版抵 '+cash(price)+'。基础版、月付及逾期不抵扣。请明确早期价资格及起算日，并确认可复用的配置不重复收取建模费。';
+  $('message').textContent=abroad()?'I would like to apply for a six-week pilot at '+cash(price)+' before tax, without a subscription.\n\nScope · one process, one FlowSpace and one or two partners. Please confirm timing, the workflow setup and revisions covered by Linkincrease, training, AI credits, the results report, acceptance criteria and data export if we do not subscribe.\n\nFor an annual contract within 30 days after completion, please confirm a '+cash(price/2)+' credit on Professional or '+cash(price)+' on Enterprise or Dedicated. Basic, monthly and late contracts do not qualify. Please exclude reused pilot work from setup fees.':'希望申请 6 周'+name+'，费用 '+amount+'。本次仅申请试点。\n\n选 1 个场景、1 个 FlowSpace 和 1–2 家协作企业，验证实际业务流程。请确认启动时间、Linkincrease 顾问负责的配置范围与修改轮次、培训安排、AI 体验额度、验证报告、验收标准及未转订时的数据导出安排。\n\n请确认试点结束后 30 天内签年约的抵扣安排。专业版抵 '+cash(price/2)+'，企业版或专属部署版抵 '+cash(price)+'。基础版、月付及逾期不抵扣。请确认可复用的配置不重复收取建模费。';
  });
 };
 $('enquire').onclick=()=>ask(pilotTerms().active?tr('付费试点及订阅询价',"Pilot and subscription quote"):current==='local'?tr('专属部署评估','Dedicated assessment'):tr('方案询价',"Quote request"));
 $('data-enquire').onclick=()=>$('enquire').click();
 $('model-enquire').onclick=()=>$('enquire').click();
 document.querySelectorAll('[data-contact]').forEach(b=>b.onclick=()=>{select(b.dataset.contact);ask({basic:tr('免费试用申请',"Free trial request"),pro:tr('业务演示预约',"Demo request"),enterprise:tr('企业版咨询',"Enterprise inquiry"),local:tr('专属部署评估',"Dedicated assessment")}[current])});
-$('pro-trial').onclick=()=>{
-  if(!early)return;
-  select('pro');
-  if(!pilotChoice.selected){ask(tr('免费试用申请','Free trial request'));return}
-  const saved=pilotChoice;
-  pilotChoice=newPilot();
-  try{update();ask(tr('免费试用申请','Free trial request'))}
-  finally{pilotChoice=saved;update()}
-};
 $('hosting').onchange=()=>{states.local.hosting=$('hosting').value;budget()};
 $('needs').oninput=()=>{drafts[region+'-'+requestKind]=$('needs').value;mailto();$('notice').textContent=''};
 $('close').onclick=()=>$('request').close();
@@ -4129,12 +4087,6 @@ $('copy').onclick=async()=>{
 document.querySelectorAll('.addon-foot label').forEach(label=>{
  const price=document.createElement('span');price.className='item-cost screen';label.after(price);
 });
-$('change-price').onclick=()=>{
- const y=$('calculator').getBoundingClientRect().top;
- program(!early);
- const dy=$('calculator').getBoundingClientRect().top-y;
- if(dy)window.scrollBy({top:dy,behavior:'instant'});
-};
 document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>select(b.dataset.plan));
 document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('[data-topic]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
@@ -4244,9 +4196,9 @@ function scheduleNav(){if(!navPending){navPending=true;requestAnimationFrame(mar
 window.addEventListener('scroll',scheduleNav,{passive:true});
 window.addEventListener('resize',scheduleNav);
 if(new URLSearchParams(location.search).get('region')==='intl'){
- region='intl';market=markets[region];programs=market.programs;
+ region='intl';market=markets[region];
 }
-program(true);markSection();document.body.classList.add('ready');
+renderPricing();markSection();document.body.classList.add('ready');
 })();
 </script>
 </body>
