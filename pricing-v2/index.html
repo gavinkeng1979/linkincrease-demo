@@ -4969,37 +4969,37 @@ const isLocal=()=>current==='local';
 const count=()=>isLocal()?pricing.spaces+localExtra:usesCloudTiers()?n:1;
 const choices=()=>T([
  ['用现成模板开展业务','合作方按模板填报进度、提交资料，团队集中查看记录和报表'],
- ['按自己的流程组织协作','不同团队按约定提交资料、复核和审批，交接时共享已有记录'],
- ['跨团队管理品质和供应商','用验货、检测和工厂审核模块统一标准，跟进整改和复审'],
+ ['按现有流程分工和审批','明确谁提交、谁复核、谁批准，交接时可直接复用已提交的资料'],
+ ['用专业模块管理品质和供应商','按统一标准验货、检测和审核工厂，跨团队跟进整改与复审'],
  ['在指定环境中独立运行','需要自有服务器、私有云或独立环境，控制数据存放位置']
 ],[
  ['Collect updates with templates','Partners submit progress and files. Your team reviews records and reports.'],
- ['Follow your own workflows','Route existing records between teams for review, approval and handoff.'],
+ ['Follow your approval process','Route submissions to the right reviewers and approvers without re-entering the details.'],
  ['Manage quality and suppliers','Use inspection, testing and audit modules to track corrective actions across teams.'],
  ['Run in a dedicated environment','Meet your requirements for data location and independent hosting.']
 ]);
 const benefits=()=>T({
  basic:['从标准模板开始，集中查看基础报表','1 个空间，含 20 GB 存储','年付赠 500 个 AI 任务点','免费试用 30 天，含在线指导'],
  pro:['Linkincrease 按约定配置流程和角色权限','支持流程自动化和高级报表','不同空间可按权限共享资料','首个空间含 100 GB，年付赠 5,000 点'],
- enterprise:['含验货、检测、工厂审核等标准专业模块','按角色分工，跨团队跟进任务进度和结果','含专业版功能，指定客户成功联系人','首个空间含 500 GB，年赠 5,000 点','跨组织数据治理和高级支持可选购'],
+ enterprise:['含验货、检测、工厂审核等标准专业模块','跨团队跟进供应商整改，查看复审结果','含专业版功能，指定客户成功联系人','首个空间含 500 GB，年赠 5,000 点','跨组织数据治理和高级支持可选购'],
  local:['可部署在自有服务器或企业私有云','年授权含 15 个空间和企业版标准模块','一次性实施费参考 '+cash(pricing.setup),'部署复杂度、资源及运维费用另行评估']
 },{
  basic:['Standard templates and basic reports','1 space with 20 GB of storage','500 credits on an annual plan','30-day free trial with online guidance'],
  pro:['Linkincrease sets up agreed workflows and roles','Workflow automation and advanced reports','Share authorized data across spaces','100 GB and 5,000 annual credits for the first space'],
- enterprise:['Inspection, testing and factory audit modules','Assign work by role and track results across teams','Professional features and a named support contact','500 GB and 5,000 credits for the first space','Optional governance and Advanced Support'],
+ enterprise:['Inspection, testing and factory audit modules','Track supplier corrections and follow-up reviews across teams','Professional features and a named support contact','500 GB and 5,000 credits for the first space','Optional governance and Advanced Support'],
  local:['Your own servers or private cloud','15 spaces and standard Enterprise modules','Estimated setup fee of '+cash(pricing.setup),'Deployment, hosting and operations assessed separately']
 })[current];
 function guidePicker(){
- const labels=T(['现成模板就够用，只需集中收集资料和查看进度','需要自己的审批流程、跨团队交接或多个独立空间','需要验货、检测、工厂审核等专业模块和跨团队管理','必须部署在指定服务器、私有云或独立环境'],
- ['Standard templates and shared progress tracking are enough','We need our own approvals, team handoffs or multiple spaces','We need inspection, testing or audit modules and cross-team oversight','We must run in a private cloud or dedicated environment']);
+ const labels=T(['现成模板就够用，只需集中收集资料和查看进度','需要按现有流程分配复核和审批任务，或分开管理多个业务空间','需要用专业模块记录检查结果、审核评分，并跨团队跟进整改','必须部署在指定服务器、私有云或独立环境'],
+ ['Standard templates and shared progress tracking are enough','We need our own review and approval process or multiple independent spaces','We need specialist modules to record inspections, score audits and track corrective actions across teams','We must run in a private cloud or dedicated environment']);
  return faq('picker','ai',T('帮我选版本','Help me choose'),T('勾选符合的业务需求，查看建议','Select your requirements for a recommendation'),
  '<div class="group">'+plans.map((p,i)=>'<label class="check"><span>'+labels[i]+'</span><input type="checkbox" data-need="'+p+'" '+(preferences.has(p)?'checked':'')+'></label>').join('')+'</div><div id="advice" aria-live="polite">'+advice()+'</div>');
 }
 function advice(){
  const key=plans.filter(p=>preferences.has(p)).pop();
  if(!key)return '';
- const why=T(['使用现成模板，1 个空间可供多方协作。','专业版可按自己的流程跨团队协作，无需为团队数量升级。','可在专业模块中记录检查结果、评分并跨团队跟进复审。','独立部署要求优先，年授权含企业版标准专业模块。'],
- ['One shared space covers template-based work.','Use your own workflows across teams without upgrading for headcount.','Use specialist modules to score checks and track follow-up across teams.','Dedicated hosting takes priority and includes standard Enterprise modules.'])[plans.indexOf(key)];
+ const why=T(['使用现成模板，1 个空间可供多方协作。','专业版支持按既定流程提交、复核和审批。多个团队参与同一流程也可使用专业版。','可在专业模块中记录检查结果、评分并跨团队跟进复审。','独立部署要求优先，年授权含企业版标准专业模块。'],
+ ['One shared space covers template-based work.','Professional supports your own review and approval process, even when several teams take part.','Use specialist modules to score checks and track follow-up across teams.','Dedicated hosting takes priority and includes standard Enterprise modules.'])[plans.indexOf(key)];
  return '<div class="call"><b>'+T('建议选择','Suggested plan · ')+planName(key)+'</b>'+note(why)+action('pick',T('选择','Select ')+planName(key)+icon('next',15))+'</div>';
 }
 function selectionNote(){
@@ -5044,14 +5044,14 @@ function confirmSpace(){
  return states[current].uncertain?T('暂按 1 个空间估算，询价时请协助确认空间数量及适用版本。','Estimate based on one space. Please confirm the space count and plan when quoting.'):'';
 }
 function needs(){
- const example=faq('chooseByExample','help',T('专业版和企业版怎么选？','Compare Pro & Enterprise'),T('流转已有报告，还是在专业模块中评分、整改和复审？','Route an existing report or score and follow up in an audit module?'),
+ const example=faq('chooseByExample','help',T('专业版和企业版怎么选？','Compare Pro & Enterprise'),T('只需审批已有报告，还是要在系统里逐项评分、跟进整改和复审？','Route an existing report or score and follow up in an audit module?'),
  '<div class="group">'+['pro','enterprise'].map((k,i)=>'<div><b>'+planName(k)+'</b>'+note(T([
  '已有审核报告。审核员提交报告，质量负责人复核，再由供应商反馈整改进度。',
  '质量团队用工厂审核模块逐项评分，采购团队跟进供应商整改，再由质量团队复审。负责人按权限查看各团队的进度和复审结果。'
  ],[
  'You already have an audit report. The auditor submits it, the quality lead reviews it and the supplier reports progress on corrections.',
  'Quality scores each item in the factory audit module. Purchasing follows up with suppliers and Quality verifies corrections. Managers can track progress and results across teams within their access rights.'
- ])[i])+'</div>').join('')+'</div>'+hint(T('专业版也支持多团队协作。组织内分工、邀请供应商均无需增购治理服务。总部需要统一管理多个独立组织的权限或汇总数据时，可另购跨组织数据治理。','Professional also supports teamwork. Internal collaboration and supplier invitations need no governance add-on. Cross-organization governance is optional for centralizing permissions or consolidating data across independent organizations.')));
+ ])[i])+'</div>').join('')+'</div>'+hint(T('两个版本都支持多团队协作。需要验货、检测或工厂审核等专业模块时，选企业版。组织内分工、邀请供应商均无需增购治理服务。总部需要统一管理多个独立组织的权限或汇总数据时，可另购跨组织数据治理。','Both plans support multiple teams. Choose Enterprise for inspection, testing or factory audit modules. Internal collaboration and supplier invitations need no governance add-on. Cross-organization governance is optional for centralizing permissions or consolidating data across independent organizations.')));
  return '<div class="choices" role="group" aria-label="'+steps()[0]+'">'+choices().map(([a,b],i)=>'<button class="choice" data-choice="'+plans[i]+'" aria-pressed="'+(plans[i]===current)+'"><span class="ic">'+icon(plans[i],27)+'</span><span><span class="choice-title"><b>'+a+'</b><span class="version">'+planName(plans[i])+'</span><span class="planPrice">'+planPrice(plans[i])+'</span></span><small>'+b+'</small></span><span class="dot">'+icon('done',15)+'</span></button>').join('')+'</div><div id="transfer"></div><div class="helpRow">'+example+guidePicker()+'</div>';
 }
 function tierList(){
