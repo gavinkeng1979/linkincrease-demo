@@ -2388,6 +2388,64 @@ details[open] summary>svg{color:#0964ea}
  .intro .art{display:none}.counter button{width:35px}
  .mini{gap:7px}.mini b{font-size:15px}
 }
+
+.planPrice{margin-left:auto;color:#24558b;font-size:14px;font-weight:600;white-space:nowrap}
+.choice[aria-pressed=true] .planPrice{color:#065ece}
+.whyPlans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.whyPlans>div{padding:14px;background:#f2f7ff;border-radius:12px}
+.whyPlans b{color:#144d91;font-size:14px}
+.whyPlans .note{margin-top:6px}
+.compareInside>.note{font-size:13px;margin:10px 0}
+.side .creditRule,.side .sendHint{font-size:13px;text-align:center;line-height:1.55;margin:8px 0 0}
+.side .creditRule{color:#29568d}
+.side .sendHint{margin-top:14px}
+.side.final .fine{margin-bottom:10px}
+.side.final{padding-block:21px}
+.side.final .tag+h2{margin-top:12px}
+.side.final .panel,.side.final .smallcost{margin:12px 0}
+.side.final .panel{padding-block:11px}
+.altActions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.altActions .quick{padding:8px 5px;font-size:14px}
+.utility,.roiJump{display:flex;align-items:center;justify-content:center;gap:8px}
+.utility{gap:18px;flex-wrap:wrap;margin-top:10px}
+.utility .link{margin:0;font-size:13px;color:#3a6089}
+.roiJump{color:#065dce;font-size:14px;font-weight:600;min-height:38px;margin:0 auto 8px}
+#roi{scroll-margin-block:30px}
+#roi .between{align-items:center;gap:10px}
+#roi h2{font-size:19px}
+#roi .link{flex:none}
+.roiFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}
+.roiFields .row{display:grid;grid-template-rows:1fr auto;gap:7px;font-size:14px}
+.roiFields .row input{width:100%;text-align:left;scroll-margin-bottom:125px}
+.roiFields input:invalid{border-color:#c06910}
+#returns{white-space:normal;margin-top:16px}
+.roiTarget,.roiPrompt{background:#eaf3ff;color:#144f9c;border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.6}
+.roiTarget{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;font-weight:600}
+.roiTarget strong{font-size:21px;color:#075ed0;overflow-wrap:anywhere}
+.roiValues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}
+.roiValues span{color:var(--mut);font-size:13px}
+.roiValues strong{display:block;font-size:17px;overflow-wrap:anywhere}
+.roiValues div:last-child strong{color:var(--teal)}
+.roiValues.below div:last-child strong{color:#a65603}
+#returns .note,#roi .check,#roi .roiHelp .note{font-size:13px;margin-top:10px}
+#roi .roiHelp{margin:10px 0 0;background:none;border:0;box-shadow:none;overflow:visible}
+#roi .roiHelp summary{display:flex;gap:8px;padding:6px 0;font-size:14px;font-weight:600;color:#145ab0}
+@media(max-width:1080px) and (min-width:861px),(max-width:620px){
+ .choice-title b{flex-basis:100%}.choice-title{row-gap:5px}.planPrice{margin-left:0;font-size:13px}
+ .whyPlans{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ .choice{align-items:start}.choice .dot{margin-top:3px}.choice .ic{margin-top:2px}
+ .side.final{padding:17px}
+
+ .roiFields{gap:10px}.roiFields .row{font-size:13px;align-items:end}
+ .roiFields .row input{font-size:16px;padding:7px 8px}
+ .roiValues{grid-template-columns:1fr}
+ .roiValues>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:3px}
+ #roi h2{font-size:17px}.roiTarget strong{font-size:18px}
+ .altActions .quick{font-size:13px}.utility{gap:5px 13px}
+}
+@media(max-width:375px){.roiFields{grid-template-columns:1fr}.choice-title{column-gap:5px}}
 </script>
 </head>
 <body id="top" class="guided"><div id="guide"></div><button type="button" id="returnGuide"></button>
@@ -4635,6 +4693,7 @@ $('reset').onclick=()=>{
 let requestKind='subscription';
 const drafts={};
 function compose(){
+ if(requestKind==='demo')return $('message').textContent+($('needs').value.trim()?tr('\n\n演示需求与时间\n','\n\nDemo preferences and timing\n')+$('needs').value.trim():'');
  if(abroad())return 'Hello, I would like to discuss Linkincrease pricing.\n\n'+$('message').textContent+($('needs').value.trim()?'\n\nBusiness requirements\n'+$('needs').value.trim():'')+(requestKind==='subscription'?'\n\nPlease confirm applicable taxes, payment and renewal terms, setup scope, refunds, data exports and unused credits.':'');
  return '您好，希望了解 Linkincrease '+$('requestHeading').textContent+'。\n\n'+$('message').textContent+
  ($('needs').value.trim()?'\n\n需求说明\n'+$('needs').value.trim():'')+(requestKind==='subscription'?'\n\n'+'人民币试算金额已含税。'+'请在正式报价中确认税费及付款方式、实施与服务范围、空间变更和续费规则、退款条件、数据导出及剩余点数处理。':'');
@@ -4899,19 +4958,24 @@ const box=t=>'<div class="box">'+t+'</div>';
 const note=t=>'<p class="note">'+t+'</p>';
 const line=(k,v,c='')=>'<div class="line '+c+'"><span>'+k+'</span><b>'+v+'</b></div>';
 const faq=(id,ico,title,desc,body)=>'<details id="'+id+'"><summary><span class="ic">'+icon(ico,23)+'</span><span><b>'+title+'</b><small>'+desc+'</small></span>'+icon('down')+'</summary><div class="inner">'+body+'</div></details>';
-const annualBase=()=>({basic:pricing.basic,pro:pricing.first,enterprise:market.enterprise[0],local:pricing.annual})[current];
+const annualBase=(key=current)=>({basic:pricing.basic,pro:pricing.first,enterprise:market.enterprise[0],local:pricing.annual})[key];
+function planPrice(key){
+ if(key==='local')return T('按项目评估','Custom quote');
+ const price=cash(annualBase(key));
+ return T(price+'/年'+(key==='basic'?'':'起'),(key==='basic'?'':'From ')+price+'/yr');
+}
 const tax=()=>T('人民币含税','USD before tax');
 const isLocal=()=>current==='local';
 const count=()=>isLocal()?pricing.spaces+localExtra:usesCloudTiers()?n:1;
 const choices=()=>T([
  ['用现成模板开展业务','合作方按模板填报进度、提交资料，团队集中查看记录和报表'],
  ['按自己的流程组织协作','不同团队按约定提交资料、复核和审批，交接时共享已有记录'],
- ['用专业模块管理跨团队业务','开展品质与供应商管理，统一检查标准，跨团队跟进整改和复审'],
+ ['跨团队管理品质和供应商','用验货、检测和工厂审核模块统一标准，跟进整改和复审'],
  ['在指定环境中独立运行','需要自有服务器、私有云或独立环境，控制数据存放位置']
 ],[
  ['Collect updates with templates','Partners submit progress and files. Your team reviews records and reports.'],
  ['Follow your own workflows','Route existing records between teams for review, approval and handoff.'],
- ['Manage quality across teams','Use quality and supplier modules to apply inspection standards and track corrective actions across teams.'],
+ ['Manage quality and suppliers','Use inspection, testing and audit modules to track corrective actions across teams.'],
  ['Run in a dedicated environment','Meet your requirements for data location and independent hosting.']
 ]);
 const benefits=()=>T({
@@ -4963,10 +5027,12 @@ function tierHelp(){
 function comparePrice(){
  if(!usesCloudTiers()||count()>20)return '';
  const a=professionalFee(count()),b=enterpriseFee(count());
- return '<details class="compareCost" id="planCosts"><summary><span><b>'+T('专业版与企业版年费对比','Professional vs. Enterprise')+'</b><small>'+T('同样购买 '+count()+' 个空间，企业版每年多 '+cash(b-a),'Enterprise costs '+cash(b-a)+' more per year for '+spaceCount(count()))+'</small></span>'+icon('down',18)+'</summary><div class="compareInside">'+
+ return '<details class="compareCost" id="planCosts"><summary><span><b>'+T('专业版和企业版，差价买到了什么？','What does Enterprise add?')+'</b><small>'+T('同样购买 '+count()+' 个空间，企业版每年多 '+cash(b-a)+'，含验货、检测和工厂审核模块','Enterprise adds inspection, testing and audit modules for '+cash(b-a)+' more per year for '+spaceCount(count()))+'</small></span>'+icon('down',18)+'</summary><div class="compareInside">'+
  line(planName('pro')+' · '+spaceCount(count()),cash(a),current==='pro'?'lit':'')+
  line(planName('enterprise')+' · '+spaceCount(count()),cash(b),isEnterprise()?'lit':'')+
- note(T('企业版含专业模块和跨团队管理。这里只比较年付空间费，不含增购或实施。','Enterprise includes specialist modules and cross-team oversight. Annual space fees only, excluding add-ons and setup.'))+
+ '<div class="whyPlans"><div><b>'+T('专业版 · 按流程处理已有报告','Professional · Route existing reports')+'</b>'+note(T('以工厂审核为例，审核员上传报告，负责人复核，供应商按要求提交整改材料。','For a factory audit, route an existing report for review and collect corrective evidence from the supplier.'))+'</div>'+
+ '<div><b>'+T('企业版 · 统一标准，跟进整改结果','Enterprise · Standardize audits across teams')+'</b>'+note(T('质量团队用审核模块逐项评分，采购跟进整改，质量负责人复审。各团队可按权限查看哪些问题还没解决。','Quality scores each item in the audit module. Purchasing tracks corrective actions and Quality verifies the fixes. Teams can see open issues within their access rights.'))+'</div></div>'+
+ note(T('两个版本都能跨团队协作。差价仅比较年付空间费，不含跨组织数据治理等增购或实施费。','Both plans support teamwork. This compares annual space fees only. Governance, other add-ons and implementation are separate.'))+
  action('otherPlan',T('切换至','Switch to ')+planName(isEnterprise()?'pro':'enterprise')+icon('next',15))+'</div></details>';
 }
 function estimateHint(){
@@ -4986,7 +5052,7 @@ function needs(){
  'You already have an audit report. The auditor submits it, the quality lead reviews it and the supplier reports progress on corrections.',
  'Quality scores each item in the factory audit module. Purchasing follows up with suppliers and Quality verifies corrections. Managers can track progress and results across teams within their access rights.'
  ])[i])+'</div>').join('')+'</div>'+hint(T('专业版也支持多团队协作。组织内分工、邀请供应商均无需增购治理服务。总部需要统一管理多个独立组织的权限或汇总数据时，可另购跨组织数据治理。','Professional also supports teamwork. Internal collaboration and supplier invitations need no governance add-on. Cross-organization governance is optional for centralizing permissions or consolidating data across independent organizations.')));
- return '<div class="choices" role="group" aria-label="'+steps()[0]+'">'+choices().map(([a,b],i)=>'<button class="choice" data-choice="'+plans[i]+'" aria-pressed="'+(plans[i]===current)+'"><span class="ic">'+icon(plans[i],27)+'</span><span><span class="choice-title"><b>'+a+'</b><span class="version">'+planName(plans[i])+'</span></span><small>'+b+'</small></span><span class="dot">'+icon('done',15)+'</span></button>').join('')+'</div><div id="transfer"></div><div class="helpRow">'+example+guidePicker()+'</div>';
+ return '<div class="choices" role="group" aria-label="'+steps()[0]+'">'+choices().map(([a,b],i)=>'<button class="choice" data-choice="'+plans[i]+'" aria-pressed="'+(plans[i]===current)+'"><span class="ic">'+icon(plans[i],27)+'</span><span><span class="choice-title"><b>'+a+'</b><span class="version">'+planName(plans[i])+'</span><span class="planPrice">'+planPrice(plans[i])+'</span></span><small>'+b+'</small></span><span class="dot">'+icon('done',15)+'</span></button>').join('')+'</div><div id="transfer"></div><div class="helpRow">'+example+guidePicker()+'</div>';
 }
 function tierList(){
  if(!usesCloudTiers()&&!isLocal()||monthly())return '';
@@ -5091,7 +5157,17 @@ function receipt(){
  (txt('scope-note')?'<div class="scopeDetail">'+txt('scope-note')+'</div>':'')+
  note(txt('conditions')));
 }
+function requestDemo(){
+ openRequest('demo',T('预约业务演示','Demo request'),()=>{
+  $('requestInfo').textContent=modeName()+T(' · 请补充希望了解的业务场景和方便的时间。',' · Tell us what to cover and when you are available.')+
+   T('\n仅预约演示，不附带预算或人工成本。','\nNo budget or labor cost details are included.');
+  $('requestMore').querySelector('summary>span').textContent=T('演示申请内容','Demo request details');
+  $('needs').placeholder=T('例如，希望了解工厂审核评分和复审流程。请注明时间和时区。','For example, audit scoring and follow-ups. Please include a time and time zone.');
+  $('message').textContent=T('您好，希望预约 Linkincrease '+modeName()+'业务演示，请告知可选时间。','Hello, I would like a demo of Linkincrease '+modeName()+'. Please suggest available times.');
+ });
+}
 reviewRequest=(kind,title)=>{
+ if(kind==='demo')return;
  if(kind==='pilot'){
   $('requestInfo').textContent+='\n'+T('意向版本 · ','Plan of interest · ')+modeName();
   $('message').textContent+=T('\n意向版本 · ','\nPlan of interest · ')+modeName();
@@ -5110,28 +5186,66 @@ reviewRequest=(kind,title)=>{
  const extra=[confirmSpace(),calc?T('空间年费计算 · ','Annual space fees · ')+calc:'',withFloor()?T('含起价项目，请确认报价。','Includes starting rates. Please confirm final costs.'):''].filter(Boolean);
  if(extra.length)$('message').textContent+='\n\n'+extra.join('\n');
 };
+function returnPanel(){
+ const title='<div class="between"><h2>'+T('每月省多少工时能回本？','Monthly hours to break even')+'</h2>'+action('clearROI',T('清空','Clear'))+'</div>';
+ if(!returnCost)return box('<h2>'+T('投入回报试算','Estimate your return')+'</h2>'+note(T('还有费用待确认。请补齐预估用量或人日，或先申请报价，再按完整预算估算回报。','Some costs still need a quote. Complete usage or work estimates where possible, or request a quote before calculating ROI.'))+action('services',T('核对可选服务','Review extras')+icon('next',15)));
+ const scope=T('按'+(isLocal()?'首年参考费用':'首年费用')+' '+cash(returnCost)+withFloor()+'估算。','Based on year 1 costs of '+cash(returnCost)+withFloor()+'. ')+
+ (isLocal()?T('部署按参考价计算，未含自备资源和运维。','License and setup are estimates. Hosting and operations are excluded.'):withFloor()?T('含起价项目，实际回报可能更低。','Starting rates may overstate returns.'):'');
+ return '<section id="roi" class="box">'+title+note(scope)+
+ '<div class="roiFields">'+numInput('hour-value',T('综合人工成本（元 / 小时）','Labor cost per hour (USD)'))+numInput('hours-saved',T('团队每月预计节省工时','Team hours saved per month'))+'</div>'+
+ '<div id="returns" role="status" aria-live="polite"></div>'+
+ '<div id="allowROI" hidden>'+check('include-return',T('将工时与回报估算加入报价申请和打印件','Include labor costs and ROI in the quote request and printout'))+'</div>'+
+ '<details class="roiHelp"><summary>'+T('如何估算节省的工时？','How can I estimate hours saved?')+icon('down',16)+'</summary>'+
+ note(T('例如，团队每月核对 120 份报告，每份少用 10 分钟，每月共节省 20 小时。只计入确实能减少的工作，避免重复计算。','Example: saving 10 minutes on each of 120 reports frees 20 team hours per month. Count each saving only once.'))+
+ note(T('每月回本工时 = 首年费用 ÷ 12 ÷ 每小时人工成本，向上取到小数点后两位。全年工时价值 = 每月节省工时 × 每小时成本 × 12。首年回报率 =（全年工时价值 − 首年费用）÷ 首年费用。未计内部切换成本，工时价值不等于现金收入。','Monthly break-even hours equal year 1 costs divided by 12 and by hourly cost, rounded up to two decimals. Annual time value equals monthly hours saved × hourly cost × 12. ROI equals annual time value less year 1 costs, divided by year 1 costs. This excludes internal switching costs. Time saved may not translate into cash savings.'))+'</details></section>';
+}
+function updateROI(){
+ const target=g('#returns');
+ if(!target)return;
+ const invalid=[...root.querySelectorAll('#roi input[type=number]')].some(el=>!el.validity.valid);
+ const ready=!invalid&&txt('hours-needed')!=='—';
+ const ok=ready&&!!roiMemo;
+ g('#allowROI').hidden=!ok;
+ if(!ok){$('include-return').checked=false;g('#allowROI input').checked=false}
+ if(!ready){
+  target.innerHTML='<div class="'+(invalid?'warn':'roiPrompt')+'">'+(invalid?T('每小时成本须大于 0，节省工时可为 0。最多两位小数，最大值为 1,000 万。','Enter a positive hourly cost and nonnegative hours. Up to 10 million with two decimal places.'):T('先填每小时人工成本，查看每月需要节省的工时。再填团队预计节省的工时，查看首年回报。','Start with your hourly cost to see the break-even target. Add expected time savings to see year 1 ROI.'))+'</div>';return;
+ }
+ const metric=(label,val)=>'<div><span>'+label+'</span><strong>'+val+'</strong></div>';
+ const negative=$('return-result').classList.contains('below');
+ target.innerHTML='<div class="roiTarget"><span>'+T('覆盖首年费用，每月需节省','Monthly break-even target')+'</span><strong>'+txt('hours-needed')+'</strong></div>'+
+ (ok?'<div class="roiValues'+(negative?' below':'')+'">'+metric(T('全年工时价值','Annual time value'),txt('hours-benefit'))+metric(T('扣除首年费用后','Net time value'),txt('return-net'))+metric(T('首年回报率','Year 1 ROI'),txt('return-pct'))+'</div>'+
+ note(T('按 12 个月估算，节省的工时不等于现金收入。','Over 12 months. Time saved may not translate to cash savings.')):
+ note(T('可继续填写每月节省工时，查看全年工时价值和首年回报率。','Enter monthly hours saved to see annual time value and ROI.')));
+}
+function followUp(){
+ const basic=current==='basic';
+ return '<div class="followUp"><div class="altActions">'+
+ action('demo',T('预约业务演示','Request a demo'),'quick')+
+ action(basic?'trial':'trialOnly',basic?T('免费试用 30 天','30-day free trial'):T('只申请 6 周试点','6-week pilot only'),'quick')+'</div>'+
+ '<p class="creditRule">'+(basic?T('试用含在线指导，无需先订阅。','Online guidance included. No subscription required.'):cash(market.pilot)+' · '+creditRule())+'</p></div>';
+}
 function results(){
- return '<div class="stack">'+receipt()+
- faq('roi','calc',T('每月节省多少工时能收回投入？','When would time savings cover costs?'),T('选填人工成本和节省时间，估算首年回报','Optional estimate based on labor cost and hours saved'),
- returnCost?'<div class="group">'+numInput('hour-value',T('每小时人工成本（元）','Labor cost per hour (USD)'))+numInput('hours-saved',T('团队每月节省工时','Team hours saved per month'))+'</div><div class="call" id="returns"></div><div id="allowROI">'+check('include-return',T('把回报测算加入询价清单','Include ROI in the quote request'))+'</div>':note(txt('return-note')))+
- hint(T('生成后可复制清单或打开邮箱，页面不会自动发送。','Copy your request or open it in email. Nothing is sent automatically.'))+'</div>';
+ return '<div class="stack">'+receipt()+returnPanel()+'</div>';
 }
 function heading(){
  return T([
- ['您最需要解决哪类业务问题？','按工作方式选版本。员工和受邀伙伴不按人数收费。'],
- ['需要几个业务空间？','一个 FlowSpace 可供多个团队和伙伴共用。按需要独立管理的业务划分空间。'],
- ['还需要哪些服务？','只选需要的服务，也可以直接查看预算。'],
- ['您的采购预算','核对首年支出与续费预算，您可以随时返回调整。']
+ ['您最需要解决哪类业务问题？','按业务需求选版，员工和受邀伙伴不按人数收费。以下为含税年价。'],
+ ['需要几个业务空间？','增加员工、供应商或订单通常无需增订空间。需要独立管理流程、权限和记录时再分开。'],
+ ['还需要哪些服务？','订阅已满足需求？无需增购，直接查看预算即可。'],
+ ['您的采购预算','核对首年与续费预算，或用团队工时估算回报。']
  ],[
- ['What does your team need to do?','Choose by task. Staff and invited partners can collaborate without per-user fees.'],
- ['How many spaces do you need?','Teams and partners can share one FlowSpace. Add spaces for work you need to manage separately.'],
- ['Would you like any extras?','Everything here is optional. You can skip ahead to your budget.'],
- ['Your purchase estimate','Review your first year and renewal costs. Go back anytime to adjust your choices.']
+ ['What does your team need to do?','Annual prices in USD before tax. No per-user fees for staff or invited partners.'],
+ ['How many spaces do you need?','More people, suppliers or orders usually need no extra space. Separate spaces let you manage workflows, permissions and records independently.'],
+ ['Would you like any extras?','If the plan covers your needs, skip these options and view your budget.'],
+ ['Your purchase estimate','Check year 1 and renewal costs, then estimate the value of time saved.']
  ])[step];
 }
-const nextTitle=()=>T(['确认空间与订阅','查看可选服务','查看采购预算','生成询价清单'],['Confirm spaces','Review add-ons','View budget','Prepare quote request'])[step];
+function extrasSelected(){
+ return !!(estimate.pilot.active||governanceFee()||advancedFee()||estimate.ai.own||estimate.ai.pending||estimate.ai.cost||(!isLocal()&&+$('storage').value)||serviceWork.some(x=>x.check.checked));
+}
+const nextTitle=()=>step===2?(extrasSelected()?T('确认选择，查看预算','Review my budget'):T('无需增购，查看预算','Skip extras & view budget')):T(['确认空间与订阅','查看可选服务','','申请正式报价'],['Confirm spaces','Review add-ons','','Request a quote'])[step];
 const pretty=s=>'<div class="cash">'+(/^[0-9]|^US\$/.test(s)?'<span class="currency">'+(abroad()?'US$':'¥')+'</span>':'')+'<strong>'+s.replace(/^US\$/,'').replace(/ 元$/,'')+'</strong>';
-const nextBtn=(small=false)=>action('next',(small?T(['下一步','下一步','查看预算','生成询价清单'],['Next','Next','Budget','Prepare request'])[step]:nextTitle())+icon('next',19),'btn maincta');
+const nextBtn=(small=false)=>action('next',(small?T(['下一步','下一步',extrasSelected()?'查看预算':'直接看预算','申请报价'],['Next','Next',extrasSelected()?'View budget':'Skip extras','Get quote'])[step]:nextTitle())+icon('next',19),'btn maincta');
 const priceDesc=()=>T(isLocal()?'年授权参考':'/ 年'+(usesCloudTiers()?'起':''),isLocal()?'est. license / yr':usesCloudTiers()?'and up / yr':'/ yr');
 function budgetParts(){
  const {recurringYear,once,annual,pilot,open}=estimate;
@@ -5142,6 +5256,9 @@ function budgetParts(){
  (once?line(T('实施与定制','Setup & custom work'),cash(once)):'')+
  (pilot.net?line(T('未抵扣试点费','Uncredited pilot'),cash(pilot.net)):'')+
  (!once&&!pilot.net&&recurringYear===base?line(T('已计入的其他费用','Other costs included'),cash(0)):'');
+}
+function creditRule(){
+ return monthly()?T('按月订阅不抵扣试点费。','Monthly billing does not qualify for pilot credit.'):T('试点结束后 30 天内签年约，试点费全额抵扣。','Get full credit when you sign an annual contract within 30 days after the pilot ends.');
 }
 function sidebar(){
  const intro=step===0,final=step===3,budget=txt('budget');
@@ -5155,8 +5272,8 @@ function sidebar(){
  (pendingText()?'<div class="warn">'+T('另有 '+pendingItems().length+' 项待报价，未计入合计。',pendingItems().length+' unpriced item(s) excluded.')+'</div>':'')+
  '<p class="fine">'+(estimate.open?T('超出标准范围的费用请另行询价。','Request a quote for charges beyond published rates.'):pendingText()?T('最终金额以正式报价为准。','Final amounts depend on your quote.'):T('续费按当前价格及相同用量估算，不含一次性费用。','Renewal assumes current rates and usage, excluding one-time charges.'))+'</p>';
  g('.side').className='side'+(intro?' intro':final?' final':'');
- const quick=intro?action(current==='basic'?'trial':isLocal()?'deploy':'trialOnly',current==='basic'?T('免费试用 30 天','Try free for 30 days'):isLocal()?T('咨询部署方案','Discuss deployment'):T('申请 6 周试点 · ','6-week pilot · ')+cash(market.pilot),'quick'):'';
- g('.side').innerHTML=main+nextBtn()+quick+(final?action('print',icon('print')+T('打印或保存 PDF','Print or save PDF'),'btn ghost')+action('reset',icon('refresh',15)+T('重新测算','Start over')):action(intro?'compare':'rates',icon('book',17)+(intro?T('对比四个版本','Compare all plans'):T('查看完整价目表','View all pricing'))));
+ const quick=intro?action(current==='basic'?'trial':isLocal()?'deploy':'trialOnly',current==='basic'?T('免费试用 30 天','Try free for 30 days'):isLocal()?T('咨询部署方案','Discuss deployment'):T('申请 6 周试点 · ','6-week pilot · ')+cash(market.pilot),'quick')+(!isLocal()&&current!=='basic'?'<p class="creditRule">'+creditRule()+'</p>':''):'';
+ g('.side').innerHTML=main+(final&&returnCost?action('toROI',icon('calc',16)+T('估算回本工时','Estimate break-even hours'),'roiJump'):'')+nextBtn()+quick+(final?followUp()+'<p class="sendHint">'+T('请在下一步发送邮件或复制给对接人，页面不会自动提交。','Email or copy your request in the next step. Nothing is sent automatically.')+'</p><div class="utility">'+action('print',icon('print')+T('打印或保存 PDF','Print or save PDF'))+action('reset',icon('refresh',15)+T('重新测算','Start over'))+'</div>':action(intro?'compare':'rates',icon('book',17)+(intro?T('对比四个版本','Compare all plans'):T('查看完整价目表','View all pricing'))));
  g('.mini').innerHTML='<button class="jump" data-act="jump"><span><small>'+(intro?modeName()+' · '+(showEstimate?T('首年试算','Year 1'):isLocal()?T('首年参考','Year 1 est.'):T('年费','Annual fee')):firstLabel())+'</small><b>'+(intro&&!showEstimate?cash(isLocal()?pricing.annual+pricing.setup:annualBase())+(usesCloudTiers()?T(' 起','+'):'' ):budget+withFloor())+'</b></span>'+icon('down',16)+'</button>'+nextBtn(true);
  g('.printout').innerHTML='<div class="brand"></div><h1>'+T('采购预算','Purchase estimate')+'</h1>'+receipt()+(estimate.open?'':'<p>'+txt('three-year')+'</p>')+($('include-return').checked&&roiMemo?'<p style="white-space:pre-wrap">'+escape(roiMemo)+'</p>':'')+'<p>support@linkincrease.com</p>';
 }
@@ -5183,14 +5300,11 @@ function refresh(){
   const a=el.dataset.act;
   el.setAttribute('aria-pressed',String(states[current].uncertain?a==='unsure':a==='shared'&&count()===1||a==='separate'&&count()===2));
  }
- if(g('#returns')){
- g('#allowROI').hidden=!roiMemo;
- fill('returns',roiMemo?roiMemo+' '+txt('return-note'):((txt('hours-needed')!=='—'?T('每月需节省 ','Break even at ')+txt('hours-needed')+' · ':'')+txt('return-note')));
- }
+ updateROI();
  sidebar();
  syncJump();
  if(g('#transfer'))g('#transfer').innerHTML=selectionNote();
- const invalid=[...root.querySelectorAll('input:invalid')].length||$('enquire').disabled;
+ const invalid=[...root.querySelectorAll('input:invalid')].some(el=>!el.closest('#roi'))||$('enquire').disabled;
  if(invalid) {
  const label=T('请检查输入','Check input');g('.printout').textContent=label;
  g('.side').innerHTML='<h2>'+label+'</h2>'+note(T('请按提示修改数值后继续。','Correct the highlighted values to continue.'))+nextBtn();
@@ -5216,7 +5330,7 @@ function redraw(restore=false){
  $('returnGuide').textContent=T('← 返回引导试算','← Guided estimate');
 }
 function validate(){
- const bad=g('input:invalid')||($('enquire').disabled?g('[data-bind=peak-first]')||g('[data-bind=agent]'):null);
+ const bad=g('input:invalid:not(#roi input)')||($('enquire').disabled?g('[data-bind=peak-first]')||g('[data-bind=agent]'):null);
  if(bad){if(bad.closest('details'))bad.closest('details').open=true;bad.focus();bad.reportValidity();return false}
  return !$('enquire').disabled;
 }
@@ -5248,6 +5362,10 @@ function changePlan(k){
 }
 function applyNumber(el){
  const id=el.dataset.bind,source=$(id);
+ if(id==='hour-value'||id==='hours-saved'){
+  source.value=el.validity.valid?el.value:'';
+  renderReturn();updateROI();sidebar();syncJump();return;
+ }
  if(!el.validity.valid){refresh();return}
  source.value=el.value;
  source.dispatchEvent(new Event('input',{bubbles:true}));
@@ -5274,7 +5392,7 @@ root.addEventListener('change',e=>{
  const el=e.target,id=el.dataset.bind;
  if(el.dataset.need){if(el.checked)preferences.add(el.dataset.need);else preferences.delete(el.dataset.need);g('#advice').innerHTML=advice();return}
  if(!id||el.type==='number')return;
- if(g('input:invalid')&&!(el.type==='checkbox'&&!el.checked&&id.endsWith('-request'))){if(el.type==='checkbox')el.checked=$(id).checked;else el.value=$(id).value;validate();return}
+ if(g('input:invalid:not(#roi input)')&&!(el.type==='checkbox'&&!el.checked&&id.endsWith('-request'))){if(el.type==='checkbox')el.checked=$(id).checked;else el.value=$(id).value;validate();return}
  const original=$(id);
  if(el.type==='checkbox')original.checked=el.checked;else original.value=el.value;
  original.dispatchEvent(new Event('change',{bubbles:true}));update();
@@ -5315,6 +5433,12 @@ root.addEventListener('click',e=>{
   states[current].uncertain=k==='unsure';
   if(usesCloudTiers())set(k==='separate'?2:1);
   redraw(true);g('[data-act="'+k+'"]')?.focus({preventScroll:true});break;
+ case 'clearROI':clearReturn();renderReturn();redraw(true);break;
+ case 'toROI':{
+  const input=g('[data-bind="hour-value"]');
+  g('#roi').scrollIntoView({block:'center',behavior:'instant'});input?.focus({preventScroll:true});break;
+ }
+ case 'demo':requestDemo();break;
  case 'deploy':ask(T('专属部署咨询','Deployment assessment'));break;
  case 'rates':case 'compare':detailed(k==='compare');break;
  case 'spaces':go(1);break;
