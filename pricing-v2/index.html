@@ -3233,21 +3233,21 @@ details.batchDetail p{font-size:14px;line-height:1.65;color:#435f82;margin:6px 0
 <article class="plan">
 <div class="plan-heading"><svg class="art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18"/></svg><h2>基础版</h2></div>
 <p class="who">用标准模板收集业务信息</p>
-<p class="cost"><b id="basic-annual">7,999</b><span class="tariff-period" data-period="年">元 / 年</span></p><p class="secondary">也可月付 <span id="basic-monthly">799 元</span></p>
+<p class="cost"><b id="basic-annual">9,800</b><span class="tariff-period" data-period="年">元 / 年</span></p><p class="secondary">也可月付 <span id="basic-monthly">980 元</span></p>
 <ul><li>1 个空间，含 20 GB 存储</li><li>集中查看提交记录和基础报表</li><li><span id="gift-basic"></span></li><li>免费试用 30 天，含在线指导</li></ul>
 <div class="plan-actions"><a class="button" data-mode="basic" href="#calculator" aria-label="试算基础版费用">试算费用</a><button type="button" data-contact="basic" aria-haspopup="dialog">申请免费试用 ↗</button></div>
 </article>
 <article class="plan pro">
 <div class="plan-heading"><svg class="art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 6h7v5h9M4 18h7v-7"/><circle cx="4" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="11" r="2"/></svg><h2>专业版</h2></div>
 <p class="who">按流程协调内部团队与外部伙伴</p>
-<p class="cost"><b id="pro-annual">39,999</b><span class="tariff-period" data-period="年起">元 / 年起</span></p><p class="secondary">单空间可月付 <span id="pro-monthly">3,999 元</span></p>
+<p class="cost"><b id="pro-annual">49,800</b><span class="tariff-period" data-period="年起">元 / 年起</span></p><p class="secondary">单空间可月付 <span id="pro-monthly">4,980 元</span></p>
 <ul><li>每个空间含 100 GB 存储</li><li>跨空间关联资料，减少重复录入</li><li><span id="gift-pro"></span></li><li><span id="pro-service"></span></li></ul>
 <div class="plan-actions"><a class="button primary" data-mode="pro" href="#calculator" aria-label="试算专业版费用">试算费用</a><button type="button" data-contact="pro" aria-haspopup="dialog">预约业务演示 ↗</button></div>
 </article>
 <article class="plan enterprise">
 <div class="plan-heading"><svg class="art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="5" rx="1.2"/><path d="M12 7.5v4M5 16v-4.5h14V16"/><rect x="2" y="16" width="6" height="5" rx="1.2"/><rect x="16" y="16" width="6" height="5" rx="1.2"/></svg><h2>企业版</h2></div>
 <p class="who">用专业模块统一各团队的执行标准</p>
-<p class="cost"><b id="enterprise-annual">59,999</b><span class="tariff-period" data-period="年起">元 / 年起</span></p><p class="secondary" id="governance-price">单个组织可直接订阅</p>
+<p class="cost"><b id="enterprise-annual">79,800</b><span class="tariff-period" data-period="年起">元 / 年起</span></p><p class="secondary" id="governance-price">单个组织可直接订阅</p>
 <ul><li>每个空间含 500 GB 存储</li><li>含专业版功能及已开放的标准专业模块</li><li><span id="gift-enterprise"></span></li><li><span>指定客户成功联系人</span> <button class="gov-link screen" type="button" aria-controls="governance" id="show-governance">查看权益</button></li></ul>
 <div class="plan-actions"><a class="button" data-mode="enterprise" href="#calculator" aria-label="试算企业版费用">试算费用</a><button type="button" data-contact="enterprise" aria-haspopup="dialog">咨询企业方案 ↗</button></div>
 </article>
@@ -3428,7 +3428,7 @@ details.batchDetail p{font-size:14px;line-height:1.65;color:#435f82;margin:6px 0
 </div>
 <div class="box estimate">
 <div aria-live="polite" aria-atomic="true"><h3 id="label">专业版 · 1 个空间年费合计</h3>
-<p class="number"><b id="total">39,999</b><span id="unit">元 / 年</span></p>
+<p class="number"><b id="total">49,800</b><span id="unit">元 / 年</span></p>
 <div id="enterprise-breakdown" hidden><div><span id="space-charge-label">空间订阅费</span><b id="space-charge"></b></div><div id="management-row" hidden><span>跨组织数据治理服务</span><b id="management-charge"></b></div><div id="advanced-row" hidden><span id="advanced-line"></span><b id="advanced-charge"></b></div><p id="governance-included"></p></div>
 <div id="tier-focus" hidden>
 <div class="tier-line"><b id="tier-now"></b><span id="tier-range"></span><strong id="tier-price"></strong></div>
@@ -3693,21 +3693,21 @@ const planningVatPercent=6;
 const grossPrice=net=>Math.round(net*(100+planningVatPercent)/100);
 const localSetupFee=grossPrice(150000);
 const domestic={
- management:60000,advanced:20000,basic:7999,month:799,proMonth:3999,first:39999,setup:localSetupFee,spaces:1,storage:1500
+ management:60000,advanced:20000,basic:9800,month:980,proMonth:4980,first:49800,setup:localSetupFee,spaces:1,storage:1500
 };
 // 独立区域价目表，各项单价以所在区域的报价币种计，不做汇率换算。
 const markets={
  cn:{
   label:'中国版',unit:'元',currency:'人民币',tax:'含税',pricing:domestic,
-  enterprise:[59999],pilot:9800,serviceDayRate:3500,
+  enterprise:[79800],pilot:9800,serviceDayRate:3500,
   pointCents:50,packs:[[100000,35000],[50000,20000],[10000,4500]]
  },
  intl:{
   label:'Global',unit:'USD',currency:'USD',tax:'excl. tax',
   pricing:{
-   management:9000,advanced:3600,basic:1200,month:120,proMonth:600,first:6000,setup:24000,spaces:1,storage:225
+   management:9000,advanced:3600,basic:1500,month:150,proMonth:780,first:7800,setup:24000,spaces:1,storage:225
   },
-  enterprise:[10800],pilot:2000,serviceDayRate:650,
+  enterprise:[14400],pilot:2000,serviceDayRate:650,
   pointCents:10,packs:[[100000,6000],[50000,3500],[10000,800]]
  }
 };
