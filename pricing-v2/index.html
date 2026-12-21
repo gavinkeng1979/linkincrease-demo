@@ -2131,14 +2131,6 @@ body.guided>main,body.guided>.phone-budget,body.guided>.mobile-links,body.guided
 #expandOrder button:last-child{color:white}
 @media(max-width:450px){#expandOrder label{font-size:14px}#expandOrder label:has(select){grid-template-columns:1fr;gap:6px}#expandOrder select{font-size:16px}#expandOrder input{font-size:16px}#expandOrder p{font-size:13px}#expandOrder output strong{font-size:22px}}
 
-.waveGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:9px;margin:12px 0}
-.waveGrid>div{display:grid;gap:6px;min-width:0;background:#f2f7ff;border-radius:12px;padding:10px}
-.waveGrid strong{color:#335a8b;text-align:center;font-weight:600;font-size:13px}
-.waveGrid select,.waveGrid b{box-sizing:border-box;max-width:100%;width:100%;min-width:0;font-size:14px;padding:7px 4px;letter-spacing:0;text-align:center;line-height:21px;border-radius:8px;color:#10468c;min-height:37px;background:#fff}
-.waveGrid b{background:#e3effe}
-.phaseCompare{background:#edf5ff;border-radius:12px;padding:15px 16px 10px;margin:12px 0}
-.phaseCompare>span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;margin:7px 0}
-.phaseCompare strong,.phaseCompare b{font-weight:650;color:#114991}
 .rollout label.waveAsk{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:8px;color:#124b93;cursor:pointer;padding:6px 0}
 .waveAsk input{appearance:auto;accent-color:#1269da;flex:none;width:17px;height:17px;min-height:0;padding:0;margin:0}
 details.batchDetail{background:transparent;box-shadow:none;padding:0;border:none;margin:6px 0}
@@ -2146,7 +2138,6 @@ details.batchDetail>summary{color:#115fb7;display:flex;align-items:center;justif
 details.batchDetail>summary::after{content:'＋';font-size:18px}
 details.batchDetail[open]>summary::after{content:'−'}
 details.batchDetail p{font-size:14px;line-height:1.65;color:#435f82;margin:6px 0}
-@media(max-width:550px){.waveGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.waveGrid select{font-size:14px}.phaseCompare{padding:12px}}
 
 #expandOrder .extensionTabs{display:flex;gap:4px;background:#edf4ff;border-radius:13px;padding:4px;margin:14px 0}
 #expandOrder .extensionTabs button{flex:1;background:transparent;color:#325378;font-weight:600;min-height:42px;padding:8px 6px}
@@ -2183,12 +2174,8 @@ details.batchDetail p{font-size:14px;line-height:1.65;color:#435f82;margin:6px 0
 #request{scroll-padding-bottom:90px}
 #request #needs{scroll-margin-bottom:12px}
 #request .actions{bottom:-1px}
-#screen .buyAdvice,.buyAdvice{display:grid;gap:5px;font-size:14px;color:#174d8d;line-height:1.55}
-#screen .buyAdvice small,.buyAdvice small,.waveBudget small{font-size:13px;color:#486480;line-height:1.55}
-#screen .applyOrder,.applyOrder{justify-self:start;border:0;border-radius:10px;padding:9px 15px;margin-top:4px;background:#e2efff;color:#084fac;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
-#screen .applyOrder:hover,.applyOrder:hover{background:#d1e5ff}
+.waveBudget small{font-size:13px;color:#486480;line-height:1.55}
 .waveBudget{display:grid;gap:7px;background:#f2f7ff;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums;color:#244e7c}
-.phaseCompare .waveBudget{background:white;margin-top:12px}
 .waveBudget>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px}
 .waveBudget strong{color:#0b509e;white-space:nowrap}
 .waveBudget small{margin-top:2px}
@@ -2201,9 +2188,6 @@ details.batchDetail p{font-size:14px;line-height:1.65;color:#435f82;margin:6px 0
  #request #requestInfo{line-height:1.55}
  #request #notice:not(:empty){max-height:10vh;overflow:auto}
 }
-.phaseCompare .wavePrices button{background:white;border-radius:10px;border:1px solid #d1e2fc;padding:12px;display:grid;gap:5px;color:#245482;text-align:left;cursor:pointer}
-.phaseCompare .wavePrices button[aria-pressed=true]{border-color:#1264db}
-.phaseCompare .wavePrices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:10px;margin:12px 0}
 #request #notice:empty{display:none}
 #request #notice:not(:empty){grid-column:1/-1}
 @media(max-width:420px){#expandOrder>div:last-child{flex-wrap:nowrap}#expandOrder>div:last-child button{padding-inline:10px}}
@@ -2232,6 +2216,72 @@ details.batchDetail p{font-size:14px;line-height:1.65;color:#435f82;margin:6px 0
 #request #draftPreview{overflow-wrap:anywhere}
 #request .hint{font-size:13px;margin:12px 0 4px;color:#4d6888}
 @media(max-width:430px){#request .actions :is(#shareRequest,#copy,#mail){font-size:13px;padding-inline:3px}}
+</style>
+<style id="rolloutStyle">
+/* Shared by the guided calculator and the full price sheet. */
+.rollout{container-type:inline-size}
+.rollout .wavePicker,.waveEditor .waveTools,.rollout .waveTotal{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.wavePicker .waveTitle,.rollout .waveTotal{font-size:15px;font-weight:600;color:#193963}
+.rollout .waveOptions{display:grid;grid-template-columns:1fr 1fr;padding:4px;gap:4px;background:#edf4ff;border-radius:13px;max-width:100%;box-sizing:border-box}
+.rollout .waveOptions label{display:block;position:relative;cursor:pointer;margin:0;padding:0}
+.rollout .waveOptions input[data-waves]{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.waveOptions .waveText{display:grid;place-items:center;box-sizing:border-box;min-height:40px;padding:7px 17px;border-radius:10px;color:#365a84;font-size:14px;font-weight:600;line-height:1.4}
+@media(hover:hover){.waveOptions label:hover .waveText{color:#1058bd;background:#f7faff}}
+.waveOptions input:checked+.waveText{background:#1467db;color:#fff;box-shadow:0 2px 5px #0d4fa526}
+.waveOptions input:focus-visible+.waveText{outline:2px solid #094798;outline-offset:2px}
+.rollout .waveEditor{margin:14px 0 18px;background:#f4f8fe;padding:14px 16px;border-radius:14px}
+.waveEditor .waveTools{margin-bottom:10px;font-weight:600;color:#234b79}
+.waveEditor .waveStepper{display:inline-flex;align-items:center;gap:10px}
+.rollout .waveStepper button{display:grid;place-items:center;min-height:36px;min-width:36px;padding:0;border-radius:10px;color:#075cc7;background:white;font-size:18px}
+.rollout .waveStepper button:disabled{color:#9db1c8;background:#ebf1fa;cursor:default}
+.rollout .waveStepper button:hover{text-decoration:none}
+.waveEditor .waveTable{display:grid;grid-template-columns:minmax(56px,.7fr) minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:9px 14px}
+.waveEditor .waveTable>small{font-size:13px;text-align:center;color:#506987}
+.waveEditor .waveTable>small:first-child{text-align:left}
+.waveEditor .waveTable>strong{font-weight:600;color:#254e80}
+.rollout .waveTable select,.waveEditor .waveRemainder{min-width:0;width:100%;height:42px;font:inherit;font-weight:600;text-align:center;color:#164a8b;padding:6px 10px;line-height:1.4;box-sizing:border-box;border-radius:10px}
+.rollout .waveTable select{appearance:none;padding-inline:10px 26px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%234975ad' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") right 9px center/15px no-repeat;cursor:pointer}
+.waveEditor .waveRemainder{display:flex;align-items:center;justify-content:center;gap:6px;background:#e6effc}
+.waveRemainder small{color:#496991;font-size:12px;font-weight:500}
+.rollout .waveFooter{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#516e8e;margin-top:8px}
+.rollout .waveFooter button,.rollout .waveFooter p{font-size:13px;margin:0;padding:3px 0}
+.rollout .waveFooter:empty{display:none}
+.rollout .waveTotal{margin:0 0 10px}
+.rollout .orderOptions{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.rollout button.orderOption{display:grid;align-content:start;gap:4px;background:white;min-width:0;padding:12px 14px;border-radius:13px;color:#2d4c71;border:1px solid #d4e1f2;line-height:1.4;white-space:normal}
+.rollout button.orderOption:hover{text-decoration:none;border-color:#88b7f6}
+.rollout button.orderOption[aria-pressed=true]{background:#f1f7ff;border-color:#1767db;box-shadow:inset 0 0 0 1px #1767db;color:#0959bb}
+.orderOption span{display:flex;align-items:center;gap:8px;font-size:14px}
+.orderOption span:before{content:"";flex:none;width:15px;height:15px;border-radius:50%;background:white;border:1px solid #aabed7;box-sizing:border-box}
+.orderOption[aria-pressed=true] span:before{border:5px solid #1467db}
+.orderOption strong{font-size:19px;font-weight:650;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.orderOption small,.rollout .waveNote{font-size:13px;font-weight:400;color:#496989}
+.rollout .waveNote{margin:10px 0 0;line-height:1.55}
+.rollout .batchDetail{margin-top:8px}
+.rollout .waveTotal small{font-weight:500;font-size:13px;color:#486585}
+.rollout .waveRecap{display:grid;gap:8px}
+@container (max-width:420px){
+ .rollout .waveOptions{width:100%}
+ .waveOptions .waveText{min-height:44px;padding:7px 4px}
+ .rollout .waveEditor{padding:12px 10px}
+ .waveEditor .waveTable{gap:8px 6px;grid-template-columns:55px minmax(0,1fr) minmax(0,1.3fr)}
+ .rollout .waveTable select{padding-inline:3px 19px;background-position:right 4px center;height:44px}
+ .waveEditor .waveRemainder{padding:4px;gap:3px;height:44px}
+ .rollout .waveStepper button{min-height:40px;min-width:40px}
+ .rollout .orderOptions{grid-template-columns:1fr;gap:8px}
+ .rollout button.orderOption{grid-template-columns:1fr auto;align-items:center;gap:3px 6px;padding:10px 12px}
+ .orderOption strong{font-size:16px;text-align:right}
+ .orderOption small{grid-column:1/-1;padding-left:23px}
+}
+@container (max-width:310px){
+ .waveRemainder small{display:none}
+ .waveEditor .waveTable{grid-template-columns:52px minmax(0,.83fr) minmax(0,1.35fr)}
+ .rollout .waveTable select{padding-inline:2px 18px;background-size:13px}
+ .waveEditor .waveTable>strong{font-size:13px}
+ .rollout button.orderOption{grid-template-columns:1fr}
+ .orderOption strong{text-align:left;padding-left:23px}
+}
+@media(forced-colors:active){.waveOptions input:checked+.waveText,.orderOption[aria-pressed=true] span:before{border:2px solid Highlight}}
 </style>
 <script id="guideStyle" type="text/plain">
 :host{--blue:#0964ea;--ink:#112f55;--mut:#526b89;--light:#edf5ff;--teal:#007b76;display:block;color:var(--ink);font:400 15px/1.6 var(--ui);font-variant-numeric:tabular-nums;letter-spacing:0;background:linear-gradient(140deg,#f7faff,#f1f6ff 65%,#f7fbff);min-height:100vh;min-height:100dvh}
@@ -2861,14 +2911,6 @@ details[open] summary>svg{color:#0964ea}
 .waveInputs select,.waveInputs b{box-sizing:border-box;display:block;width:100%;font-size:15px;color:#1258ad;font-weight:600;line-height:20px;height:38px;background:#f1f6ff;border-radius:10px;padding:8px;text-align:center}
 .waveInputs b{line-height:22px}
 
-.waveGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:9px;margin:12px 0}
-.waveGrid>div{display:grid;gap:6px;min-width:0;background:#f2f7ff;border-radius:12px;padding:10px}
-.waveGrid strong{color:#335a8b;text-align:center;font-weight:600;font-size:13px}
-.waveGrid select,.waveGrid b{box-sizing:border-box;max-width:100%;width:100%;min-width:0;font-size:14px;padding:7px 4px;letter-spacing:0;text-align:center;line-height:21px;border-radius:8px;color:#10468c;min-height:37px;background:#fff}
-.waveGrid b{background:#e3effe}
-.phaseCompare{background:#edf5ff;border-radius:12px;padding:15px 16px 10px;margin:12px 0}
-.phaseCompare>span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;margin:7px 0}
-.phaseCompare strong,.phaseCompare b{font-weight:650;color:#114991}
 .rollout label.waveAsk{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:8px;color:#124b93;cursor:pointer;padding:6px 0}
 .waveAsk input{appearance:auto;accent-color:#1269da;flex:none;width:17px;height:17px;min-height:0;padding:0;margin:0}
 details.batchDetail{background:transparent;box-shadow:none;padding:0;border:none;margin:6px 0}
@@ -2876,7 +2918,6 @@ details.batchDetail>summary{color:#115fb7;display:flex;align-items:center;justif
 details.batchDetail>summary::after{content:'＋';font-size:18px}
 details.batchDetail[open]>summary::after{content:'−'}
 details.batchDetail p{font-size:14px;line-height:1.65;color:#435f82;margin:6px 0}
-@media(max-width:550px){.waveGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.waveGrid select{font-size:14px}.phaseCompare{padding:12px}}
 
 .orderPath{display:flex;gap:6px 15px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:15px 0;background:#e9f3ff;border-radius:13px;padding:8px 15px}
 .orderPath strong,.orderPath button,.orderHint button{font-size:14px;line-height:1.45;font-weight:600}
@@ -2914,9 +2955,6 @@ details.batchDetail p{font-size:14px;line-height:1.65;color:#435f82;margin:6px 0
 #billChoice .stepTip{font-size:13px;line-height:1.6;color:#496889;margin:10px 0 0}
 #billChoice .stepTip button{font:inherit;color:#095dc8;background:transparent;font-weight:600;padding:0 3px}
 #spaceTiers .inside .orderHint{margin-top:10px}
-#timeline .waveGrid{gap:12px}
-#timeline .waveGrid>div{gap:8px;padding:12px}
-#timeline .phaseCompare .waveAsk{margin-top:6px}
 #coverage .list{gap:10px}
 #coverage #moduleScope{margin-top:16px}
 #coverage #moduleScope p+p{margin-top:10px}
@@ -2951,7 +2989,7 @@ details.batchDetail p{font-size:14px;line-height:1.65;color:#435f82;margin:6px 0
 .rateBox .disclose>summary,.budgetCard>.disclose>summary{padding:13px 16px;color:#105ebf}
 .rateBox summary small{color:#436a95}
 .rateBox .list .lit{background:#dfecff}
-#timeline .rollout{margin-top:0}
+#timeline .rollout{margin-top:16px}
 .verifyNote{margin:12px 0;padding:13px 16px;border-radius:12px;background:#fff6e5;color:#754610;font-size:14px;line-height:1.6}
 .verifyNote .note{margin:4px 0 0;color:inherit}
 #screen .waveBreakdown{margin-top:12px;background:#f2f7ff;border-radius:12px;padding:0 14px}
@@ -2996,9 +3034,6 @@ details.batchDetail p{font-size:14px;line-height:1.65;color:#435f82;margin:6px 0
  #spaceTiers .list .line:not(.lit){padding-inline:8px}
  #compareTools>.inside{gap:10px}
  #compareTools .compareInside{padding-bottom:14px}
- #timeline .waveGrid{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
- #timeline .waveGrid>div{padding:10px}
- #timeline .waveGrid>div:only-child{grid-column:1/-1}
  .disclose>summary b,.extraLink b,.budgetCard .between h2{font-size:15px}
  .budgetCard .heroSum{padding:14px}
  .heroSum .line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px}
@@ -3107,27 +3142,10 @@ details.batchDetail p{font-size:14px;line-height:1.65;color:#435f82;margin:6px 0
 #screen .pilotPath{background:#f0f6ff;border-radius:14px;padding:16px;margin:14px 0}
 #screen .pilotPath .line.lit{color:#095cc4;font-size:16px}
 #screen .pilotPath .note{margin:0}
-#screen .phaseCompare{margin:8px 0 14px;padding:16px;background:#edf5ff;color:#315579;font-size:14px;line-height:1.55}
-#screen .wavePrices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
-#screen .wavePrices>button{display:grid;gap:5px;background:white;border-radius:12px;padding:13px}
-#screen .wavePrices strong{font-size:clamp(16px,1.65vw,21px);color:#095cca;font-variant-numeric:tabular-nums}
-#screen .wavePrices small{font-size:13px}
-#screen .phaseCompare p{margin:5px 0 0;font-size:14px}
 #screen #finalWaves,#screen #pilotRoutes{margin-block:14px}
-#screen #finalWaves .phaseCompare{margin:0}
 @media(max-width:650px){
- #screen .wavePrices{grid-template-columns:1fr;gap:8px}
- #screen .wavePrices>button{padding:10px 12px;gap:1px}
- #screen .phaseCompare{padding:12px}
  #screen .mini .maincta{white-space:normal;line-height:1.25;min-width:0;max-width:55%}
 }
-#screen .wavePrices>button{min-width:0;text-align:left;border:1px solid #cedeef;cursor:pointer;color:#375674;line-height:1.4;align-content:start}
-#screen .wavePrices>button[aria-pressed=true]{border-color:#1264db;box-shadow:inset 0 0 0 1px #1264db}
-#screen .wavePrices button span{color:#075bc7;font-size:14px;font-weight:600}
-#screen .phaseCompare .waveAsk{display:flex;align-items:center;gap:10px;margin-top:12px;cursor:pointer;color:#164780;font-weight:550}
-#screen .buyAdvice{font-size:15px;color:#154e92;line-height:1.55}
-#screen .wavePrices>button:hover{text-decoration:none;background:#f8fbff}
-#screen .wavePrices>button:focus-visible{outline:3px solid #3182ee;outline-offset:2px}
 #screen .quoteOptions{display:grid;gap:10px}
 #screen .orderGrid{display:grid;gap:10px;background:#f3f7ff;padding:14px 16px;border-radius:12px;color:#234b7b;font-size:14px;line-height:1.45}
 #screen .orderGrid>div{display:grid;gap:3px}
@@ -3137,14 +3155,9 @@ details.batchDetail p{font-size:14px;line-height:1.65;color:#435f82;margin:6px 0
 #screen .batchQuotes{display:flex;gap:8px;align-items:flex-start;color:#204e87;font-size:15px;line-height:1.5;cursor:pointer}
 #screen .batchQuotes input{appearance:auto;width:18px;height:18px;min-height:0;padding:0;accent-color:#1264db;flex:none;margin:2px 0 0}
 #screen .quoteOptions:has(.orderGrid){margin-block:4px}
-#screen .buyAdvice{margin-top:6px;text-wrap:pretty}
 #screen .batchQuotes,.waveAsk,[data-order-mode]{scroll-margin-block:96px}
-#screen .buyAdvice,.buyAdvice{display:grid;gap:5px;font-size:14px;color:#174d8d;line-height:1.55}
-#screen .buyAdvice small,.buyAdvice small,.waveBudget small{font-size:13px;color:#486480;line-height:1.55}
-#screen .applyOrder,.applyOrder{justify-self:start;border:0;border-radius:10px;padding:9px 15px;margin-top:4px;background:#e2efff;color:#084fac;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
-#screen .applyOrder:hover,.applyOrder:hover{background:#d1e5ff}
+.waveBudget small{font-size:13px;color:#486480;line-height:1.55}
 .waveBudget{display:grid;gap:7px;background:#f2f7ff;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums;color:#244e7c}
-.phaseCompare .waveBudget{background:white;margin-top:12px}
 .waveBudget>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px}
 .waveBudget strong{color:#0b509e;white-space:nowrap}
 .waveBudget small{margin-top:2px}
@@ -4300,26 +4313,12 @@ function stageRequest(){
  return c?tr('请分别确认两种采购方式的首年空间费，二选一。单笔年购 '+cash(c.yearly)+'，分批采购 '+cash(c.later)+'。','Please quote both alternatives for year 1 space fees. One annual order '+cash(c.yearly)+', separate orders '+cash(c.later)+'.'):
  tr('请分别确认单笔年购和分批采购的费用。','Please confirm charges for annual commitment and separate orders.');
 }
-// Keep the selected order explicit. Changing launch dates alone never changes the order.
-function stageAdvice(c){
- const split=separateOrder(),suggest=c.d<0,change=!!c.d&&suggest!==split;
- const text=!c.d?tr('两种方式首年空间费相同。','Both options have the same year 1 space fees.'):
-  change?tr('当前按'+orderLabel()+'计算。改用'+orderLabel(suggest)+'，首年空间费可少付 '+cash(Math.abs(c.d))+'。','Budget uses '+orderLabel()+'. Switch to '+orderLabel(suggest)+' to save '+cash(Math.abs(c.d))+' in year 1 space fees.'):
-  tr('已选'+orderLabel()+'，首年空间费比'+orderLabel(!split)+'少 '+cash(Math.abs(c.d))+'。',orderLabel()+' selected. Year 1 space fees are '+cash(Math.abs(c.d))+' lower than '+orderLabel(!split)+'.');
- const reason=c.d<0?tr('各批单价相同，后续批次从上线月计费，首年付费月份更少。','The unit rate stays the same. Later orders cover fewer months in year 1.'):'';
- return '<div class="buyAdvice" aria-live="polite"><b>'+text+'</b>'+(reason?'<small>'+reason+'</small>':'')+
- (change?'<button type="button" class="applyOrder" data-order-mode="'+(suggest?'split':'annual')+'">'+tr('采用'+orderLabel(suggest),'Use '+orderLabel(suggest))+'</button>':'')+'</div>';
-}
 function waveFees(c){
  const a=rolloutPlan();
  return c.orders.map((o,i)=>({
   name:tr('第 '+a.months[i]+' 月 · '+(i?'增购 ':'首批 ')+o.size+' 个 × '+o.months+' 个月','Month '+a.months[i]+' · '+(i?'add ':'')+spaceCount(o.size)+' × '+o.months+' mo'),
   amount:cash(o.cents/100)
  }));
-}
-function waveDetail(c){
- if(!c||!separateOrder())return '';
- return '<details class="waveBreakdown" id="waveDetail"><summary>'+tr('查看各批空间费和续订计算','Order costs and renewal breakdown')+'</summary>'+waveBudget(c)+'</details>';
 }
 function waveBudget(c){
  if(!c||!separateOrder())return '';
@@ -4331,58 +4330,23 @@ function waveBudget(c){
  '<div><span>'+tr('次年 · '+a.q+' 个合并续订','Year 2 · renew all '+a.q)+'</span><strong>'+cash(c.renewal)+'</strong></div>'+
  '<small>'+[change,basis,tr('第 12 月末统一到期，付款时间以合同为准。','All orders expire after month 12. Payment dates follow the contract.')].filter(Boolean).join(' · ')+'</small></div>';
 }
-function timingHint(c){
- if(c.orders.length!==2)return '';
- // For a fixed first order, find the earliest month at which splitting is cheaper.
- const [first,second]=c.orders,fee=Math.round(batchFee(current,second.size)*100);
- const earliest=14-first.months;
- for(let month=earliest;month<=12;month++){
-  if(first.cents+Math.round(fee*(13-month)/1200)*100<Math.round(c.yearly*100)){
-   if(month===earliest)return '';
-   return '<p>'+tr('按这两批数量，第二批从第 '+month+' 月起上线，分批采购更省。','With these quantities, separate orders cost less if wave 2 starts in month '+month+' or later.')+'</p>';
-  }
- }
- return '';
+function quoteOrders(){
+ return '<label class="batchQuotes waveAsk"><input type="checkbox" data-wave-compare '+(compareOrders()?'checked':'')+'>'+tr('同时索取单笔年购和分批采购的报价','Quote both annual and separate orders')+'</label>';
 }
-function phaseCompare(inBudget=false){
- const a=rolloutPlan();
- if(!a.phased)return '';
- const split=separateOrder(),c=stageCosts();
- const ask='<label class="waveAsk"><input type="checkbox" data-wave-compare '+(compareOrders()?'checked':'')+'>'+tr('询价时同时索取两种采购方式的报价','Request quotes for both ordering options')+'</label>';
- const col=(choice,rate,amount)=>'<button type="button" data-order-mode="'+(choice?'split':'annual')+'" aria-pressed="'+(choice===split)+'"><b>'+orderLabel(choice)+'</b><strong>'+cash(amount)+'</strong><small>'+rate+'</small><span>'+(choice===split?tr('✓ 当前预算','✓ In budget'):tr('采用此方案','Use this option'))+'</span></button>';
- return '<div class="phaseCompare"><b>'+tr('选择首年空间费的计算方式','Choose how to budget year 1 space fees')+'</b><div class="wavePrices">'+
- col(false,tr('全部空间计 12 个月','All spaces for 12 months'),c.yearly)+col(true,tr('各批按剩余月份计费','Prorated from launch'),c.later)+'</div>'+
- (inBudget?'':stageAdvice(c)+waveDetail(c))+
- (!split?'<p>'+tr('分开下单各自计价，计费至第 12 月末。次年全部续订 12 个月，空间费为 '+cash(c.renewal)+'。','Each order is priced separately through month 12. Renewing all spaces for 12 months costs '+cash(c.renewal)+' in year 2.')+'</p>':'')+timingHint(c)+ask+'</div>';
+function phaseCompare(showExisting){
+ const c=stageCosts(),split=separateOrder();
+ if(!c)return '';
+ const option=(choice,note,fee)=>'<button type="button" class="orderOption" data-order-mode="'+(choice?'split':'annual')+'" aria-pressed="'+(choice===split)+'"><span>'+orderLabel(choice)+'</span><strong>'+cash(fee)+'</strong><small>'+note+'</small></button>';
+ const delta=c.yearly-c.later;
+ const difference=delta>0?tr('分批采购首年少付 ','Year 1 savings with separate orders · ')+cash(delta):'';
+ return '<div class="waveTotal">'+tr('选择首年计费方式','Choose how to order')+(difference?'<small>'+difference+'</small>':'')+'</div>'+
+ '<div class="orderOptions" role="group" aria-label="'+tr('选择采购方式','Choose an order type')+'">'+
+ option(false,tr('全部空间计满 12 个月','All spaces billed for 12 months'),c.yearly)+
+ option(true,tr('各批从上线月计至第 12 月','From launch to month 12'),c.later)+'</div>'+
+ '<p class="waveNote">'+tr('当前按'+orderLabel()+'计算。次年全部续订为 '+cash(c.renewal)+'。','Using '+orderLabel().toLowerCase()+'. Renew all spaces for '+cash(c.renewal)+' in year 2.')+'</p>'+
+ '<details class="batchDetail" id="contractTerms"><summary>'+tr('查看计费明细与规则','Fee breakdown and terms')+'</summary>'+
+ (split?waveBudget(c):'<p>'+amountRule(current,batchCount())+'</p>')+'<p>'+purchaseRule()+'</p><p>'+planLimit()+'</p></details>'+(showExisting?quoteOrders():'');
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // Keep the earlier launches fixed. A smaller order may need the buyer's approval.
 function waveSnapshot(){
@@ -4434,13 +4398,11 @@ function changeWaveTotal(q){
  if(m===1){s.separate=false;s.compareBatches=false;s.monthly=false}
  return true;
 }
-function waveUpdate(){
+function waveUpdate(inline=false){
  const s=states[current];
- if(!s.waveUndo)return '';
- const fee=firstSpaceFee(current);
- return '<div class="waveUpdate" role="status">'+tr('已调整为 ','Updated to ')+rolloutSummary()+' · '+
- tr('首年空间费 ','Year 1 spaces ')+cash(fee)+
- ' <button type="button" data-wave-undo>'+(!s.waveUndo.scheduleOnly?tr('撤销数量调整','Undo quantity change'):tr('撤销批次调整','Undo schedule change'))+'</button></div>';
+ if(!s.waveUndo||s.waveUndo.scheduleOnly&&s.waveUndo.rollout===1)return '';
+ const undo='<button type="button" data-wave-undo>'+(!s.waveUndo.scheduleOnly?tr('撤销数量调整','Undo quantity change'):tr('撤销调整','Undo change'))+'</button>';
+ return inline?undo:'<div class="waveUpdate">'+undo+'</div>';
 }
 function waveSizes(q,m){
  const saved=states[current].waveSizes;
@@ -4449,19 +4411,28 @@ function waveSizes(q,m){
 }
 function waveInputs(q,m){
  if(m<2)return '';
- let left=q;
  const {sizes,months}=rolloutPlan();
- const labels=sizes.map((size,i)=>{
+ const more=Math.min(q,4);
+ const step=(delta,title)=>'<button type="button" data-wave-step="'+delta+'" aria-label="'+title+'" '+(m+delta<2||m+delta>more?'disabled':'')+'>'+(delta<0?'−':'+')+'</button>';
+ const controls=more>2?'<div class="waveTools">'+tr('分几批上线？','Number of waves')+'<div class="waveStepper">'+
+ step(-1,tr('减少一批','Remove a wave'))+tr(m+' 批',String(m))+step(1,tr('增加一批','Add a wave'))+'</div></div>':'';
+ let left=q;
+ const rows=sizes.map((size,i)=>{
   const max=left-(m-i-1);
   left-=size;
   const title=tr('第 '+(i+1)+' 批','Wave '+(i+1));
   const units=Array.from({length:Math.min(100,max)},(_,j)=>'<option'+(j+1===size?' selected':'')+'>'+(j+1)+'</option>').join('');
   const lo=i?months[i-1]+1:1,hi=i===m-1?12:months[i+1]-1;
   const choices=Array.from({length:hi-lo+1},(_,j)=>'<option value="'+(lo+j)+'"'+(lo+j===months[i]?' selected':'')+'>'+tr('第 '+(lo+j)+' 月','Month '+(lo+j))+'</option>').join('');
-  const qty=i===m-1||q>100?'<b>'+size+'</b>':'<select aria-label="'+title+tr('空间数',' spaces')+'" data-wave="'+i+'">'+units+'</select>';
-  return '<div><strong>'+title+'</strong>'+qty+'<select aria-label="'+title+tr('上线月份',' start month')+'" data-month="'+i+'">'+choices+'</select></div>';
- });
- return '<p>'+tr('第 1 月为合同首月。选择各批数量和上线月份，最后一批数量自动补齐。','Choose spaces and start months. Month 1 starts the contract. The final quantity is automatic.')+(q>100?tr('超过 100 个仅展示计划数量，具体数量在询价时确认。','Over 100 spaces, quantities are illustrative. Confirm the split in your request.'):'')+'</p><div class="waveGrid">'+labels.join('')+'</div><button type="button" data-wave-even>'+tr('按批次均分数量','Distribute evenly')+'</button>';
+  const qty=i===m-1||q>100||max===1?'<span class="waveRemainder">'+size+(i===m-1&&q<=100?'<small>'+tr('自动','Auto')+'</small>':'')+'</span>':
+   '<select aria-label="'+title+tr('空间数',' spaces')+'" data-wave="'+i+'">'+units+'</select>';
+  return '<strong>'+title+'</strong>'+qty+'<select aria-label="'+title+tr('上线月份',' start month')+'" data-month="'+i+'">'+choices+'</select>';
+ }).join('');
+ const uneven=q<=100&&sizes.some((v,i)=>v!==Math.floor(q/m)+(i<q%m?1:0));
+ return '<div class="waveEditor">'+controls+'<div class="waveTable"><small>'+tr('批次','Wave')+'</small><small>'+tr('空间数','Spaces')+'</small><small>'+tr('上线月份','Start month')+'</small>'+rows+'</div>'+
+ '<div class="waveFooter">'+tr('第 1 月为合同首月。','Month 1 starts the contract.')+
+ (q>100?tr('超过 100 个空间，数量按示例均分，询价时确认。','Above 100 spaces, confirm the suggested split when requesting a quote.'):uneven?'<button type="button" data-wave-even>'+tr('重新均分','Split evenly')+'</button>':'')+
+ waveUpdate(true)+'</div></div>';
 }
 const rolloutText=()=>{
  if(current==='basic'||monthly())return '';
@@ -4473,11 +4444,38 @@ const purchaseRule=()=>tr('空间年费按版本单价乘以空间数计算。�
 function rolloutControl(showExisting=true){
  const q=batchCount();
  if(current==='basic'||monthly())return '';
+ if(q<2)return showExisting?rolloutEntry():'';
  const m=Math.min(commitment(),q);
- const options=Array.from({length:Math.min(q,4)},(_,i)=>'<option value="'+(i+1)+'" '+(i+1===m?'selected':'')+'>'+(i?tr('分 '+(i+1)+' 批上线',(i+1)+' waves'):tr('一次上线','All at once'))+'</option>').join('');
- return '<div class="rollout">'+(q>1?'<label>'+tr('上线安排','Rollout schedule')+'<select data-waves>'+options+'</select></label>'+waveInputs(q,m)+phaseCompare()+'<details class="batchDetail" id="contractTerms"><summary>'+tr('空间计费与续费规则','Space fees and renewals')+'</summary><p>'+purchaseRule()+'</p><p>'+planLimit()+'</p></details>':'')+(showExisting?rolloutEntry():'')+'</div>';
+ const options=[tr('一次上线','All at once'),tr('分批上线','In waves')].map((label,i)=>
+  '<label><input type="radio" name="rolloutWaves" data-waves value="'+(i+1)+'"'+(i===Number(m>1)?' checked':'')+'><span class="waveText">'+label+'</span></label>'
+ ).join('');
+ const picker='<div class="wavePicker" role="radiogroup" aria-labelledby="wavePickerTitle"><span class="waveTitle" id="wavePickerTitle">'+tr('上线安排','Rollout schedule')+'</span><div class="waveOptions">'+options+'</div></div>';
+ return '<div class="rollout">'+picker+(m>1?waveInputs(q,m)+phaseCompare(showExisting):'<div class="waveFooter">'+waveUpdate(true)+'</div>')+(showExisting?rolloutEntry():'')+'</div>';
 }
 function handlePurchase(container,render){
+ function changeWaves(waves,trigger){
+  const state=states[current],q=batchCount(),before=waveSnapshot();
+  if(waves===before.rollout||waves<1||waves>Math.min(q,4))return;
+  const apply=()=>{
+   state.rollout=waves;
+   if(waves===1){delete state.compareBatches;delete state.separate}
+   delete state.waveSizes;delete state.startMonths;
+   state.waveUndo={...before,scheduleOnly:true};
+   update();render();
+   const step=trigger.dataset.waveStep;
+   const next=step&&(container.querySelector('[data-wave-step="'+step+'"]:enabled')||container.querySelector('[data-wave-step]:enabled'));
+   (next||container.querySelector('[data-waves]:checked'))?.focus({preventScroll:true});
+  };
+  const custom=before.waveSizes.some((v,i)=>v!==Math.floor(q/before.rollout)+(i<q%before.rollout?1:0)||before.startMonths[i]!==1+Math.floor(12*i/before.rollout));
+  if(before.rollout>1&&(custom||waves===1&&(before.separate||before.compareBatches))){
+   const sizes=waveSizes(q,waves),starts=sizes.map((_,i)=>1+Math.floor(12*i/waves));
+   if(!trigger.dataset.waveStep){
+    const previous=container.querySelector('[data-waves][value="2"]');
+    previous.checked=true;previous.focus({preventScroll:true});
+   }
+   confirmWaveEdit(tr('将重新分配数量和上线月份。','Wave sizes and dates will be reset.')+'\n'+previewWaves(before,sizes,starts),apply);
+  }else apply();
+ }
  container.addEventListener('change',e=>{
   const el=e.target,state=states[current],q=batchCount();
   if(el.matches('[data-preferred-order]')){
@@ -4486,22 +4484,7 @@ function handlePurchase(container,render){
   }
   if(el.matches('[data-wave-compare]')){state.compareBatches=el.checked;update();render();container.querySelector('[data-wave-compare]')?.focus({preventScroll:true});return}
   if(el.matches('[data-waves]')){
-   const before=waveSnapshot();
-   const waves=Number(el.value);
-   const apply=()=>{
-    state.rollout=waves;
-    if(waves===1){delete state.compareBatches;delete state.separate}
-    delete state.waveSizes;delete state.startMonths;
-    state.waveUndo={...before,scheduleOnly:true};
-   };
-   if(before.rollout>1){
-    const sizes=waveSizes(q,waves),starts=sizes.map((_,i)=>1+Math.floor(12*i/waves));
-    el.value=before.rollout;
-    confirmWaveEdit(tr('将重新分配数量和上线月份。','Wave sizes and dates will be reset.')+'\n'+previewWaves(before,sizes,starts),()=>{
-     apply();update();render();container.querySelector('[data-waves]')?.focus({preventScroll:true});
-    });return;
-   }
-   apply();
+   changeWaves(Number(el.value),el);return;
   }else if(el.matches('[data-month]')){
    const a=rolloutPlan();state.waveUndo={...waveSnapshot(),scheduleOnly:true};a.months[Number(el.dataset.month)]=Number(el.value);state.startMonths=a.months;
   }else if(el.matches('[data-wave]')){
@@ -4523,9 +4506,11 @@ function handlePurchase(container,render){
    apply();
   }else return;
   update();render();
-  container.querySelector(el.matches('[data-month]')?'[data-month="'+el.dataset.month+'"]':el.matches('[data-wave]')?'[data-wave="'+el.dataset.wave+'"]':'[data-waves]')?.focus({preventScroll:true});
+  container.querySelector(el.matches('[data-month]')?'[data-month="'+el.dataset.month+'"]':el.matches('[data-wave]')?'[data-wave="'+el.dataset.wave+'"]':'[data-waves]:checked')?.focus({preventScroll:true});
  });
  container.addEventListener('click',e=>{
+  const stepper=e.target.closest('[data-wave-step]');
+  if(stepper){changeWaves(rolloutPlan().m+Number(stepper.dataset.waveStep),stepper);return}
   if(e.target.closest('[data-wave-undo],[data-wave-even]')){
    const s=states[current],old=s.waveUndo;
    if(e.target.closest('[data-wave-even]')){
@@ -4542,7 +4527,7 @@ function handlePurchase(container,render){
     if(current==='local'){localExtra=q-pricing.spaces;localInput.value=q}else{n=q;qty.value=q}
     update();
    }
-   render();container.querySelector('[data-wave-undo],[data-waves]')?.focus({preventScroll:true});return;
+   render();container.querySelector('[data-wave-undo],[data-waves]:checked')?.focus({preventScroll:true});return;
   }
   if(e.target.closest('[data-expand-order]'))expandOrder();
   const mode=e.target.closest('[data-order-mode]');
@@ -4550,8 +4535,7 @@ function handlePurchase(container,render){
    const target=mode.dataset.orderMode;
    states[current].separate=target==='split';
    update();render();
-   const result=mode.matches('.applyOrder')?container.querySelector('.buyAdvice'):container.querySelector('[data-order-mode="'+target+'"]');
-   if(result){if(mode.matches('.applyOrder'))result.tabIndex=-1;result.focus({preventScroll:true})}
+   container.querySelector('[data-order-mode="'+target+'"]')?.focus({preventScroll:true});
    return;
   }
  });
@@ -6240,10 +6224,7 @@ function priceMath(){
 }
 const fold=(id,label,content,detail='')=>'<details class="disclose" id="'+id+'"><summary><span><b>'+label+'</b>'+(detail?'<small>'+detail+'</small>':'')+'</span>'+icon('down',17)+'</summary><div class="inside">'+content+'</div></details>';
 function schedule(){
- const a=rolloutPlan();
- if(a.q<2)return '';
- const label=a.phased?T('分阶段上线 · '+a.m+' 批','Phased rollout · '+a.m+' waves'):T('需要分阶段上线？','Plan a phased rollout');
- return fold('timeline',label,rolloutControl(false),a.phased?rolloutSummary()+' · '+orderLabel(prefersSplit())+(stageCosts()?'':' · '+pendingPrice()):T('比较单笔年购和分批采购，选择首年预算。','Compare an annual commitment with separate orders.'));
+ return rolloutPlan().q>1?'<div id="timeline">'+rolloutControl(false)+'</div>':'';
 }
 let useCase='handoff', pickedScene=false, comparingSingle=false;
 const workflowKeys=['handoff','records','exceptions','other'];
@@ -6668,8 +6649,9 @@ function annualChoice(){
 const multiQuoteLabel=()=>addAnnual()?T('获取三种方案报价','Get 3 quotes'):compareOrders()?T('获取四种方案报价','Get 4 quotes'):T('获取两版报价','Get both plan quotes');
 function quoteChoices(){
  const comparison=compareOrders()&&!bothPlans()&&stageCosts()&&!estimate.open?note(orderTotals()):'';
- if(!usesCloudTiers())return comparison;
- return '<div class="quoteOptions"><label class="batchQuotes"><input type="checkbox" data-both-plans '+(bothPlans()?'checked':'')+'>'+T('同时索取专业版和企业版报价','Request both Professional and Enterprise quotes')+'</label>'+
+ const bothOrders=rolloutPlan().phased?quoteOrders():'';
+ if(!usesCloudTiers())return bothOrders+comparison;
+ return '<div class="quoteOptions">'+bothOrders+'<label class="batchQuotes"><input type="checkbox" data-both-plans '+(bothPlans()?'checked':'')+'>'+T('同时索取专业版和企业版报价','Request both Professional and Enterprise quotes')+'</label>'+
  annualChoice()+
  (comparingPilot()&&!bothPlans()?note(T('试点目标已保留。如需两版报价，请勾选上方选项。','Pilot goal saved. Select both plans above to request both prices.')):'')+
  (bothPlans()?quoteGrid():comparison)+'</div>';
@@ -6743,12 +6725,12 @@ function requestSummary(multiple=false){
  const alternative=x&&!compareOrders()&&!addAnnual()?quoteRows(x,purchaseComparison(x))[0]:null;
  const alt=alternative?(isEnterprise()?alternative.proLabel+' '+alternative.pro:alternative.entLabel+' '+alternative.enterprise):'';
  const compare=alt?T('对比 · '+(estimate.partial?'首年已知费用':'首年')+' · ','Compare · '+(estimate.partial?'known year 1 fees':'year 1')+' · ')+alt:extra;
- return [selectedQuote(),compare,estimate.pilot.active?pilotBudgetScope():''].filter(Boolean).join('\n');
+ return [selectedQuote(true),compare,estimate.pilot.active?pilotBudgetScope():''].filter(Boolean).join('\n');
 }
-function selectedQuote(){
+function selectedQuote(preview=false){
  const basis=stageCosts()?orderLabel():monthly()?T('月付 × 12','12 monthly payments'):T('年付','Annual');
  return [(modulesRequired&&current==='pro'?T('预算参考 · ','Budget reference · '):T('首选 · ','Preferred · '))+modeName()+' · '+spaceCount(count())+' · '+basis+' · '+tax()+' · '+budgetStatus(),
-  !monthly()&&current!=='basic'&&count()>1?T('空间费 · ','Space fees · ')+orderMath():'',
+  preview&&rolloutPlan().phased?rolloutSummary():!monthly()&&current!=='basic'&&count()>1?T('空间费 · ','Space fees · ')+orderMath():'',
   firstLabel()+' '+txt('budget')+(estimate.open?'':'\n'+year2()+' '+txt('renewal')),yearChange(),
   estimate.open&&estimate.recurringYear+estimate.once+estimate.pilot.net?txt('three-year'):'',pendingText()].filter(Boolean).join('\n');
 }
@@ -7047,9 +7029,9 @@ function spaces(){
  const head='<div class="row"><h3>'+modeName()+T(' · 空间数',' · Spaces')+'</h3>'+num+'</div>';
  const intro=local?note(T('空间按企业版年价计算，另计环境年费和一次性实施费。','Enterprise space rates apply. Annual environment and one-time setup fees are extra.')):'';
  const cycle=canMonth?'<div class="between cycleRow"><b>'+T('订阅方式','Billing')+'</b>'+seg('cycle',[['year',T('年付','Annual')],['month',T('月付','Monthly')]],monthly()?'month':'year')+'</div>'+note(T('月付 '+cash(monthlyRate())+'，连续付 12 个月比年付多 '+cash(monthlyRate()*12-annualBase())+'。',cash(monthlyRate())+' monthly. Annual billing saves '+cash(monthlyRate()*12-annualBase())+' over 12 payments.')):'';
- const billing='<div id="billChoice">'+(basic?'':waveUpdate())+(confirmSpace()?hint(confirmSpace()):'')+(!$('adjust-note').hidden?'<div class="call">'+txt('adjust-note')+'</div>':'')+cycle+
+ const billing='<div id="billChoice">'+(basic||count()>1?'':waveUpdate())+(confirmSpace()?hint(confirmSpace()):'')+(!$('adjust-note').hidden?'<div class="call">'+txt('adjust-note')+'</div>':'')+cycle+
  (confirmSpace()?action('confirmSize',T('确认当前数量','Confirm this count')):'')+
- (!basic&&!monthly()?spacePricing():'')+'</div>';
+ schedule()+(!basic&&!monthly()&&!rolloutPlan().phased?spacePricing():'')+'</div>';
  const deployment=local?box(selectBox('hosting',T('部署环境','Environment'))+numInput('environmentFee',envLabel(),T('按部署复杂度单独报价。已有报价可填入金额（元），留空时仅显示已知费用。','Enter the annual quote in USD if available. Leave blank to see known costs only.')).replace('placeholder="0"','placeholder="'+pendingPrice()+'"')+note(T('更换部署环境后需重新填写报价。实施费参考 '+cash(pricing.setup)+'，服务器、存储及额外代运维另计。','Changing environments resets your quote. Estimated setup '+cash(pricing.setup)+'. Infrastructure, storage and managed operations are extra.'))):'';
  const allowanceNote=local?(count()>50&&!ownModel()?note(T('赠送的 AI 任务点按前 50 个空间计算。','Included AI credits are based on the first 50 spaces.')):''):basic?'':
  note(T('每个空间含 '+cloudBaseGB()+' GB'+(ownModel()?'':'，每年赠 '+fmt(grants()[current])+' 个 AI 任务点')+'。同一企业共享，按空间数累加，不设累加上限。',
@@ -7058,7 +7040,7 @@ function spaces(){
  const included=fold('coverage',T('订阅已含权益','Included in your plan'),'<div class="list">'+line(T('存储空间','Storage'),txt('included-gb'))+line(T('企业共享 AI 任务点','Shared AI credits'),txt('included-ai'))+'</div>'+allowanceNote+note(T('流程、表单和权限由 Linkincrease 配置，暂不支持自行修改。超出约定范围的调整先报价，确认后实施。','Linkincrease configures workflows, forms and permissions. Self-service editing is unavailable. Changes beyond scope require an approved quote.'))+moduleScope(),[txt('included-gb'),txt('included-ai')&&T('AI 任务点 ','AI credits ')+txt('included-ai')].filter(Boolean).join(' · '));
  const compare=usesCloudTiers()?fold('compareTools',T('比较专业版与企业版','Professional vs. Enterprise'),nearbyPlan()+comparePrice(),T('对比协作方式、年费差额与升级回报','Compare workflows, annual fees and upgrade ROI')):'';
  return '<div class="stack configurator">'+box(head+(basic?'':'<p class="spaceError" id="spaceError" role="alert" hidden>'+T('请输入至少 1 个空间，数量须为整数。','Enter a whole number of spaces, starting at 1.')+'</p>')+intro+sizeGuide()+billing)+'<div id="transfer">'+selectionNote()+'</div>'+deployment+
- '<div id="included" class="extrasMenu">'+schedule()+included+serviceEntry()+compare+'</div></div>';
+ '<div id="included" class="extrasMenu">'+included+serviceEntry()+compare+'</div></div>';
 }
 function serviceEntry(){
  const active=extrasSelected()||estimate.ai.entered;
@@ -7518,7 +7500,9 @@ function budgetCard(){
 
  (isLocal()?note(T('实施费为参考价，服务器、存储及额外代运维另计。','Setup is estimated. Infrastructure, storage and managed operations are extra.')):'')+
  (paymentNote?'<div class="call">'+paymentNote+(usesCloudTiers()?'<div id="pilotRecap">'+note(pilotBudgetScope())+'</div>'+action('pilotGuide',T('调整试点目标或场景','Edit pilot goal or workflow')):'')+'</div>':'')+
- (stageCosts()?stageAdvice(stageCosts())+waveDetail(stageCosts()):'')+(confirmSpace()?hint(confirmSpace()):'')+(rolloutPlan().phased?fold('finalWaves',T('比较单笔年购与分批采购','Compare ordering options'),phaseCompare(true),rolloutSummary()+(compareOrders()?T(' · 对比两种采购方式',' · Compare both order types'):'')):'')+
+ (confirmSpace()?hint(confirmSpace()):'')+
+ (rolloutPlan().phased?fold('finalWaves',T('上线计划与空间费','Rollout and space fees'),waveBudget(stageCosts())+
+ note(purchaseRule())+action('spaces',T('调整上线安排','Edit rollout')),rolloutSummary()+' · '+orderLabel()):'')+
  (!open&&!stageCosts()&&!yearChange()?note(T('续费按当前价格及相同用量估算，不含一次性费用。','Renewal assumes current rates and usage, excluding one-time fees.')):'')+
  quoteChoices()+fold('costDetail',open?T('费用明细与待报价项目','Costs and pending items'):T('费用明细与三年预算','Cost details and 3-year estimate'),breakdown)+
  action('services',icon('edit',15)+(extra?T('调整已选服务','Edit selected services'):T('添加可选服务','Add optional services')))+
@@ -7719,7 +7703,7 @@ function applyNumber(el){
  if(id==='qty'||id==='local-total'){
  states[current].uncertain=false;comparingSingle=false;
  el.value=source.value;announceOrder();
- const tmp=document.createElement('div');tmp.innerHTML=spaces();for(const id of ['alternatives','planCosts','upgradeROI','govSavings','timeline','waveDetail','coverage','moduleScope','compareTools','contractTerms'])if(g('#'+id)?.open&&tmp.querySelector('#'+id)){tmp.querySelector('#'+id).dataset.restored='1';tmp.querySelector('#'+id).open=true}
+ const tmp=document.createElement('div');tmp.innerHTML=spaces();for(const id of ['alternatives','planCosts','upgradeROI','govSavings','coverage','moduleScope','compareTools','contractTerms'])if(g('#'+id)?.open&&tmp.querySelector('#'+id)){tmp.querySelector('#'+id).dataset.restored='1';tmp.querySelector('#'+id).open=true}
  g('#billChoice').replaceWith(tmp.querySelector('#billChoice'));g('#included').replaceWith(tmp.querySelector('#included'));
  }
  const dec=g('[data-inc="'+id+'"][data-add="-1"]');if(dec)dec.disabled=+el.value<=+el.min;
@@ -7947,7 +7931,7 @@ function handleGuideButton(b){
  case 'print':window.print();break;
  }
 }
-root.innerHTML='<style>'+$('guideStyle').textContent+'</style><div id="liveOrder" role="status" aria-live="polite"></div><div id="screen"></div>';
+root.innerHTML='<style>'+$('guideStyle').textContent+$('rolloutStyle').textContent+'</style><div id="liveOrder" role="status" aria-live="polite"></div><div id="screen"></div>';
 activate('basic');redraw();
 })();
 
