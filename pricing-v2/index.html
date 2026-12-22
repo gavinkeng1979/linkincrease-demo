@@ -3240,14 +3240,14 @@ details.batchDetail p{font-size:14px;line-height:1.65;color:#435f82;margin:6px 0
 <article class="plan pro">
 <div class="plan-heading"><svg class="art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 6h7v5h9M4 18h7v-7"/><circle cx="4" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="11" r="2"/></svg><h2>专业版</h2></div>
 <p class="who">按流程协调内部团队与外部伙伴</p>
-<p class="cost"><b id="pro-annual">49,800</b><span class="tariff-period" data-period="年起">元 / 年起</span></p><p class="secondary">单空间可月付 <span id="pro-monthly">4,980 元</span></p>
+<p class="cost"><b id="pro-annual">59,760</b><span class="tariff-period" data-period="年起">元 / 年起</span></p><p class="secondary">单空间可月付 <span id="pro-monthly">4,980 元</span></p>
 <ul><li>每个空间含 100 GB 存储</li><li>跨空间关联资料，减少重复录入</li><li><span id="gift-pro"></span></li><li><span id="pro-service"></span></li></ul>
 <div class="plan-actions"><a class="button primary" data-mode="pro" href="#calculator" aria-label="试算专业版费用">试算费用</a><button type="button" data-contact="pro" aria-haspopup="dialog">预约业务演示 ↗</button></div>
 </article>
 <article class="plan enterprise">
 <div class="plan-heading"><svg class="art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="5" rx="1.2"/><path d="M12 7.5v4M5 16v-4.5h14V16"/><rect x="2" y="16" width="6" height="5" rx="1.2"/><rect x="16" y="16" width="6" height="5" rx="1.2"/></svg><h2>企业版</h2></div>
 <p class="who">用专业模块统一各团队的执行标准</p>
-<p class="cost"><b id="enterprise-annual">79,800</b><span class="tariff-period" data-period="年起">元 / 年起</span></p><p class="secondary" id="governance-price">单个组织可直接订阅</p>
+<p class="cost"><b id="enterprise-annual">95,760</b><span class="tariff-period" data-period="年起">元 / 年起</span></p><p class="secondary" id="governance-price">单个组织可直接订阅</p>
 <ul><li>每个空间含 500 GB 存储</li><li>含专业版功能及已开放的标准专业模块</li><li><span id="gift-enterprise"></span></li><li><span>指定客户成功联系人</span> <button class="gov-link screen" type="button" aria-controls="governance" id="show-governance">查看权益</button></li></ul>
 <div class="plan-actions"><a class="button" data-mode="enterprise" href="#calculator" aria-label="试算企业版费用">试算费用</a><button type="button" data-contact="enterprise" aria-haspopup="dialog">咨询企业方案 ↗</button></div>
 </article>
@@ -3428,7 +3428,7 @@ details.batchDetail p{font-size:14px;line-height:1.65;color:#435f82;margin:6px 0
 </div>
 <div class="box estimate">
 <div aria-live="polite" aria-atomic="true"><h3 id="label">专业版 · 1 个空间年费合计</h3>
-<p class="number"><b id="total">49,800</b><span id="unit">元 / 年</span></p>
+<p class="number"><b id="total">59,760</b><span id="unit">元 / 年</span></p>
 <div id="enterprise-breakdown" hidden><div><span id="space-charge-label">空间订阅费</span><b id="space-charge"></b></div><div id="management-row" hidden><span>跨组织数据治理服务</span><b id="management-charge"></b></div><div id="advanced-row" hidden><span id="advanced-line"></span><b id="advanced-charge"></b></div><p id="governance-included"></p></div>
 <div id="tier-focus" hidden>
 <div class="tier-line"><b id="tier-now"></b><span id="tier-range"></span><strong id="tier-price"></strong></div>
@@ -3693,21 +3693,21 @@ const planningVatPercent=6;
 const grossPrice=net=>Math.round(net*(100+planningVatPercent)/100);
 const localSetupFee=grossPrice(150000);
 const domestic={
- management:60000,advanced:20000,basic:9800,month:980,proMonth:4980,first:49800,setup:localSetupFee,spaces:1,storage:1500
+ management:60000,advanced:20000,basic:9800,month:980,proMonth:4980,first:59760,setup:localSetupFee,spaces:1,storage:1500
 };
 // 独立区域价目表，各项单价以所在区域的报价币种计，不做汇率换算。
 const markets={
  cn:{
   label:'中国版',unit:'元',currency:'人民币',tax:'含税',pricing:domestic,
-  enterprise:[79800],pilot:9800,serviceDayRate:3500,
+  enterprise:[95760],pilot:9800,serviceDayRate:3500,
   pointCents:50,packs:[[100000,35000],[50000,20000],[10000,4500]]
  },
  intl:{
   label:'Global',unit:'USD',currency:'USD',tax:'excl. tax',
   pricing:{
-   management:9000,advanced:3600,basic:1500,month:150,proMonth:780,first:7800,setup:24000,spaces:1,storage:225
+   management:9000,advanced:3600,basic:1500,month:150,proMonth:780,first:9360,setup:24000,spaces:1,storage:225
   },
-  enterprise:[14400],pilot:2000,serviceDayRate:650,
+  enterprise:[17280],pilot:2000,serviceDayRate:650,
   pointCents:10,packs:[[100000,6000],[50000,3500],[10000,800]]
  }
 };
@@ -4622,6 +4622,11 @@ const monthly=()=>!!states[current].monthly&&(current==='basic'||(current==='pro
 const included=()=>ownModel()?0:goal();
 const monthlyRate=()=>current==='basic'?pricing.month:pricing.proMonth;
 const cash=moneyNumber;
+function billingComparison(year){
+ const rate=monthlyRate(),total=rate*12;
+ if(total===year)return tr('每月 '+cash(rate)+'，连续月付 12 个月与年付的订阅费均为 '+cash(year)+'。',cash(rate)+' per month. The subscription costs '+cash(year)+' for 12 months on either billing schedule.');
+ return tr('每月 '+cash(rate)+'，连续月付 12 个月共 '+cash(total)+'。年付可省 '+cash(total-year)+'。',cash(rate)+' per month, totaling '+cash(total)+' over 12 months. Annual billing saves '+cash(total-year)+'.');
+}
 const modeName=()=>planName(current);
 const rows=[...document.querySelectorAll('#pro-tiers div')].slice(1);
 let estimate;
@@ -5408,7 +5413,7 @@ function update(){
  if(month){
  if(pro){$('printedQty').textContent=tr('1 个',"1 space");setSlider(slider,1);slider.setAttribute('aria-valuetext',tr('1 个空间，月付',"1 space, monthly"));$('minus').disabled=true;$('plus').disabled=false;}
  const rate=monthlyRate(),year=pro?pricing.first:pricing.basic;
- display(modeName()+tr(' · 1 个空间月付'," · Monthly rate"),fmt(rate),period('月'),abroad()?'12 payments total '+cash(rate*12)+'. Save '+cash(rate*12-year)+' with annual billing.':'连续月付 12 个月共 '+cash(rate*12)+'。\n改用年付可节省 '+cash(rate*12-year)+'。');
+ display(modeName()+tr(' · 1 个空间月付'," · Monthly rate"),fmt(rate),period('月'),billingComparison(year));
  quote=abroad()?modeName()+' · 1 space at '+cash(rate)+' per month for 12 months.':modeName()+'，1 个空间，月付 '+cash(rate)+'，按连续 12 个月试算。';
  }else if(current==='basic'){
  display(tr('基础版 · 年付合计',"Basic · Annual fee"),fmt(pricing.basic),period('年'),abroad()?'Save '+cash(pricing.month*12-pricing.basic)+' over 12 monthly payments. Includes '+fmt(goal())+' AI credits.':'相较连续月付 12 个月，年付节省 '+cash(pricing.month*12-pricing.basic)+'。'+'年付赠 '+fmt(goal())+' 个 AI 任务点。');
@@ -6556,7 +6561,7 @@ function upgradeAdvice(x,q,t){
 }
 function costNote(x,q,t){
  if(!q)return note(T('有费用待确认，暂不计算采购回报率。','ROI is pending a complete quote.'));
- const basis=T('按两版均年付比较，排除月付差价和试点抵扣。','Both plans billed annually. Monthly premiums and pilot credits excluded.');
+ const basis=T('按两版年付费用比较，不计试点抵扣。','Both plans are compared annually, excluding pilot credits.');
  return note(basis+(q.support||q.governance?T('差额含所选企业版增购服务。',' Includes selected Enterprise add-ons.'):'')+
  (q.support||q.approx?T('含起价或预估费用。',' Includes starting rates or estimates.'):''));
 }
@@ -6566,12 +6571,13 @@ function annualOption(){
  const yearAI=offerAI(ai.demand,ai.gift,false);
  if(yearAI.pending)return '';
  const credit=pilot.active&&pilotChoice.timely?market.pilot:0;
- const delta=roundMoney(monthlyRate()*12-annualBase()+ai.cost-yearAI.cost+credit);
+ const subscriptionSaving=monthlyRate()*12-annualBase();
+ const delta=roundMoney(subscriptionSaving+ai.cost-yearAI.cost+credit);
  if(delta<=0)return '';
- const condition=[T('订阅费每年少付 ','Annual subscription savings · ')+cash(monthlyRate()*12-annualBase()),
+ const condition=[subscriptionSaving>0?T('订阅费每年少付 ','Annual subscription savings · ')+cash(subscriptionSaving):T('订阅费相同','Same subscription cost'),
   ai.cost!==yearAI.cost?T('AI 费用差额 ','AI cost difference ')+cash(ai.cost-yearAI.cost):'',
-  credit?T('试点结束后 30 天内签年约，本次另抵 ','One-time credit for annual signing within 30 days after the pilot · ')+cash(credit):pilot.active?T('逾期签约无抵扣','No credit for late signing'):''].filter(Boolean).join(' · ');
- return '<div class="saveYear"><div><b>'+T('改为年付，首年可省 ','Save in year 1 with annual billing · ')+cash(delta)+'</b>'+note(condition)+'</div>'+action('annual',T('切换年付','Pay annually'))+'</div>';
+  credit?T('试点结束后 30 天内签年约，本次抵扣 ','One-time credit for annual signing within 30 days after the pilot · ')+cash(credit):pilot.active?T('逾期签约无抵扣','No credit for late signing'):''].filter(Boolean).join(' · ');
+ return '<div class="saveYear"><div><b>'+T('改为年付，首年总支出减少 ','Year 1 cost reduction with annual billing · ')+cash(delta)+'</b>'+note(condition)+'</div>'+action('annual',T('切换年付','Pay annually'))+'</div>';
 }
 function hoursGoal(q,t){
  if(!q||q.upgradeGap<=0)return '';
@@ -7028,7 +7034,7 @@ function spaces(){
  let num=basic?'<b>'+spaceCount(1)+'</b>':counter(local?'local-total':'qty',T('空间数量','spaces'),local?pricing.spaces:1);
  const head='<div class="row"><h3>'+modeName()+T(' · 空间数',' · Spaces')+'</h3>'+num+'</div>';
  const intro=local?note(T('空间按企业版年价计算，另计环境年费和一次性实施费。','Enterprise space rates apply. Annual environment and one-time setup fees are extra.')):'';
- const cycle=canMonth?'<div class="between cycleRow"><b>'+T('订阅方式','Billing')+'</b>'+seg('cycle',[['year',T('年付','Annual')],['month',T('月付','Monthly')]],monthly()?'month':'year')+'</div>'+note(T('月付 '+cash(monthlyRate())+'，连续付 12 个月比年付多 '+cash(monthlyRate()*12-annualBase())+'。',cash(monthlyRate())+' monthly. Annual billing saves '+cash(monthlyRate()*12-annualBase())+' over 12 payments.')):'';
+ const cycle=canMonth?'<div class="between cycleRow"><b>'+T('订阅方式','Billing')+'</b>'+seg('cycle',[['year',T('年付','Annual')],['month',T('月付','Monthly')]],monthly()?'month':'year')+'</div>'+note(billingComparison(annualBase())):'';
  const billing='<div id="billChoice">'+(basic||count()>1?'':waveUpdate())+(confirmSpace()?hint(confirmSpace()):'')+(!$('adjust-note').hidden?'<div class="call">'+txt('adjust-note')+'</div>':'')+cycle+
  (confirmSpace()?action('confirmSize',T('确认当前数量','Confirm this count')):'')+
  schedule()+(!basic&&!monthly()&&!rolloutPlan().phased?spacePricing():'')+'</div>';
